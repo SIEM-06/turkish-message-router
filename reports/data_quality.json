@@ -1,0 +1,90 @@
+{
+  "seed": 42,
+  "near_duplicate_detector": {
+    "method": "rapidfuzz.fuzz.token_sort_ratio on lowercased, diacritic-folded tokens",
+    "threshold": 85.0
+  },
+  "counts": {
+    "train": {
+      "document_request": 112,
+      "course_registration": 111,
+      "exams": 111,
+      "fees_scholarships": 111,
+      "internship": 111,
+      "it_access": 111,
+      "graduation": 111
+    },
+    "test": {
+      "document_request": 42,
+      "course_registration": 42,
+      "exams": 42,
+      "fees_scholarships": 42,
+      "internship": 42,
+      "it_access": 42,
+      "graduation": 42
+    },
+    "test_hard": {
+      "document_request": 14,
+      "course_registration": 14,
+      "exams": 14,
+      "fees_scholarships": 14,
+      "internship": 14,
+      "it_access": 14,
+      "graduation": 14
+    },
+    "out_of_scope": {
+      "test": {
+        "campus_life": 15,
+        "chitchat": 10,
+        "complaint": 8,
+        "everyday": 12,
+        "foreign": 5,
+        "homework": 10,
+        "noise": 8,
+        "prospective": 7
+      },
+      "val": {
+        "campus_life": 15,
+        "chitchat": 10,
+        "complaint": 7,
+        "everyday": 13,
+        "foreign": 5,
+        "homework": 10,
+        "noise": 7,
+        "prospective": 8
+      }
+    },
+    "total_train": 778,
+    "total_test": 294,
+    "total_out_of_scope": 150
+  },
+  "length_tokens": {
+    "train": {
+      "min": 2,
+      "median": 7.0,
+      "mean": 7.31,
+      "max": 15
+    },
+    "test": {
+      "min": 3,
+      "median": 10.0,
+      "mean": 9.76,
+      "max": 16
+    },
+    "out_of_scope": {
+      "min": 0,
+      "median": 5.0,
+      "mean": 5.19,
+      "max": 11
+    }
+  },
+  "ascii_only_share": {
+    "train": 0.116,
+    "test": 0.211
+  },
+  "exact_duplicates_after_normalisation": 0,
+  "near_duplicates_within_train": [],
+  "near_duplicates_within_test": [],
+  "near_duplicates_train_vs_test": [],
+  "near_duplicates_in_scope_vs_out_of_scope": []
+}

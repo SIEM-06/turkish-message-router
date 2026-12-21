@@ -1,0 +1,779 @@
+id,text,label
+tr-document_request-000,"Öğrenci belgesi almak istiyorum, nasıl başvurabilirim?",document_request
+tr-document_request-001,"Merhaba, transkriptimi nereden alabilirim?",document_request
+tr-document_request-002,ogrenci belgesi lazim acil,document_request
+tr-document_request-003,"Askerlik tecil işlemi için öğrenci belgesi gerekiyor, ne yapmam lazım?",document_request
+tr-document_request-004,İngilizce transkript çıkartabiliyor musunuz?,document_request
+tr-document_request-005,Islak imzalı öğrenci belgesi talep ediyorum.,document_request
+tr-document_request-006,Transkript ücretli mi?,document_request
+tr-document_request-007,Bankaya vermek için öğrenci belgesine ihtiyacım var.,document_request
+tr-document_request-008,Onaylı not dökümü almak için hangi birime gitmeliyim?,document_request
+tr-document_request-009,E-devletten aldığım öğrenci belgesi geçerli oluyor mu yoksa sizden mi almam gerekiyor?,document_request
+tr-document_request-010,"Merhabalar, vize başvurusu için İngilizce öğrenci belgesi istiyorum.",document_request
+tr-document_request-011,transkript istiyorum,document_request
+tr-document_request-012,"Belgemi kargo ile gönderebilir misiniz, şehir dışındayım.",document_request
+tr-document_request-013,Öğrenci belgesi kaç günde hazır olur?,document_request
+tr-document_request-014,Öğrenim durum belgesi nasıl alınır?,document_request
+tr-document_request-015,"Kimlik kartımı kaybettim, yenisini çıkartmak için ne gerekiyor?",document_request
+tr-document_request-016,ogrenci kimlik karti basvurusu nereden yapiliyor,document_request
+tr-document_request-017,"Sayın yetkili, tarafıma onaylı transkript düzenlenmesini arz ederim.",document_request
+tr-document_request-018,"Ders içeriklerinin onaylı halini almak istiyorum, yatay geçiş başvurusunda isteniyor.",document_request
+tr-document_request-019,"Yurt başvurusu için öğrenci belgesi lazım, bugün alabilir miyim?",document_request
+tr-document_request-020,"Belge talebi oluşturdum ama hâlâ hazırlanmadı, durumu nedir?",document_request
+tr-document_request-021,Not dökümümü e-posta ile gönderebilir misiniz?,document_request
+tr-document_request-022,Askerlik durum belgesi sizden mi alınıyor?,document_request
+tr-document_request-023,öğrenci belgesi online alınıyor mu,document_request
+tr-document_request-024,"İki adet İngilizce transkript talep ediyorum, ücreti ne kadar?",document_request
+tr-document_request-025,"Kardeşim benim yerime belgemi teslim alabilir mi, vekalet gerekir mi?",document_request
+tr-document_request-026,Disiplin cezası almadığıma dair belge istiyorum.,document_request
+tr-document_request-027,Öğrenim dilinin İngilizce olduğunu gösteren belge verebiliyor musunuz?,document_request
+tr-document_request-028,Barkodlu öğrenci belgesi nereden çıkarılıyor?,document_request
+tr-document_request-029,slm transkript almak icin ne yapmam lazim,document_request
+tr-document_request-030,"Kapalı zarf içinde mühürlü transkript almam gerekiyor, yurt dışı başvurusu için.",document_request
+tr-document_request-031,"Öğrenci belgesinin üzerinde sınıfım yanlış yazıyor, düzeltilmiş belge alabilir miyim?",document_request
+tr-document_request-032,Yüzdelik dilimimi gösteren sıralama belgesi alabilir miyim?,document_request
+tr-document_request-033,Belge için dilekçe yazmam gerekiyor mu?,document_request
+tr-document_request-034,"Transkriptimde bu dönemin notları görünmüyor, güncel halini nasıl alırım?",document_request
+tr-document_request-035,ogrenci belgesi icin sıra almam gerekiyomu,document_request
+tr-document_request-036,Öğrenci belgesi talebim onaylandı mı acaba?,document_request
+tr-document_request-037,Burs başvurusunda istenen onaylı transkripti nereden temin edebilirim?,document_request
+tr-document_request-038,"Kimlik kartımın çipi bozuldu, yeni kart çıkartmak istiyorum.",document_request
+tr-document_request-039,Hazırlık okuduğuma dair belge alabilir miyim?,document_request
+tr-document_request-040,Pasaport harcı muafiyeti için yazı veriyor musunuz?,document_request
+tr-document_request-041,Öğrenci belgemi Almanca olarak alabilir miyim?,document_request
+tr-document_request-042,"Merhaba, not ortalamamı gösteren resmi bir yazıya ihtiyacım var.",document_request
+tr-document_request-043,transkript kac tl,document_request
+tr-document_request-044,Belgeleri mesai dışında teslim alma imkanı var mı?,document_request
+tr-document_request-045,Staj yapacağım firmaya vermek üzere öğrenci belgesi istiyorum.,document_request
+tr-document_request-046,Ders içerikleri için kimden onay almam lazım?,document_request
+tr-document_request-047,"Öğrenci belgesi başvurusunu sistemden yaptım, ıslak imza için gelmem gerekir mi?",document_request
+tr-document_request-048,Aktif öğrenci olduğumu gösteren bir belge rica ediyorum.,document_request
+tr-document_request-049,Geçen hafta istediğim transkript hazır mı?,document_request
+tr-document_request-050,"Kimlik kartım hâlâ basılmadı, ne zaman teslim edilir?",document_request
+tr-document_request-051,ingilizce ogrenci belgesi veriyor musunuz,document_request
+tr-document_request-052,"Eski transkriptimde isim hatası var, düzeltilmiş belge alabilir miyim?",document_request
+tr-document_request-053,Belgenin aslını elden mi almam gerekiyor yoksa pdf yeterli mi?,document_request
+tr-document_request-054,Müfredat ve ders içeriklerini onaylı şekilde nasıl alabilirim?,document_request
+tr-document_request-055,"Erasmus başvurusu için İngilizce not dökümü gerekiyor, nasıl talep ederim?",document_request
+tr-document_request-056,Kayıt dondurduğuma dair resmi yazı alabilir miyim?,document_request
+tr-document_request-057,Öğrenci belgesi almak için randevu gerekiyor mu?,document_request
+tr-document_request-058,"Öğrenci belgesini kaç adet alabilirim, sınır var mı?",document_request
+tr-document_request-059,belge ucretini nereye yatiricam,document_request
+tr-document_request-060,"Konsolosluk için apostilli transkript gerekiyor, bu işlem sizde mi yapılıyor?",document_request
+tr-document_request-061,"SGK için öğrenci belgesi gerekiyormuş, hangi türünü almalıyım?",document_request
+tr-document_request-062,Çift anadal transkriptimi ayrı olarak alabilir miyim?,document_request
+tr-document_request-063,"Öğrenci belgesi talep formunu bulamıyorum, yardımcı olur musunuz?",document_request
+tr-document_request-064,Tecil için askerlik şubesine gönderilecek yazıyı siz mi gönderiyorsunuz?,document_request
+tr-document_request-065,Onaylı ders programımı gösteren belge alabilir miyim?,document_request
+tr-document_request-066,"Öğrenci kimliğimin süresi dolmuş, bandrol mü yapıştırılıyor yoksa yeni kart mı veriliyor?",document_request
+tr-document_request-067,"Transkripti aynı gün içinde alma şansım var mı, yarın başvuru bitiyor.",document_request
+tr-document_request-068,hocam merhaba ogrenci belgesi nerden aliniyor,document_request
+tr-document_request-069,"Aldığım belgenin üzerinde doğrulama kodu yok, yeniden düzenler misiniz?",document_request
+tr-document_request-070,"Lise diplomamın aslını geri alabilir miyim, kayıt sırasında teslim etmiştim.",document_request
+tr-document_request-071,"Öğrenim süremi gösteren bir yazı lazım, işyerim istiyor.",document_request
+tr-document_request-072,Belge talebimi iptal edip yeniden oluşturabilir miyim?,document_request
+tr-document_request-073,Not durum belgesi ile transkript aynı şey mi?,document_request
+tr-document_request-074,"Trafik sigortası indirimi için öğrenci belgesi istiyorlar, nasıl alırım?",document_request
+tr-document_request-075,Kayıp kimlik kartı için gazete ilanı vermem gerekiyor mu?,document_request
+tr-document_request-076,transkriptimi ingilizce ve turkce olarak iki dilde istiyorum,document_request
+tr-document_request-077,Öğrenci belgesini mail olarak alabilir miyim?,document_request
+tr-document_request-078,Vize için sponsor yazısı gibi bir belge düzenliyor musunuz?,document_request
+tr-document_request-079,Yaz okulu için başka üniversiteye verilecek onaylı transkript istiyorum.,document_request
+tr-document_request-080,Belgem hazır olduğunda bana haber veriliyor mu?,document_request
+tr-document_request-081,"Akbil için öğrenci belgesi lazım, kimlik kartım henüz çıkmadı.",document_request
+tr-document_request-082,"Yabancı uyruklu öğrenciyim, ikamet izni için öğrenci belgesi almam gerekiyor.",document_request
+tr-document_request-083,Öğrenci belgesi ücretsiz mi?,document_request
+tr-document_request-084,"Resmi kurumlara verilmek üzere onaylı öğrenci belgesi talep ediyorum, saygılarımla.",document_request
+tr-document_request-085,transkript basvurum 3 gundur bekliyor,document_request
+tr-document_request-086,"Fotoğrafım kimlik kartında çok kötü çıkmış, kartı yeniletebilir miyim?",document_request
+tr-document_request-087,"Ders içeriklerinin İngilizcesi mevcut mu, onaylı alabilir miyim?",document_request
+tr-document_request-088,Öğrenci belgesinde hangi bilgiler yazıyor?,document_request
+tr-document_request-089,İş başvurum için not ortalaması yazılı bir belge istiyorum.,document_request
+tr-document_request-090,Belgeyi başkası adına almak için noter vekaleti şart mı?,document_request
+tr-document_request-091,merhaba ogrenci belgemi e devletten alamiyorum sizden alabilir miyim,document_request
+tr-document_request-092,Transkriptte ders adları İngilizce yazabiliyor mu?,document_request
+tr-document_request-093,"Tezsiz yüksek lisans öğrencisiyim, öğrenci belgemi nereden alacağım?",document_request
+tr-document_request-094,Öğrenci belgesi taleplerini hangi saatler arasında kabul ediyorsunuz?,document_request
+tr-document_request-095,"İmzalı kaşeli transkript istiyorum, otomasyondan aldığım çıktı kabul edilmedi.",document_request
+tr-document_request-096,Kimlik kartı ücreti ne kadar ve nereye ödeniyor?,document_request
+tr-document_request-097,Geçmiş dönemlere ait ders programımı belge olarak alabilir miyim?,document_request
+tr-document_request-098,ogrenci belgesi almam lazım ama okula gelemiyorum,document_request
+tr-document_request-099,Öğrenci belgemi hangi dillerde düzenliyorsunuz?,document_request
+tr-document_request-100,Dikey geçiş için ön lisans transkriptimin onaylı sureti gerekiyor.,document_request
+tr-document_request-101,"Belge talep sistemi başvurumu reddetti, sebebini öğrenebilir miyim?",document_request
+tr-document_request-102,Yüksek lisans başvurusu için onaylı lisans transkripti istiyorum.,document_request
+tr-document_request-103,Yeni kimlik kartımı nereden teslim alacağım?,document_request
+tr-document_request-104,"Bir yazı lazım, öğrenci olduğuma dair, kredi yurtlar kurumuna verilecek.",document_request
+tr-document_request-105,"Not dökümünde ortalamam yanlış hesaplanmış görünüyor, düzeltilmiş belge alabilir miyim?",document_request
+tr-document_request-106,"Tecil belgem askerlik şubesine ulaşmamış, yeniden gönderir misiniz?",document_request
+tr-document_request-107,"Öğrenci belgesi talep ettim, ne zaman gelip alabilirim?",document_request
+tr-document_request-108,transkripti kargoyla yollama imkaniniz var mi,document_request
+tr-document_request-109,Onaylı fotokopi (aslı gibidir) yapıyor musunuz?,document_request
+tr-document_request-110,Okuduğum bölümün akredite olduğunu gösteren bir yazı alabilir miyim?,document_request
+tr-document_request-111,Müze kart başvurusu için öğrenci belgesi gerekiyor.,document_request
+tr-course_registration-000,Ders kaydı ne zaman başlıyor?,course_registration
+tr-course_registration-001,"Ders seçimi yaparken kontenjan dolu uyarısı alıyorum, ne yapabilirim?",course_registration
+tr-course_registration-002,ders kaydimi yapamadim yardim edin,course_registration
+tr-course_registration-003,"Danışmanım ders kaydımı onaylamadı, süre bitiyor.",course_registration
+tr-course_registration-004,Ekle-sil haftası hangi tarihlerde?,course_registration
+tr-course_registration-005,"Üstten ders almak istiyorum, şartları nedir?",course_registration
+tr-course_registration-006,"Alttan kalan dersim bu dönem açılmamış, ne yapmam gerekiyor?",course_registration
+tr-course_registration-007,"Seçmeli dersi değiştirmek istiyorum, mümkün mü?",course_registration
+tr-course_registration-008,"Kayıt yenileme süresini kaçırdım, mazeretli kayıt yapabilir miyim?",course_registration
+tr-course_registration-009,"İki dersim çakışıyor, ikisini de alabilir miyim?",course_registration
+tr-course_registration-010,ders ekleme cikarma ne zaman,course_registration
+tr-course_registration-011,"Kredi sınırını aştığım için ders ekleyemiyorum, limit artırılabilir mi?",course_registration
+tr-course_registration-012,Ön koşullu dersi ön koşulu vermeden alabilir miyim?,course_registration
+tr-course_registration-013,"Merhaba, bu dönem kaç AKTS ders alabilirim?",course_registration
+tr-course_registration-014,Danışman onayından sonra dersi bırakmak mümkün mü?,course_registration
+tr-course_registration-015,Dersten çekilme işlemi nasıl yapılıyor?,course_registration
+tr-course_registration-016,kontenjan artirimi icin kime yazmam lazim,course_registration
+tr-course_registration-017,"Başka bölümden seçmeli ders almak istiyorum, nasıl kayıt olurum?",course_registration
+tr-course_registration-018,"Ders kaydımı yanlış yaptım, sıfırlanabilir mi?",course_registration
+tr-course_registration-019,"Yaz okulunda ders almak istiyorum, kayıtlar nasıl olacak?",course_registration
+tr-course_registration-020,"Ders programı açıklandı mı, hangi şubeyi seçeceğimi bilemiyorum.",course_registration
+tr-course_registration-021,"Şube değişikliği talep ediyorum, mevcut şubemin saati işime uymuyor.",course_registration
+tr-course_registration-022,"Kayıt dondurmak istiyorum, süreç nasıl işliyor?",course_registration
+tr-course_registration-023,"Danışmanıma ulaşamıyorum, ders kaydım onay bekliyor.",course_registration
+tr-course_registration-024,Tekrar almam gereken dersi seçmeden başka ders alabilir miyim?,course_registration
+tr-course_registration-025,derse yazilamiyorum kontenjan yok diyor,course_registration
+tr-course_registration-026,Ortalama yükseltmek için dersi yeniden almak istiyorum.,course_registration
+tr-course_registration-027,Çift anadal derslerimi kayıt ekranında göremiyorum.,course_registration
+tr-course_registration-028,"Bu dönem ders yükümü azaltmak istiyorum, en az kaç kredi almalıyım?",course_registration
+tr-course_registration-029,Mazeretli ders kaydı için dilekçe nereye verilir?,course_registration
+tr-course_registration-030,Dersin ikinci şubesi açılacak mı?,course_registration
+tr-course_registration-031,"Zorunlu dersi seçmeyi unutmuşum, sonradan ekletebilir miyim?",course_registration
+tr-course_registration-032,Ders kaydı onaylandı mı diye nereden bakabilirim?,course_registration
+tr-course_registration-033,ekle sil doneminde ders birakirsam w mi olur,course_registration
+tr-course_registration-034,Erasmus dönüşü ders saydırma ve intibak işlemleri için ne yapmalıyım?,course_registration
+tr-course_registration-035,"Yatay geçişle geldim, muaf olduğum dersleri nasıl sildirebilirim?",course_registration
+tr-course_registration-036,Seçmeli ders havuzunda istediğim ders görünmüyor.,course_registration
+tr-course_registration-037,"Kayıt haftasında şehir dışında olacağım, kaydımı uzaktan yapabilir miyim?",course_registration
+tr-course_registration-038,Dersin dili İngilizce olan şubeye geçmek istiyorum.,course_registration
+tr-course_registration-039,"Sayın yetkili, ders kayıt süresinin uzatılmasını talep ediyorum.",course_registration
+tr-course_registration-040,Danışman değişikliği yapabilir miyim?,course_registration
+tr-course_registration-041,"Hazırlıktan yeni geçtim, birinci sınıf derslerine nasıl kayıt olacağım?",course_registration
+tr-course_registration-042,dersi yanlislikla sildim geri ekleyemiyorum kontenjan dolmus,course_registration
+tr-course_registration-043,Üst sınıftan ders alabilmek için ortalamamın kaç olması lazım?,course_registration
+tr-course_registration-044,Ders seçiminde çakışma kontrolü kaldırılabilir mi?,course_registration
+tr-course_registration-045,Kaydımı tamamladım ama dersler taslak olarak görünüyor.,course_registration
+tr-course_registration-046,Ders kayıt kılavuzunu nerede bulabilirim?,course_registration
+tr-course_registration-047,Özel öğrenci olarak başka üniversiteden ders almak istiyorum.,course_registration
+tr-course_registration-048,"Alttan dersim ile üst sınıf dersim aynı saate denk geliyor, öncelik hangisinde?",course_registration
+tr-course_registration-049,Yan dal derslerine kayıt nasıl yapılıyor?,course_registration
+tr-course_registration-050,Devamını aldığım dersi tekrar seçmem gerekiyor mu?,course_registration
+tr-course_registration-051,"Bu dersi kaç kişi seçmiş, kontenjanı öğrenebilir miyim?",course_registration
+tr-course_registration-052,hocam ders secimi icin son gun ne zaman,course_registration
+tr-course_registration-053,"Bitirme projesi dersine kayıt olamıyorum, ön şart hatası veriyor.",course_registration
+tr-course_registration-054,"Ders kaydımı danışmanım reddetmiş, sebebini bilmiyorum, ne yapacağım?",course_registration
+tr-course_registration-055,"Kayıt yenilemedim, bu dönem pasif öğrenci mi sayılırım?",course_registration
+tr-course_registration-056,"Seçtiğim seçmeli ders kapatılmış, yerine hangi dersi alabilirim?",course_registration
+tr-course_registration-057,Ders bırakma için son tarih geçti mi?,course_registration
+tr-course_registration-058,"Laboratuvar şubesini değiştirmek istiyorum, teorik kısmı aynı kalsın.",course_registration
+tr-course_registration-059,"Müfredat değişmiş, eski müfredattaki dersimin eşdeğeri hangisi?",course_registration
+tr-course_registration-060,derse kayit oldum ama listede adim yok,course_registration
+tr-course_registration-061,Uzaktan eğitimle verilen ortak dersleri nasıl seçeceğim?,course_registration
+tr-course_registration-062,Azami kredi yükünü aşmak için dekanlık onayı mı gerekiyor?,course_registration
+tr-course_registration-063,Geç kayıt için ceza ya da ek süre uygulanıyor mu?,course_registration
+tr-course_registration-064,"Dönem izni almak istiyorum, kayıt hakkım yanar mı?",course_registration
+tr-course_registration-065,"İkinci öğretim öğrencisiyim, birinci öğretimden ders seçebilir miyim?",course_registration
+tr-course_registration-066,"Ders kayıt ekranında danışman onayına gönder butonu çıkmıyor, işlemi nasıl tamamlarım?",course_registration
+tr-course_registration-067,Not yükseltme için aldığım dersi bırakırsam eski notum geçerli kalır mı?,course_registration
+tr-course_registration-068,"İlk hafta derslere girdim ama kaydım yokmuş, şimdi eklenebilir mi?",course_registration
+tr-course_registration-069,ders kaydi yaparken hangi dersleri almam gerektigini nerden ogrenicem,course_registration
+tr-course_registration-070,Seçmeli ders kontenjanları ne zaman güncellenecek?,course_registration
+tr-course_registration-071,"Aynı dersi iki farklı şubeden seçmişim, birini sildirmek istiyorum.",course_registration
+tr-course_registration-072,Dersi bırakıp yerine başka ders ekleyebilir miyim?,course_registration
+tr-course_registration-073,"Kayıt döneminde danışmanım izindeymiş, kaydımı kim onaylayacak?",course_registration
+tr-course_registration-074,"Yabancı dil muafiyetim işlenmemiş, o dersi yine de seçmeli miyim?",course_registration
+tr-course_registration-075,Staj dersine kayıt için ayrıca bir şey yapmak gerekiyor mu yoksa ders seçiminde mi görünüyor?,course_registration
+tr-course_registration-076,merhaba alttan 3 dersim var hepsini almak zorunda miyim,course_registration
+tr-course_registration-077,"Ders eklemek istiyorum ama haftalık programım doldu, akşam şubesi var mı?",course_registration
+tr-course_registration-078,"Bölüm dışı seçmeli kotam doldu mu, nereden görebilirim?",course_registration
+tr-course_registration-079,"Dersi seçtim ama öğretim üyesi görünmüyor, şube iptal mi olacak?",course_registration
+tr-course_registration-080,Kaydım kesinleşmeden derse devam edebilir miyim?,course_registration
+tr-course_registration-081,Fazladan ders almak için başvuru formu var mı?,course_registration
+tr-course_registration-082,Koşullu geçtiğim dersi tekrar almak zorunda mıyım?,course_registration
+tr-course_registration-083,ders kayıt tarihleri uzatildi mi,course_registration
+tr-course_registration-084,"Kayıt olduğum ders açılmama kararı almış, kredim eksik kalıyor.",course_registration
+tr-course_registration-085,"Tek dersim kaldı, sadece o derse kayıt yaptırabilir miyim?",course_registration
+tr-course_registration-086,Ders seçerken şartlı geçilen dersler neden zorunlu çıkıyor?,course_registration
+tr-course_registration-087,"Bir dersi dinleyici olarak takip etmek istiyorum, kayıt gerekir mi?",course_registration
+tr-course_registration-088,Ders kayıt haftasında ders değişikliği kaç kere yapılabiliyor?,course_registration
+tr-course_registration-089,"Üniversite seçmeli derslerinden spor dersine yazılmak istiyorum, yer kaldı mı?",course_registration
+tr-course_registration-090,Kayıt yaptırmadığım dönem azami süreden sayılıyor mu?,course_registration
+tr-course_registration-091,dönem dondurma başvurusu ne zamana kadar,course_registration
+tr-course_registration-092,İngilizce hazırlık muafiyetinden sonra bölüm derslerine kayıt yaptırabilir miyim?,course_registration
+tr-course_registration-093,Derse yazıldım fakat grup numaram yanlış atanmış.,course_registration
+tr-course_registration-094,"Ders alma ekranında geçmiş dönem derslerim de çıkıyor, hangilerini işaretleyeceğim?",course_registration
+tr-course_registration-095,İş nedeniyle sadece hafta sonu şubelerine kayıt olabilir miyim?,course_registration
+tr-course_registration-096,Bölüm başkanlığı onayıyla kontenjan üstü kayıt yapılabiliyor mu?,course_registration
+tr-course_registration-097,"Danışmanım ders listemden bir dersi çıkarmış, yerine yenisini nasıl eklerim?",course_registration
+tr-course_registration-098,"Ortak zorunlu dersleri yaz okulunda alabilir miyim, kayıt koşulu nedir?",course_registration
+tr-course_registration-099,kayit yenileme islemi tamamlanmadi yaziyor neden,course_registration
+tr-course_registration-100,"Derslerimi seçtim, kesin kayıt için başka bir işlem gerekiyor mu?",course_registration
+tr-course_registration-101,Çakışan dersler için izin dilekçesi kime verilir?,course_registration
+tr-course_registration-102,Bu dönem açılan derslerin listesine nereden ulaşabilirim?,course_registration
+tr-course_registration-103,Üst dönemden aldığım ders ortalamaya katılır mı ve kaydı nasıl yapılır?,course_registration
+tr-course_registration-104,Proje dersi için danışman hoca seçimi kayıt sırasında mı yapılıyor?,course_registration
+tr-course_registration-105,"Kaydımı sildirmek istiyorum, üniversiteden ayrılacağım.",course_registration
+tr-course_registration-106,Geçen dönem bıraktığım dersi bu dönem öncelikli almam şart mı?,course_registration
+tr-course_registration-107,"Ders kaydında AKTS toplamım eksik görünüyor, hangi dersi eklemem gerek?",course_registration
+tr-course_registration-108,"Seçtiğim dersin saatini değiştirmişler, artık başka dersimle çakışıyor.",course_registration
+tr-course_registration-109,ek kontenjan acilacak mi,course_registration
+tr-course_registration-110,"Değişim programından döndüm, kayıt haftasını kaçırdım, derslerimi nasıl ekleyebilirim?",course_registration
+tr-exams-000,Vize sınav tarihleri açıklandı mı?,exams
+tr-exams-001,"Final sınavına giremedim, mazeret sınavı hakkım var mı?",exams
+tr-exams-002,sinav sonucuma itiraz etmek istiyorum,exams
+tr-exams-003,Bütünleme sınavları ne zaman yapılacak?,exams
+tr-exams-004,"İki sınavım aynı saatte, ne yapmam gerekiyor?",exams
+tr-exams-005,"Sınav notum sisteme yanlış girilmiş, nasıl düzeltilir?",exams
+tr-exams-006,"Raporluyum, yarınki sınava giremeyeceğim, mazeret için ne yapmalıyım?",exams
+tr-exams-007,Tek ders sınavına başvuru nasıl yapılıyor?,exams
+tr-exams-008,Sınav kağıdımı görmek istiyorum.,exams
+tr-exams-009,butunleme sinavina herkes girebiliyor mu,exams
+tr-exams-010,Mazeret sınavı için sağlık raporunu nereye teslim edeceğim?,exams
+tr-exams-011,Sınav yerleri nerede ilan ediliyor?,exams
+tr-exams-012,Final notları ne zaman açıklanır?,exams
+tr-exams-013,"Devamsızlıktan kaldım, finale girebilir miyim?",exams
+tr-exams-014,"Sınavda kopya tutanağı tutuldu, süreç nasıl işliyor?",exams
+tr-exams-015,Not itirazı için süre kaç gün?,exams
+tr-exams-016,"Sınav sonucum hâlâ açıklanmadı, bir sorun mu var?",exams
+tr-exams-017,Muafiyet sınavı ne zaman yapılacak?,exams
+tr-exams-018,"Sayın yetkili, maddi hata incelemesi yapılmasını talep ediyorum.",exams
+tr-exams-019,vize mazeret sinavi tarihleri belli mi,exams
+tr-exams-020,Sınava kimliksiz girilebiliyor mu?,exams
+tr-exams-021,Yabancı dil yeterlik sınavı sonuçları açıklandı mı?,exams
+tr-exams-022,"Final sınavım başka bir sınavımla çakışıyor, erteleme mümkün mü?",exams
+tr-exams-023,"Harf notum beklediğimden düşük geldi, çan eğrisi mi uygulandı?",exams
+tr-exams-024,"Sınava geç kaldım, içeri almadılar, telafisi var mı?",exams
+tr-exams-025,Bütünlemeye girersem final notum silinir mi?,exams
+tr-exams-026,"Ek sınav hakkından yararlanmak istiyorum, şartları nedir?",exams
+tr-exams-027,"Sınav salonumu bulamıyorum, listede adım yok.",exams
+tr-exams-028,mezuniyet icin tek ders sinavina ne zaman girilir,exams
+tr-exams-029,"Mazeret sınavı başvurum reddedilmiş, itiraz edebilir miyim?",exams
+tr-exams-030,"Sınav programı çok sıkışık, aynı gün üç sınavım var, düzenleme yapılabilir mi?",exams
+tr-exams-031,Sınav kağıdımın yeniden okunmasını istiyorum.,exams
+tr-exams-032,"Geçme notu kaç, ortalamaya göre mi belirleniyor?",exams
+tr-exams-033,Final sınavına girmezsem bütünlemeye girebilir miyim?,exams
+tr-exams-034,"Online sınavda bağlantım koptu, sınavım yarım kaldı.",exams
+tr-exams-035,"Engelli öğrenciyim, sınavda ek süre hakkım var mı?",exams
+tr-exams-036,vizeye girmedim notum sifir mi sayilacak,exams
+tr-exams-037,"Sınav tarihini öğretim üyesi değiştirmiş, eski tarihte başka sınavım var.",exams
+tr-exams-038,Bütünleme sınav ücreti var mı?,exams
+tr-exams-039,"Sınav sonuç belgesinde notum eksik hesaplanmış, vize ve final ağırlıkları yanlış.",exams
+tr-exams-040,Kısa sınav notlarım ortalamaya eklenmemiş.,exams
+tr-exams-041,Hazırlık atlama sınavına kimler girebilir?,exams
+tr-exams-042,"Cenaze nedeniyle sınava katılamadım, mazeret sayılır mı?",exams
+tr-exams-043,"Sınavda hesap makinesi kullanılabiliyor mu, kural nedir?",exams
+tr-exams-044,Azami süresi dolanlara verilen ek sınavlar ne zaman?,exams
+tr-exams-045,sınav notuna itiraz dilekcesi nereye verilir,exams
+tr-exams-046,Final sınav takvimi yayınlandı mı?,exams
+tr-exams-047,Sınava girdim ama yoklamada imzam yok diye girmedi yazılmış.,exams
+tr-exams-048,Bütünleme notu ortalamayı nasıl etkiliyor?,exams
+tr-exams-049,Üç ders sınavı diye bir hak var mı?,exams
+tr-exams-050,"Milli sporcuyum, müsabaka tarihinde sınavım var, mazeret sınavı verilir mi?",exams
+tr-exams-051,Not itirazım sonuçlandı mı?,exams
+tr-exams-052,Sınavın hangi konuları kapsadığını nereden öğrenebilirim?,exams
+tr-exams-053,"Sınav saati değişmiş, bana bildirim gelmedi.",exams
+tr-exams-054,vize sonuclari ne zaman girilir,exams
+tr-exams-055,"Laboratuvar sınavına giremedim, telafi yapılır mı?",exams
+tr-exams-056,"Sözlü sınavın tarihini kaçırdım, yeni tarih verilebilir mi?",exams
+tr-exams-057,"Sınav gözetmeni kağıdımı erken aldı, şikayetimi nereye iletebilirim?",exams
+tr-exams-058,Ortak sınavlar hangi binada yapılacak?,exams
+tr-exams-059,Yaz okulu final sınavı ne zaman?,exams
+tr-exams-060,"Sınav evrakım kaybolmuş, notum girilemiyormuş, ne olacak?",exams
+tr-exams-061,Final notum FF görünüyor ama sınava girdim.,exams
+tr-exams-062,Bütünleme sınavına girmek için başvuru yapmak gerekiyor mu?,exams
+tr-exams-063,Sınavlara kaç gün kala program kesinleşir?,exams
+tr-exams-064,sinavda kopya cektigim iddia ediliyor savunma verecegim ne yapmaliyim,exams
+tr-exams-065,"Covid nedeniyle sınava giremedim, rapor yeterli mi?",exams
+tr-exams-066,"Ödev notum sınav notuma eklenmemiş, kime başvurmalıyım?",exams
+tr-exams-067,Sınav kağıdı inceleme günü ne zaman?,exams
+tr-exams-068,Tek ders sınavından kaç almam gerekiyor?,exams
+tr-exams-069,Mazeret sınavına girmezsem tekrar hak verilir mi?,exams
+tr-exams-070,Arasınav yüzde kaç etkiliyor?,exams
+tr-exams-071,"Sınav sırasında rahatsızlandım ve çıkmak zorunda kaldım, sınavım geçersiz mi?",exams
+tr-exams-072,İngilizce muafiyet sınavının sonucuna itiraz edebilir miyim?,exams
+tr-exams-073,final sinavi yerine odev verilecekmiş doğru mu,exams
+tr-exams-074,Bütünleme sınav programı neden hâlâ açıklanmadı?,exams
+tr-exams-075,"Sınav optik formunu yanlış kodladım, düzeltme şansım var mı?",exams
+tr-exams-076,Notlar ilan edildikten sonra itiraz süresi ne zaman başlıyor?,exams
+tr-exams-077,Not yükseltme sınavı var mı?,exams
+tr-exams-078,Uygulama sınavının telafisi için kimden izin alınır?,exams
+tr-exams-079,"Sınav sonucunu öğrenci numarasıyla ilan etmişler, benimki listede yok.",exams
+tr-exams-080,Çakışan sınavlar için çakışma formu nereden doldurulur?,exams
+tr-exams-081,"Vize sınavım hastane randevuma denk geliyor, önceden mazeret bildirebilir miyim?",exams
+tr-exams-082,sinav giris belgesi gerekiyor mu,exams
+tr-exams-083,"Devam zorunluluğunu sağlamadım diye sınava alınmadım, itiraz hakkım var mı?",exams
+tr-exams-084,"Final sınavının saatini öğrenmek istiyorum, sistemde boş görünüyor.",exams
+tr-exams-085,Bütünlemede aldığım not finalden düşükse hangisi geçerli?,exams
+tr-exams-086,"Sınav kağıtları kaç yıl saklanıyor, eski sınavımı görebilir miyim?",exams
+tr-exams-087,"Sınav süresi yetmedi, herkese ek süre verildi bana verilmedi.",exams
+tr-exams-088,Yeterlilik sınavı için başvuru tarihi ne zaman?,exams
+tr-exams-089,Mazeret sınavları finalden önce mi sonra mı yapılıyor?,exams
+tr-exams-090,kaldigim dersin butunlemesi hangi gun,exams
+tr-exams-091,"Sınavda ad soyad yazmayı unuttum, kağıdım değerlendirilir mi?",exams
+tr-exams-092,Sınava girmeme rağmen sistemde devamsız görünüyorum.,exams
+tr-exams-093,Dönem sonu notlarının kesinleşme tarihi nedir?,exams
+tr-exams-094,"Hocam vize notumu yanlış toplamış, düzeltme dilekçesi mi vermeliyim?",exams
+tr-exams-095,"Sınav takvimi ile ders programı çakışıyor, o gün ders yapılacak mı?",exams
+tr-exams-096,Tek ders sınavı sonuçları ne zaman belli olur?,exams
+tr-exams-097,Sınavlar yüz yüze mi yapılacak çevrim içi mi?,exams
+tr-exams-098,Bitirme sınavı jürisi ne zaman toplanacak?,exams
+tr-exams-099,quiz sonuclarina nerden bakiyoruz,exams
+tr-exams-100,Sınav itirazım kabul edildi ama notum hâlâ değişmedi.,exams
+tr-exams-101,Mazeret sınavı için dilekçeye ne eklemem gerekiyor?,exams
+tr-exams-102,"Bağıl değerlendirme sonrası notum düştü, bunun açıklamasını isteyebilir miyim?",exams
+tr-exams-103,"Sınav oturma düzeni rastgele mi, yerimi nereden öğreneceğim?",exams
+tr-exams-104,"Final haftasında askerlik yoklamam var, sınav hakkım saklı kalır mı?",exams
+tr-exams-105,"İki bütünleme sınavım üst üste geliyor, biri ertelenebilir mi?",exams
+tr-exams-106,Geçen dönemki final kağıdıma bakmak için kime başvurmalıyım?,exams
+tr-exams-107,sinav notum girilmemis hocaya ulasamiyorum,exams
+tr-exams-108,Dil sınavı için sınav giriş yerleri açıklandı mı?,exams
+tr-exams-109,"Sınav esnasında telefonum çaldı, tutanak tutuldu, notum iptal olur mu?",exams
+tr-exams-110,Vize sınavının telafisi yapılacak mı?,exams
+tr-fees_scholarships-000,Harç ücretimi nereye yatıracağım?,fees_scholarships
+tr-fees_scholarships-001,Burs başvuruları ne zaman başlıyor?,fees_scholarships
+tr-fees_scholarships-002,harc borcum gorunuyor ama odedim,fees_scholarships
+tr-fees_scholarships-003,Öğrenim ücretini taksitle ödeyebilir miyim?,fees_scholarships
+tr-fees_scholarships-004,Katkı payı son ödeme tarihi nedir?,fees_scholarships
+tr-fees_scholarships-005,"Başarı bursum kesilmiş, nedenini öğrenebilir miyim?",fees_scholarships
+tr-fees_scholarships-006,Fazla yatırdığım harcın iadesini nasıl alırım?,fees_scholarships
+tr-fees_scholarships-007,"İkinci üniversite okuyorum, harç ödemem gerekiyor mu?",fees_scholarships
+tr-fees_scholarships-008,Yemek bursu için kimler başvurabilir?,fees_scholarships
+tr-fees_scholarships-009,Dekontumu sisteme yükledim ama borcum hâlâ silinmedi.,fees_scholarships
+tr-fees_scholarships-010,harc miktari ne kadar bu donem,fees_scholarships
+tr-fees_scholarships-011,Burs sonuçları açıklandı mı?,fees_scholarships
+tr-fees_scholarships-012,Öğrenim ücretinde kardeş indirimi var mı?,fees_scholarships
+tr-fees_scholarships-013,"Süre uzattığım için harç çıkmış, tutarı nasıl hesaplanıyor?",fees_scholarships
+tr-fees_scholarships-014,Şehit ve gazi yakınları için harç muafiyeti var mı?,fees_scholarships
+tr-fees_scholarships-015,"Bursum bu ay yatmadı, ne zaman ödenecek?",fees_scholarships
+tr-fees_scholarships-016,"Ödeme yaparken yanlış öğrenci numarası yazdım, düzeltilebilir mi?",fees_scholarships
+tr-fees_scholarships-017,"KYK kredisi alıyorum, katkı payını devlet mi ödüyor?",fees_scholarships
+tr-fees_scholarships-018,Burs başvurusunda hangi evraklar isteniyor?,fees_scholarships
+tr-fees_scholarships-019,ucret iadesi basvurusu nasil yapilir,fees_scholarships
+tr-fees_scholarships-020,Kredi kartıyla öğrenim ücreti ödenebiliyor mu?,fees_scholarships
+tr-fees_scholarships-021,"Yüzde elli bursluyum, kalan ücretin ödeme planı nasıl?",fees_scholarships
+tr-fees_scholarships-022,Harcı geç ödersem gecikme faizi işler mi?,fees_scholarships
+tr-fees_scholarships-023,Burs yüzdemin düşmemesi için ortalamamın kaç olması gerekiyor?,fees_scholarships
+tr-fees_scholarships-024,Kayıt dondurursam ödediğim ücret geri verilir mi?,fees_scholarships
+tr-fees_scholarships-025,Yabancı uyruklu öğrenciler için öğrenim ücreti ne kadar?,fees_scholarships
+tr-fees_scholarships-026,İhtiyaç bursu mülakatı ne zaman yapılacak?,fees_scholarships
+tr-fees_scholarships-027,"Banka harç ödememi kabul etmedi, sistemde borç görünmüyor dediler.",fees_scholarships
+tr-fees_scholarships-028,"Sayın yetkili, maddi durumum nedeniyle ödeme erteleme talep ediyorum.",fees_scholarships
+tr-fees_scholarships-029,burs kesilmesine itiraz edebilir miyim,fees_scholarships
+tr-fees_scholarships-030,Yaz okulu ücreti kredi başına ne kadar?,fees_scholarships
+tr-fees_scholarships-031,Dereceye girenlere verilen harç muafiyetinden nasıl yararlanırım?,fees_scholarships
+tr-fees_scholarships-032,"Ücretimi ödedim, dekontu size iletmem gerekiyor mu?",fees_scholarships
+tr-fees_scholarships-033,"Bursluluk sınavı var mı, ne zaman yapılıyor?",fees_scholarships
+tr-fees_scholarships-034,İkinci taksit için son gün ne zaman?,fees_scholarships
+tr-fees_scholarships-035,"Öğrenim ücreti faturası alabilir miyim, işverenim ödeyecek.",fees_scholarships
+tr-fees_scholarships-036,Vakıf bursu ile üniversite bursu birlikte alınabiliyor mu?,fees_scholarships
+tr-fees_scholarships-037,Harç iadesi hesabıma ne zaman yatar?,fees_scholarships
+tr-fees_scholarships-038,kismi zamanli ogrenci calisma bursu basvurusu nerede,fees_scholarships
+tr-fees_scholarships-039,"Normal öğrenim süresini aştım, artık ücret ödeyecek miyim?",fees_scholarships
+tr-fees_scholarships-040,"Burs başvuru formunu doldurdum, onaylandığını nereden göreceğim?",fees_scholarships
+tr-fees_scholarships-041,"Ödeme sayfası hata veriyor, param çekildi ama borç duruyor.",fees_scholarships
+tr-fees_scholarships-042,Çift anadal için ayrıca ücret ödeniyor mu?,fees_scholarships
+tr-fees_scholarships-043,Sporcu bursu için başvuru şartları neler?,fees_scholarships
+tr-fees_scholarships-044,Dersten çekilirsem o dersin ücreti iade edilir mi?,fees_scholarships
+tr-fees_scholarships-045,Harç borcu olan öğrenci ders kaydı yapabilir mi?,fees_scholarships
+tr-fees_scholarships-046,Burs miktarları bu yıl artacak mı?,fees_scholarships
+tr-fees_scholarships-047,ogrenim ucreti zamlandi mi,fees_scholarships
+tr-fees_scholarships-048,"Havale ile ödeme yaptım, açıklamaya ne yazmam gerekiyordu?",fees_scholarships
+tr-fees_scholarships-049,Burs için gelir belgesi şart mı?,fees_scholarships
+tr-fees_scholarships-050,Borcum yok yazısı görünmesine rağmen kaydım harçtan dolayı engellenmiş.,fees_scholarships
+tr-fees_scholarships-051,Erken ödeme indirimi uygulanıyor mu?,fees_scholarships
+tr-fees_scholarships-052,Depremzede öğrenciler için ücret muafiyeti devam ediyor mu?,fees_scholarships
+tr-fees_scholarships-053,"Tam burslu öğrenciyim, yaz okulu da burs kapsamında mı?",fees_scholarships
+tr-fees_scholarships-054,Öğrenim kredisi başvurusu üniversiteden mi yapılıyor?,fees_scholarships
+tr-fees_scholarships-055,harc dekontu nereye teslim edilecek,fees_scholarships
+tr-fees_scholarships-056,"Bursum iki dönemdir yatırılmıyor, kiminle görüşmeliyim?",fees_scholarships
+tr-fees_scholarships-057,Taksit ödememi bir hafta geciktirsem sorun olur mu?,fees_scholarships
+tr-fees_scholarships-058,Ücret iadesi için IBAN bilgimi nereye bildireceğim?,fees_scholarships
+tr-fees_scholarships-059,Akademik başarı bursu sıralaması nasıl belirleniyor?,fees_scholarships
+tr-fees_scholarships-060,Engelli öğrenci harç indirimi için rapor oranı kaç olmalı?,fees_scholarships
+tr-fees_scholarships-061,Kredi başı ücret mi ödüyoruz yoksa dönemlik sabit ücret mi?,fees_scholarships
+tr-fees_scholarships-062,"Burs başvurum reddedildi, gerekçesini öğrenmek istiyorum.",fees_scholarships
+tr-fees_scholarships-063,Ödeme planımı yeniden yapılandırabilir miyiz?,fees_scholarships
+tr-fees_scholarships-064,ikinci ogretim harci ne kadar oldu,fees_scholarships
+tr-fees_scholarships-065,"Üniversiteye borcum var mı, nereden sorgulayabilirim?",fees_scholarships
+tr-fees_scholarships-066,"Burs taahhütnamesini imzalamadım, bursum yanar mı?",fees_scholarships
+tr-fees_scholarships-067,"Mezun durumdayım ama harç borcu çıkmış, bu doğru mu?",fees_scholarships
+tr-fees_scholarships-068,Burs için kefil gerekiyor mu?,fees_scholarships
+tr-fees_scholarships-069,Ücret ödemesinde burs indirimim uygulanmamış.,fees_scholarships
+tr-fees_scholarships-070,"Yatay geçişle geldim, ÖSYM bursum devam eder mi?",fees_scholarships
+tr-fees_scholarships-071,Öğrenim ücretini dolar olarak mı ödeyeceğim?,fees_scholarships
+tr-fees_scholarships-072,Yemekhane bursu kartıma tanımlanmamış.,fees_scholarships
+tr-fees_scholarships-073,harcımı yatırdım ama sistemde hala ödenmedi yazıyor,fees_scholarships
+tr-fees_scholarships-074,Bursumu başka bir hesaba yatırtabilir miyim?,fees_scholarships
+tr-fees_scholarships-075,Katkı payı kredisi çıkan öğrenciler harç yatıracak mı?,fees_scholarships
+tr-fees_scholarships-076,Ödeme yaptığım halde gecikme cezası kesilmiş.,fees_scholarships
+tr-fees_scholarships-077,"Burs devam koşulu olan kredi sayısını tamamlayamadım, ne olur?",fees_scholarships
+tr-fees_scholarships-078,Hazırlık sınıfı ücreti bölüm ücretiyle aynı mı?,fees_scholarships
+tr-fees_scholarships-079,"Babam işsiz kaldı, acil destek bursu gibi bir imkan var mı?",fees_scholarships
+tr-fees_scholarships-080,İade talebim kaç iş gününde sonuçlanır?,fees_scholarships
+tr-fees_scholarships-081,Özel yetenek bursuna başvurmak istiyorum.,fees_scholarships
+tr-fees_scholarships-082,"Ücret dekontunda adım yanlış yazılmış, sorun olur mu?",fees_scholarships
+tr-fees_scholarships-083,burs mulakatina cagrildim ne sorulur ve nerede yapılacak,fees_scholarships
+tr-fees_scholarships-084,Öğrenim ücretinin tamamını peşin öderseniz indirim oluyor mu?,fees_scholarships
+tr-fees_scholarships-085,Uzatmalı öğrenci harcını ders başına mı ödüyoruz?,fees_scholarships
+tr-fees_scholarships-086,"Bursumun süresi kaç yıl, hazırlık dahil mi?",fees_scholarships
+tr-fees_scholarships-087,Harç ödemesi için hangi bankalar anlaşmalı?,fees_scholarships
+tr-fees_scholarships-088,Destek bursu başvurum için ikametgah belgesi yeterli mi?,fees_scholarships
+tr-fees_scholarships-089,Ücret iadesi dilekçesini kime hitaben yazmalıyım?,fees_scholarships
+tr-fees_scholarships-090,Geçen dönemden kalan borcum bu döneme faiziyle mi eklenmiş?,fees_scholarships
+tr-fees_scholarships-091,Burs komisyonu ne zaman toplanıyor?,fees_scholarships
+tr-fees_scholarships-092,odeme yapamadim kaydim silinir mi,fees_scholarships
+tr-fees_scholarships-093,Disiplin cezası alınca burs kesiliyor mu?,fees_scholarships
+tr-fees_scholarships-094,Harç muafiyeti için başvurmam mı gerekiyor yoksa otomatik mi tanımlanıyor?,fees_scholarships
+tr-fees_scholarships-095,"Ödeme ekranında tutar sıfır görünüyor, ödeme yapmama gerek yok mu?",fees_scholarships
+tr-fees_scholarships-096,Burs başvuru süresi uzatıldı mı?,fees_scholarships
+tr-fees_scholarships-097,"Yanlışlıkla iki kez ödeme yaptım, birini geri alabilir miyim?",fees_scholarships
+tr-fees_scholarships-098,Araştırma görevlisi çocuklarına indirim uygulanıyor mu?,fees_scholarships
+tr-fees_scholarships-099,Bursum neden eksik yatırıldı?,fees_scholarships
+tr-fees_scholarships-100,ogrenim ucreti odeme tarihleri aciklandi mi,fees_scholarships
+tr-fees_scholarships-101,Kısmi burs oranımı yükseltmek için sınava girebilir miyim?,fees_scholarships
+tr-fees_scholarships-102,Çalışma bursunda saatlik ücret ne kadar ve ödeme ne zaman yapılıyor?,fees_scholarships
+tr-fees_scholarships-103,"Maddi sıkıntı nedeniyle ücretimi ödeyemiyorum, yardım fonu var mı?",fees_scholarships
+tr-fees_scholarships-104,Burslu öğrenci kayıt dondurursa bursu devam eder mi?,fees_scholarships
+tr-fees_scholarships-105,"Ek ders ücreti çıkmış, neden fazladan ücret istendiğini anlamadım.",fees_scholarships
+tr-fees_scholarships-106,Mahsup işlemi ile fazla ödememi gelecek döneme aktarabilir miyiz?,fees_scholarships
+tr-fees_scholarships-107,Mezunlara yüksek lisans ücretinde indirim var mı?,fees_scholarships
+tr-fees_scholarships-108,"Harç bilgilerimde fakülte yanlış görünüyor, tutar da farklı çıkmış.",fees_scholarships
+tr-fees_scholarships-109,burs basvuru sonucum beklemede gorunuyor,fees_scholarships
+tr-fees_scholarships-110,Yurt dışı değişim döneminde öğrenim ücreti ödemeye devam ediyor muyum?,fees_scholarships
+tr-internship-000,Staj başvurusu nasıl yapılıyor?,internship
+tr-internship-001,Zorunlu staj kaç iş günü?,internship
+tr-internship-002,staj defterimi nereye teslim edecegim,internship
+tr-internship-003,Staj sigortası girişimi kim yapıyor?,internship
+tr-internship-004,"Staj yeri bulamadım, üniversite yardımcı oluyor mu?",internship
+tr-internship-005,"Staj kabul formunu firmaya imzalattım, şimdi ne yapmalıyım?",internship
+tr-internship-006,Yaz stajı için son başvuru tarihi ne zaman?,internship
+tr-internship-007,"Stajım kabul edildi mi, sonucu nereden öğrenebilirim?",internship
+tr-internship-008,Staj raporu hangi formatta yazılmalı?,internship
+tr-internship-009,Yurt dışında staj yapabilir miyim?,internship
+tr-internship-010,stajimi donem icinde yapabilir miyim,internship
+tr-internship-011,"SGK işe giriş bildirgem henüz gelmedi, stajım pazartesi başlıyor.",internship
+tr-internship-012,Staj değerlendirme formunu firma mı gönderecek?,internship
+tr-internship-013,"Gönüllü staj yapmak istiyorum, sigortamı okul karşılıyor mu?",internship
+tr-internship-014,"Staj komisyonu stajımı reddetmiş, itiraz edebilir miyim?",internship
+tr-internship-015,Staj yapacağım şirketin en az kaç mühendis çalıştırması gerekiyor?,internship
+tr-internship-016,İkinci stajımı aynı yerde yapabilir miyim?,internship
+tr-internship-017,"Staj tarihlerini değiştirmek istiyorum, sigorta girişim yapıldı.",internship
+tr-internship-018,Staj defteri onaylatma işlemini kim yapıyor?,internship
+tr-internship-019,staj mulakati ne zaman,internship
+tr-internship-020,Uzaktan staj kabul ediliyor mu?,internship
+tr-internship-021,Staj süresince rapor alırsam eksik günleri nasıl tamamlarım?,internship
+tr-internship-022,"Stajımı yarıda bırakmak zorunda kaldım, sigorta çıkışı için ne yapmalıyım?",internship
+tr-internship-023,Erasmus stajı için başvuru koşulları neler?,internship
+tr-internship-024,"Staj ücreti alacağım, okula bildirmem gerekiyor mu?",internship
+tr-internship-025,İşyeri eğitimi ile staj aynı şey mi?,internship
+tr-internship-026,Staj sunumu ne zaman yapılacak?,internship
+tr-internship-027,"Staj zorunluluk yazısı alabilir miyim, firma talep ediyor.",internship
+tr-internship-028,Çalıştığım işyerinde geçen süre staj yerine sayılır mı?,internship
+tr-internship-029,staj evraklarini kargoyla gonderebilir miyim,internship
+tr-internship-030,"Staj notum sisteme girilmedi, mezuniyetim buna bağlı.",internship
+tr-internship-031,"Sayın yetkili, staj başvuru formumun onaylanmasını rica ederim.",internship
+tr-internship-032,Yaz okulu ile staj aynı anda yapılabiliyor mu?,internship
+tr-internship-033,Staj protokolünü üniversite adına kim imzalıyor?,internship
+tr-internship-034,"Staj yerim değişti, yeni firma için evrakları baştan mı hazırlayacağım?",internship
+tr-internship-035,Staj komisyonu toplantısı ne zaman?,internship
+tr-internship-036,İş sağlığı ve güvenliği eğitimi staj için zorunlu mu?,internship
+tr-internship-037,Stajda cumartesi günleri iş günü sayılıyor mu?,internship
+tr-internship-038,Staj defterinin her sayfasına kaşe ve imza gerekiyor mu?,internship
+tr-internship-039,staj icin sigorta basvurusu kac gun once yapilmali,internship
+tr-internship-040,Aile şirketinde staj yapmama izin veriliyor mu?,internship
+tr-internship-041,"Staj dosyamı geç teslim ettim, kabul edilir mi?",internship
+tr-internship-042,Üçüncü sınıfı bitirmeden staja başlayabilir miyim?,internship
+tr-internship-043,"Stajımın kaç günü kabul edildi, öğrenebilir miyim?",internship
+tr-internship-044,"Firma staj devam çizelgesini kaybetmiş, yeniden düzenlenebilir mi?",internship
+tr-internship-045,Staj için önerdiğiniz anlaşmalı kurumlar var mı?,internship
+tr-internship-046,Kamu kurumunda staj başvurusu için üniversiteden yazı gerekiyor.,internship
+tr-internship-047,"Staj başlangıç tarihim finallerle çakışıyor, sorun olur mu?",internship
+tr-internship-048,"Staj muafiyeti için başvurabilir miyim, daha önce sektörde çalıştım.",internship
+tr-internship-049,intörn mühendis olarak işe alındım bu zorunlu staja sayılır mı,internship
+tr-internship-050,Staj sicil fişi kapalı zarfta mı gelmeli?,internship
+tr-internship-051,Stajı iki farklı firmada bölerek yapabilir miyim?,internship
+tr-internship-052,"Staj başvuru sisteminde firma bilgilerini giremiyorum, vergi numarası hatası veriyor.",internship
+tr-internship-053,Stajım onaylandıktan sonra tarihleri öne çekebilir miyim?,internship
+tr-internship-054,Uzun dönem staj programına nasıl katılabilirim?,internship
+tr-internship-055,Staj raporumu intihal programından geçirmem gerekiyor mu?,internship
+tr-internship-056,Laboratuvarda yaptığım çalışma staj olarak kabul edilir mi?,internship
+tr-internship-057,"Staj sigortam için genel sağlık sigortası beyanı istiyorlar, bu ne demek?",internship
+tr-internship-058,stajin bitti evraklari ne zamana kadar getirmem lazim,internship
+tr-internship-059,Staj koordinatörünün görüşme saatleri nedir?,internship
+tr-internship-060,Yaz stajımı yirmi iş gününden otuz iş gününe uzatmak istiyorum.,internship
+tr-internship-061,"Staj yaptığım firma defterimi imzalamıyor, ne yapabilirim?",internship
+tr-internship-062,"Staj kabul yazısı İngilizce düzenlenebilir mi, yabancı firma istiyor.",internship
+tr-internship-063,Resmi tatiller staj gününden düşüyor mu?,internship
+tr-internship-064,Staj yerini kendim mi bulmalıyım yoksa bölüm mü yerleştiriyor?,internship
+tr-internship-065,Mezun olduktan sonra eksik stajımı tamamlayabilir miyim?,internship
+tr-internship-066,Stajyer olarak çalışırken iş kazası geçirirsem sigorta kapsıyor mu?,internship
+tr-internship-067,Staj defterimi dijital olarak teslim edebilir miyim?,internship
+tr-internship-068,birinci staj ile ikinci staj arasinda fark var mi,internship
+tr-internship-069,"Staj başvurum sistemde beklemede kaldı, onaylayacak kişi kim?",internship
+tr-internship-070,"Devlet katkısı için firma hangi formu dolduracak, staj ücretim için.",internship
+tr-internship-071,Stajımı tamamladım ama firma değerlendirme formunu göndermedi.,internship
+tr-internship-072,Staj yönergesine nereden ulaşabilirim?,internship
+tr-internship-073,Donanım stajı ve yazılım stajı ayrı mı yapılmalı?,internship
+tr-internship-074,Staj görüşmesi için bölümden referans mektubu alabilir miyim?,internship
+tr-internship-075,Hazırlık öğrencisi staj yapabilir mi?,internship
+tr-internship-076,Stajda günlük çalışma süresi en az kaç saat olmalı?,internship
+tr-internship-077,staj sonuclari aciklandi mi,internship
+tr-internship-078,Hastane stajı rotasyon listesi ne zaman belli olacak?,internship
+tr-internship-079,"Staj döneminde ders alabilir miyim, çakışma olur mu?",internship
+tr-internship-080,"Staj yapacağım firma sözleşme istiyor, üniversitenin hazır bir şablonu var mı?",internship
+tr-internship-081,Stajım reddedilirse yeniden yapmak zorunda mıyım?,internship
+tr-internship-082,Pedagojik formasyon için okul stajı nasıl ayarlanıyor?,internship
+tr-internship-083,Staj defterini el yazısıyla mı doldurmalıyım?,internship
+tr-internship-084,"Sigorta giriş belgemde tarih yanlış, staja başlamadan düzeltilmesi lazım.",internship
+tr-internship-085,Stajı kış tatilinde yapma imkanım var mı?,internship
+tr-internship-086,yurtdisi staj icin sigortayi kim yapiyor,internship
+tr-internship-087,"Staj yaptığım yer başka şehirde, denetim nasıl yapılacak?",internship
+tr-internship-088,"Çift anadal yapıyorum, tek staj iki bölüm için de geçerli olur mu?",internship
+tr-internship-089,Staj jürisi sunumda nelere bakıyor?,internship
+tr-internship-090,Staj başvurusu için transkript eklemem şart mı?,internship
+tr-internship-091,"Staj süremin bir kısmı kabul edilmemiş, eksik günleri ne zaman tamamlayabilirim?",internship
+tr-internship-092,"Firma staj başlangıcını erteledi, okula nasıl bildireceğim?",internship
+tr-internship-093,Staj değerlendirme sonucuna itiraz süresi var mı?,internship
+tr-internship-094,stajda maas aliyorsam sgk primini kim oduyor,internship
+tr-internship-095,Teknokentte bir girişimde staj yapsam kabul edilir mi?,internship
+tr-internship-096,Staj formundaki işyeri onayı için ıslak imza zorunlu mu?,internship
+tr-internship-097,Stajyer kimlik kartı ya da staj için tanıtım yazısı veriliyor mu?,internship
+tr-internship-098,"Staj bitiş tarihim dönemin ilk haftasına sarkıyor, izin verilir mi?",internship
+tr-internship-099,"Staj dersinden kaldım yazıyor, oysa defterimi teslim etmiştim.",internship
+tr-internship-100,İkinci sınıf sonunda staj yapma hakkım var mı?,internship
+tr-internship-101,Stajımı araştırma projesiyle değiştirebilir miyim?,internship
+tr-internship-102,Zorunlu stajımı yaz yerine güz döneminde tam zamanlı yapmak istiyorum.,internship
+tr-internship-103,Staj yapacağım kurum benden üniversite onaylı sigorta yazısı bekliyor.,internship
+tr-internship-104,staj basvuru formu nerde bulamadım,internship
+tr-internship-105,Stajda devamsızlık hakkı kaç gün?,internship
+tr-internship-106,Staj sonunda firmadan alacağım belgede neler yazmalı?,internship
+tr-internship-107,"Staj komisyonuna dilekçeyle başvurdum, cevap ne zaman gelir?",internship
+tr-internship-108,Stajımı kendi kurduğum şirkette yapmam mümkün mü?,internship
+tr-internship-109,Staj başvuru onayı için bölüm başkanının imzası gerekiyor mu?,internship
+tr-internship-110,Klinik staj grupları açıklandı mı?,internship
+tr-it_access-000,Öğrenci bilgi sistemine giriş yapamıyorum.,it_access
+tr-it_access-001,"Şifremi unuttum, nasıl sıfırlayabilirim?",it_access
+tr-it_access-002,sifre degistirme maili gelmiyor,it_access
+tr-it_access-003,Okul e-posta hesabım kilitlendi.,it_access
+tr-it_access-004,Kampüs wifi ağına bağlanamıyorum.,it_access
+tr-it_access-005,Sisteme girerken kullanıcı adı veya parola hatalı diyor ama doğru yazıyorum.,it_access
+tr-it_access-006,İki adımlı doğrulama kodu telefonuma gelmiyor.,it_access
+tr-it_access-007,Öğrenci mail adresim ne zaman açılır?,it_access
+tr-it_access-008,Uzaktan eğitim sistemine girince sayfa boş geliyor.,it_access
+tr-it_access-009,"Telefon numaram değişti, doğrulama kodunu alamıyorum.",it_access
+tr-it_access-010,eduroam baglanmiyor,it_access
+tr-it_access-011,"Hesabım askıya alınmış görünüyor, neden olabilir?",it_access
+tr-it_access-012,Otomasyon sistemi sürekli oturumu kapatıyor.,it_access
+tr-it_access-013,VPN ile kütüphane veritabanlarına nasıl bağlanırım?,it_access
+tr-it_access-014,"E-posta kotam dolmuş, artırılabilir mi?",it_access
+tr-it_access-015,"Yeni kayıt oldum, kullanıcı adım ve ilk şifrem nedir?",it_access
+tr-it_access-016,"Mobil uygulama açılmıyor, güncelleme sonrası sürekli kapanıyor.",it_access
+tr-it_access-017,Parolamı sıfırladım ama yeni parolayla da giriş olmuyor.,it_access
+tr-it_access-018,Öğrenci hesabımla lisanslı Office programını nasıl indirebilirim?,it_access
+tr-it_access-019,sisteme giremiyorum sayfa hata veriyor,it_access
+tr-it_access-020,Bilgisayar laboratuvarındaki makinelerde oturum açamıyorum.,it_access
+tr-it_access-021,"Kurumsal e-postama gelen kutusundan ulaşamıyorum, yönlendirme yapabilir miyiz?",it_access
+tr-it_access-022,"Hesabım başka biri tarafından ele geçirilmiş olabilir, şüpheli girişler var.",it_access
+tr-it_access-023,Tek şifre sistemi ile giriş yapınca yetkiniz yok uyarısı alıyorum.,it_access
+tr-it_access-024,"Mezun oldum, okul mailim kapatılacak mı?",it_access
+tr-it_access-025,"Kablosuz ağ şifresi nedir, misafir olarak nasıl bağlanırım?",it_access
+tr-it_access-026,Şifre sıfırlama bağlantısının süresi dolmuş diyor.,it_access
+tr-it_access-027,"Öğrenci numaramla sisteme kayıt olamıyorum, böyle bir kullanıcı yok hatası çıkıyor.",it_access
+tr-it_access-028,obs acilmiyor baska tarayicida da denedim,it_access
+tr-it_access-029,"Çevrimiçi ders platformunda derslerim görünmüyor, hesabım eşleşmemiş sanırım.",it_access
+tr-it_access-030,"Güvenlik sorusunun cevabını hatırlamıyorum, hesabımı nasıl kurtarırım?",it_access
+tr-it_access-031,"E-posta adresimdeki soyadımı güncelletmek istiyorum, evlendim.",it_access
+tr-it_access-032,"Yurt dışındayım, sisteme erişim engelli görünüyor.",it_access
+tr-it_access-033,"Kampüste internet çok yavaş, yurtta hiç çekmiyor.",it_access
+tr-it_access-034,"Yazıcı sistemine kartımı tanımlayamıyorum, kullanıcı bulunamadı diyor.",it_access
+tr-it_access-035,"Çok fazla hatalı deneme yaptım, hesabım ne zaman açılır?",it_access
+tr-it_access-036,"Sistem bakımda yazıyor, ne zaman erişime açılacak?",it_access
+tr-it_access-037,Matlab lisansı için öğrenci hesabı nasıl oluşturulur?,it_access
+tr-it_access-038,mail sifremi unuttum kurtarma telefonu da eski,it_access
+tr-it_access-039,Doğrulama e-postası spam klasörüne de düşmüyor.,it_access
+tr-it_access-040,Okul hesabımla Teams'e giriş yapamıyorum.,it_access
+tr-it_access-041,Sisteme girdiğimde başka bir öğrencinin bilgileri çıkıyor.,it_access
+tr-it_access-042,"Parola en az kaç karakter olmalı, sistem kabul etmiyor.",it_access
+tr-it_access-043,"Sertifika hatası veriyor, öğrenci portalı güvenli değil diye uyarı çıkıyor.",it_access
+tr-it_access-044,Uzaktan erişim için proxy ayarlarını nasıl yapacağım?,it_access
+tr-it_access-045,E-devlet ile giriş seçeneği çalışmıyor.,it_access
+tr-it_access-046,"Kimlik kartımla turnikeden geçemiyorum, kart sistemde tanımsız görünüyor.",it_access
+tr-it_access-047,"Hesabımın süresi dolmuş, yeniden etkinleştirilmesini istiyorum.",it_access
+tr-it_access-048,ogrenci mailime giris yapamiyorum sifre yanlis diyor,it_access
+tr-it_access-049,"Canlı derse bağlanamıyorum, bağlantı zaman aşımına uğruyor.",it_access
+tr-it_access-050,"Sunucuya ssh erişimi için hesap talep ediyorum, bitirme projem için gerekiyor.",it_access
+tr-it_access-051,"Telefonumu değiştirdim, kimlik doğrulayıcı uygulamayı yeniden nasıl kurarım?",it_access
+tr-it_access-052,"Sistem şifremi sürekli değiştirmemi istiyor, döngüye girdi.",it_access
+tr-it_access-053,Wifi'a bağlanıyorum ama internet yok.,it_access
+tr-it_access-054,"Okul mailinden mail gönderemiyorum, alabiliyorum sadece.",it_access
+tr-it_access-055,"Portalda profil fotoğrafım yüklenmiyor, dosya hatası veriyor.",it_access
+tr-it_access-056,"Kullanıcı adımı unuttum, öğrenci numaram mıydı?",it_access
+tr-it_access-057,"Tarayıcı çerez hatası veriyor, giriş sayfası yenilenip duruyor.",it_access
+tr-it_access-058,bilgi sistemi telefondan acilmiyor,it_access
+tr-it_access-059,"Hesabımda çift kayıt oluşmuş, eski öğrenci numaram ile yenisi karışmış.",it_access
+tr-it_access-060,Kütüphane sistemine okul hesabımla giremiyorum.,it_access
+tr-it_access-061,Öğrenci e-postamı kişisel Gmail'ime yönlendirebilir miyim?,it_access
+tr-it_access-062,"Bulut depolama alanım dolmuş, okul hesabının kotası ne kadar?",it_access
+tr-it_access-063,"Kampüs ağına cihaz kaydı nasıl yapılıyor, MAC adresi mi gerekiyor?",it_access
+tr-it_access-064,"Giriş ekranında captcha görünmüyor, o yüzden devam edemiyorum.",it_access
+tr-it_access-065,Parola sıfırlama için kimliğimle şahsen mi gelmem gerekiyor?,it_access
+tr-it_access-066,"Sisteme sadece okul ağından mı girilebiliyor, evden açılmıyor.",it_access
+tr-it_access-067,"Zoom lisansım tanımlanmamış, kırk dakikada kapanıyor.",it_access
+tr-it_access-068,sifremi kac kere yanlis girdim bilmiyorum hesap bloke oldu,it_access
+tr-it_access-069,"Öğrenci portalındaki iletişim bilgilerimi güncelleyemiyorum, kaydet tuşu çalışmıyor.",it_access
+tr-it_access-070,"Eski öğrenciyim, yeniden kayıt oldum, eski hesabım açılabilir mi?",it_access
+tr-it_access-071,Laboratuvar bilgisayarına program kurmak için yönetici yetkisi lazım.,it_access
+tr-it_access-072,"E-postalarım gelmiyor, hocaların gönderdiği duyurular ulaşmıyor.",it_access
+tr-it_access-073,Mobil uygulamada bildirimler gelmiyor ve giriş yapınca atıyor.,it_access
+tr-it_access-074,Kampüs kartıma yüklediğim bakiye sistemde görünmüyor.,it_access
+tr-it_access-075,Sınav sistemine giriş için tarayıcı kilidi programı kurulmuyor.,it_access
+tr-it_access-076,Hesabıma yabancı bir ülkeden giriş yapıldı uyarısı aldım.,it_access
+tr-it_access-077,kullanici adi sifre nereden aliniyor yeni ogrenciyim,it_access
+tr-it_access-078,"Okul hesabımdaki dosyalarım silinmiş, geri getirilebilir mi?",it_access
+tr-it_access-079,"Çok faktörlü doğrulamayı kapatabilir miyim, sürekli sorun çıkarıyor.",it_access
+tr-it_access-080,Sistemde yanlış e-posta adresi kayıtlı olduğu için şifre yenileyemiyorum.,it_access
+tr-it_access-081,Uzaktan masaüstü ile laboratuvar bilgisayarına bağlanmak istiyorum.,it_access
+tr-it_access-082,Yurt internetine giriş için istenen kullanıcı bilgileri hangisi?,it_access
+tr-it_access-083,Öğrenci hesabım hangi yazılımlara ücretsiz erişim sağlıyor?,it_access
+tr-it_access-084,"Giriş yaptıktan sonra menüler görünmüyor, sayfa yarım yükleniyor.",it_access
+tr-it_access-085,Parolamı değiştirdikten sonra telefonumdaki mail uygulaması çalışmaz oldu.,it_access
+tr-it_access-086,ders videolari acilmiyor erisim reddedildi yaziyor,it_access
+tr-it_access-087,"Sistemden çıkış yapamıyorum, ortak bilgisayarda hesabım açık kaldı.",it_access
+tr-it_access-088,"Öğrenci e-posta adresimin formatı nedir, numara mı isim mi?",it_access
+tr-it_access-089,"Hesabıma yeni cihazdan girince onay istiyor, onay ekranı gelmiyor.",it_access
+tr-it_access-090,"İnternet erişimim kampüste kısıtlanmış, bazı sitelere giremiyorum.",it_access
+tr-it_access-091,Kayıt sırasında verdiğim e-postaya aktivasyon bağlantısı ulaşmadı.,it_access
+tr-it_access-092,"Portal İngilizce açılıyor, dili Türkçeye çeviremiyorum.",it_access
+tr-it_access-093,"Github öğrenci paketi için okul mailimin doğrulanması gerekiyor, mail aktif değil.",it_access
+tr-it_access-094,sifre sifirlama ekrani tc kimlik no kabul etmiyor,it_access
+tr-it_access-095,"Sunucu hatası 500 alıyorum, not görüntüleme sayfası açılmıyor.",it_access
+tr-it_access-096,"Bilgi işlem ofisi nerede, hesabımla ilgili yüz yüze destek almak istiyorum.",it_access
+tr-it_access-097,"Okul e-postama gelen şüpheli bir mailde şifremi girdim, ne yapmalıyım?",it_access
+tr-it_access-098,Kablolu internet için oda prizim çalışmıyor.,it_access
+tr-it_access-099,"Hesabım pasif görünüyor, mezun değilim, hâlâ öğrenciyim.",it_access
+tr-it_access-100,"Oturum açma sayfası sürekli başa dönüyor, şifreyi kabul edip tekrar soruyor.",it_access
+tr-it_access-101,"Ödev yükleme sistemi dosyamı kabul etmiyor, yetki hatası veriyor.",it_access
+tr-it_access-102,"Akıllı telefonum kayboldu, doğrulama uygulaması ondaydı, hesabıma giremiyorum.",it_access
+tr-it_access-103,ogrenci bilgi sistemi sifremi nasil alirim,it_access
+tr-it_access-104,Sanal masaüstü hizmetine bağlanırken lisans hatası alıyorum.,it_access
+tr-it_access-105,"Kullanıcı hesabımın yetkileri eksik, danışman ekranı yerine öğrenci ekranı açılmalıydı.",it_access
+tr-it_access-106,E-posta imzamı ve görünen adımı nasıl değiştiririm?,it_access
+tr-it_access-107,Ağ sürücüsündeki proje klasörüne erişim iznim kaldırılmış.,it_access
+tr-it_access-108,Sistem saat aşımı yüzünden formu doldururken sürekli atıyor.,it_access
+tr-it_access-109,Kampüs dışından kütüphane e-kaynaklarına erişmek için hangi hesabı kullanmalıyım?,it_access
+tr-it_access-110,wifi sifresi degismis yenisini nerden ogrenicem,it_access
+tr-graduation-000,Diplomamı ne zaman alabilirim?,graduation
+tr-graduation-001,Mezuniyet töreni hangi tarihte yapılacak?,graduation
+tr-graduation-002,gecici mezuniyet belgesi nasil alinir,graduation
+tr-graduation-003,Mezuniyet için kaç AKTS tamamlamam gerekiyor?,graduation
+tr-graduation-004,"Diplomamı kaybettim, ikinci nüsha çıkartabilir miyim?",graduation
+tr-graduation-005,İlişik kesme işlemleri için hangi birimlere gitmem lazım?,graduation
+tr-graduation-006,Mezuniyet başvurusu yapmam gerekiyor mu yoksa otomatik mi?,graduation
+tr-graduation-007,Diploma eki veriliyor mu?,graduation
+tr-graduation-008,"Mezun durumuna geçtim mi, nasıl öğrenebilirim?",graduation
+tr-graduation-009,Cübbe ve kep nereden alınıyor?,graduation
+tr-graduation-010,diplomam hazir mi,graduation
+tr-graduation-011,Diplomamı başkası teslim alabilir mi?,graduation
+tr-graduation-012,Onur belgesi mezuniyette mi veriliyor?,graduation
+tr-graduation-013,Mezuniyet ortalamam kaç olmalı?,graduation
+tr-graduation-014,"Tek dersle mezuniyetim uzadı, diplomam hangi tarihli olacak?",graduation
+tr-graduation-015,E-devlette mezun bilgim görünmüyor.,graduation
+tr-graduation-016,"Diplomada ismim yanlış yazılmış, değiştirilebilir mi?",graduation
+tr-graduation-017,Mezuniyet töreni için davetiye kaç kişilik?,graduation
+tr-graduation-018,İlişik kesme formunu kimlere imzalatmam gerekiyor?,graduation
+tr-graduation-019,mezuniyet icin staj notunun girilmesi sart mi,graduation
+tr-graduation-020,Geçici mezuniyet belgem kaç gün geçerli?,graduation
+tr-graduation-021,Diplomamın apostil onayını nasıl yaptırırım?,graduation
+tr-graduation-022,Mezuniyet kararım ne zaman çıkar?,graduation
+tr-graduation-023,Diploma teslimi için hangi evrakları getirmeliyim?,graduation
+tr-graduation-024,Yüksek onur öğrencisi olmak için ortalama şartı nedir?,graduation
+tr-graduation-025,Mezuniyet fotoğraf çekimi ne zaman?,graduation
+tr-graduation-026,Çift anadal diplomamı ana dal diplomamla birlikte mi alacağım?,graduation
+tr-graduation-027,Diplomamı kargoyla adresime gönderir misiniz?,graduation
+tr-graduation-028,"Mezuniyetime hangi dersler engel oluyor, eksiklerimi görebilir miyim?",graduation
+tr-graduation-029,"Sayın yetkili, mezuniyet işlemlerimin başlatılmasını arz ederim.",graduation
+tr-graduation-030,mezun oldum diploma almaya ne zaman geleyim,graduation
+tr-graduation-031,Diploma üzerinde bölüm adı İngilizce yazıyor mu?,graduation
+tr-graduation-032,Mezuniyet töreninde isim okunması için kayıt gerekiyor mu?,graduation
+tr-graduation-033,"YÖKSİS'e mezuniyet bilgim işlenmemiş, işe girişte lazım.",graduation
+tr-graduation-034,Diploma kayıp ilanı vermem gerekiyor mu yenisi için?,graduation
+tr-graduation-035,"Bölüm birincisi olarak mezun oluyorum, belgesi ayrıca veriliyor mu?",graduation
+tr-graduation-036,Mezuniyet için yabancı dil şartını sağlamam gerekiyor mu?,graduation
+tr-graduation-037,Öğrenci kimliğimi ilişik keserken teslim etmek zorunda mıyım?,graduation
+tr-graduation-038,"Diplomam yırtıldı, yenilenmesi mümkün mü?",graduation
+tr-graduation-039,Yan dal sertifikamı mezuniyette mi alacağım?,graduation
+tr-graduation-040,mezuniyet toreni saat kacta ve nerede,graduation
+tr-graduation-041,Dönem ortasında mezun olursam törene katılabilir miyim?,graduation
+tr-graduation-042,Diploma numaramı öğrenmek istiyorum.,graduation
+tr-graduation-043,"Mezuniyet için kütüphaneye borcum olmaması gerekiyormuş, nasıl kapatırım?",graduation
+tr-graduation-044,Diplomamın aslı gibidir onaylı örneğini alabilir miyim?,graduation
+tr-graduation-045,"Lisans diplomam yüksek lisans kaydına yetişmeyecek, geçici belge yeterli olur mu?",graduation
+tr-graduation-046,Mezuniyet transkriptim diplomayla beraber mi veriliyor?,graduation
+tr-graduation-047,"Azami süre doldu ve mezun olamadım, ilişiğim kesilecek mi?",graduation
+tr-graduation-048,Mezuniyet tarihi olarak hangi tarih esas alınıyor?,graduation
+tr-graduation-049,Tören için cübbe depozitosu ne kadar?,graduation
+tr-graduation-050,ilisik kesme belgesini online yapabiliyor muyuz,graduation
+tr-graduation-051,"Diplomamı yurt dışında kullanacağım, İngilizce diploma veriyor musunuz?",graduation
+tr-graduation-052,Mezuniyet şartlarını sağladım ama sistemde hâlâ öğrenci görünüyorum.,graduation
+tr-graduation-053,Diploma teslim saatleri nedir?,graduation
+tr-graduation-054,Mezunlar derneğine nasıl üye olabilirim?,graduation
+tr-graduation-055,"Mezuniyet ortalamam iki nokta sıfırın altında, ne yapabilirim?",graduation
+tr-graduation-056,Mezuniyet töreni velilere açık mı?,graduation
+tr-graduation-057,"Ön lisans diplomamı almadan lisansa devam ettim, şimdi alabilir miyim?",graduation
+tr-graduation-058,Diploma harcı diye bir ödeme var mı?,graduation
+tr-graduation-059,mezun olabilmem icin kac dersim kaldi nerden bakarim,graduation
+tr-graduation-060,Mezuniyet belgemde mezuniyet derecem yazıyor mu?,graduation
+tr-graduation-061,"Diplomamı yıllar önce almamıştım, arşivden hâlâ alabilir miyim?",graduation
+tr-graduation-062,"Mezun olmadan askerlik için sevk tehiri iptali nasıl oluyor, ilişik kesince ne olacak?",graduation
+tr-graduation-063,Mezuniyet yıllığı için fotoğraf nereye gönderilecek?,graduation
+tr-graduation-064,"Diploma basımı gecikti dediler, tahmini ne zaman gelir?",graduation
+tr-graduation-065,Mezun kartı çıkartmak istiyorum.,graduation
+tr-graduation-066,"Bütün derslerimi verdim, mezuniyet onayım neden bekliyor?",graduation
+tr-graduation-067,"Soyadım değişti, diplomam yeni soyadımla düzenlenebilir mi?",graduation
+tr-graduation-068,Mezuniyet belgesi ile diploma arasındaki fark nedir?,graduation
+tr-graduation-069,toren provasi ne zaman yapilacak,graduation
+tr-graduation-070,"Yaz okulu sonunda mezun oluyorum, diplomam eylülde mi çıkar?",graduation
+tr-graduation-071,Mezuniyet komisyonu toplandı mı?,graduation
+tr-graduation-072,Diplomam için fotoğraf vermem gerekiyor mu?,graduation
+tr-graduation-073,Mezuniyet töreninde konuşma yapacak öğrenci nasıl seçiliyor?,graduation
+tr-graduation-074,Diplomamdaki mezuniyet tarihi yanlış basılmış.,graduation
+tr-graduation-075,"Müfredattaki bir dersi almamışım, mezuniyetim yanar mı?",graduation
+tr-graduation-076,"Mezuniyet işlemleri kaç gün sürer, işe başlama tarihim yakın.",graduation
+tr-graduation-077,Vefat eden yakınımın diplomasını varisi olarak alabilir miyim?,graduation
+tr-graduation-078,diploma eki ingilizce mi veriliyor,graduation
+tr-graduation-079,Mezuniyet için gereken gönüllülük çalışması saatimi tamamlamadım.,graduation
+tr-graduation-080,Kayıtlı olduğum halde mezunlar listesinde adım çıkmadı.,graduation
+tr-graduation-081,İlişik kesme için bilgi işlem ve spor birimi onayı da şart mı?,graduation
+tr-graduation-082,"Diploma defterini imzalamam gerekiyormuş, başka şehirden nasıl yapacağım?",graduation
+tr-graduation-083,Mezuniyet sonrası öğrenci e-posta ve kimlik haklarım ne zaman biter?,graduation
+tr-graduation-084,"Üç yılda mezun olmak mümkün mü, erken mezuniyet koşulu nedir?",graduation
+tr-graduation-085,"Tezimi teslim ettim, yüksek lisans mezuniyetim ne zaman onaylanır?",graduation
+tr-graduation-086,Diplomamın denkliği için YÖK'e gönderilecek yazıyı siz mi hazırlıyorsunuz?,graduation
+tr-graduation-087,mezuniyet kepi atma toreni olacak mi bu sene,graduation
+tr-graduation-088,Mezuniyet belgesinin İngilizcesini alabilir miyim?,graduation
+tr-graduation-089,"Diplomanın arkasındaki mühür eksik, tamamlatabilir miyim?",graduation
+tr-graduation-090,"Mezuniyet için bitirme projesi notunun girilmesini bekliyorum, süreç tıkanır mı?",graduation
+tr-graduation-091,Mezuniyet töreni ücretli mi?,graduation
+tr-graduation-092,Dereceyle mezun olanlar ne zaman ilan edilecek?,graduation
+tr-graduation-093,Diploma teslim tutanağını vekilim imzalayabilir mi?,graduation
+tr-graduation-094,Mezun olduktan sonra not yükseltmek için ders alabilir miyim?,graduation
+tr-graduation-095,Aynı gün hem ilişik kesip hem geçici mezuniyet belgesi alabilir miyim?,graduation
+tr-graduation-096,"Çift diploma programından mezun oluyorum, iki diploma mı veriliyor?",graduation
+tr-graduation-097,mezuniyet durumum askida gozukuyor,graduation
+tr-graduation-098,Diplomam hangi dilde ve hangi unvanla düzenleniyor?,graduation
+tr-graduation-099,"Mezuniyet töreni yağmur yağarsa ertelenir mi, kapalı salon var mı?",graduation
+tr-graduation-100,Mezuniyet sonrası transkriptte ortalama düzeltmesi yapılır mı?,graduation
+tr-graduation-101,Diploma almak için askerlik belgesi isteniyor mu?,graduation
+tr-graduation-102,İlişik kesme işlemi tamamlanmadan diploma verilmiyor mu?,graduation
+tr-graduation-103,Mezuniyet töreni kıyafet kuralı var mı?,graduation
+tr-graduation-104,"Yeni mezunum, diplomamı e-devlete yükleyen birim siz misiniz?",graduation
+tr-graduation-105,Doktora mezuniyetinde diploma ne kadar sürede hazırlanıyor?,graduation
+tr-graduation-106,mezuniyet basvuru formu sistemde yok,graduation
+tr-graduation-107,"Mezuniyet aşamasındayım, eksik evrak var mı kontrol eder misiniz?",graduation
+tr-graduation-108,Diplomamı noter onaylı vekaletle annem alabilir mi?,graduation
+tr-graduation-109,Bahar dönemi mezunları için tören ayrı mı yapılacak?,graduation
+tr-graduation-110,Mezun bilgi sistemine kayıt zorunlu mu?,graduation

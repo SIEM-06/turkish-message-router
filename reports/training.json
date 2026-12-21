@@ -1,0 +1,31 @@
+{
+  "package_version": "0.1.0",
+  "sklearn_version": "1.10.0",
+  "trained_at": "2026-12-21T12:51:46+00:00",
+  "n_train": 778,
+  "config": {
+    "features": "snowball+char",
+    "fold": true,
+    "classifier": "svm",
+    "calibrate": true,
+    "seed": 42
+  },
+  "config_name": "snowball+char-fold-svm",
+  "threshold_selection": {
+    "rule": "lowest threshold with at most 5% wrong among automatically answered validation messages (maximises coverage under that limit)",
+    "target_risk": 0.05,
+    "threshold": 0.5449,
+    "validation": {
+      "n_in_scope_out_of_fold": 778,
+      "n_out_of_scope_val": 75,
+      "coverage": 0.8816,
+      "risk": 0.0492,
+      "out_of_scope_rejection_rate": 0.72,
+      "in_scope_coverage": 0.9396,
+      "in_scope_selective_accuracy": 0.9781,
+      "out_of_fold_accuracy": 0.9563,
+      "out_of_fold_macro_f1": 0.9565,
+      "out_of_fold_ece": 0.1108
+    }
+  }
+}

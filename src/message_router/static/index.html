@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkish message router</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --bg: #f5f7fa; --card: #ffffff;
+    --accent: #0b6e99; --accent-ink: #ffffff; --ok: #1b6e3c; --ok-bg: #e3f4ea;
+    --warn: #9a3412; --warn-bg: #fdebd8; --neg: #9a3412; --bar: #cfe6f1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1rem; margin: 24px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px; margin-bottom: 20px; }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 88px; padding: 10px 12px; font: inherit; color: inherit;
+             border: 1px solid #9aa5b1; border-radius: 8px; resize: vertical; }
+  textarea:focus-visible, button:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; min-height: 40px; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border: 0;
+                   padding: 8px 20px; font-weight: 600; }
+  button.primary[disabled] { opacity: .6; cursor: progress; }
+  button.chip { background: #fff; border: 1px solid #9aa5b1; color: var(--ink);
+                padding: 4px 12px; font-size: .9rem; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700;
+           font-size: .9rem; }
+  .badge.auto { background: var(--ok-bg); color: var(--ok); }
+  .badge.human { background: var(--warn-bg); color: var(--warn); }
+  .unit { font-size: 1.35rem; font-weight: 700; margin: 10px 0 2px; }
+  .meter { position: relative; height: 14px; background: #e4e7eb; border-radius: 7px;
+           margin: 10px 0 4px; }
+  .meter > .fill { height: 100%; border-radius: 7px; background: var(--accent); }
+  .meter > .mark { position: absolute; top: -4px; width: 2px; height: 22px; background: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  td { padding: 3px 0; vertical-align: middle; }
+  td.name { width: 44%; padding-right: 10px; }
+  td.num { width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; border-radius: 5px; background: var(--bar); min-width: 1px; }
+  .bar.top { background: var(--accent); }
+  .bar.neg { background: #f3c9b0; }
+  code { background: #eef2f6; padding: 1px 6px; border-radius: 4px; font-size: .92em; }
+  .error { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 10px 14px; }
+  footer { color: var(--muted); font-size: .85rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Turkish message router</h1>
+  <p class="lead">Type a short message a student might send. The router picks the unit that
+    should handle it, or hands it to a person when it is not confident enough.</p>
+
+  <form class="card" id="form">
+    <label for="text">Message (Turkish)</label>
+    <textarea id="text" maxlength="1000" placeholder="e.g. transkriptimi nereden alabilirim"
+              required></textarea>
+    <div class="row">
+      <button class="primary" id="send" type="submit">Route message</button>
+      <span class="hint" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="row" aria-label="Example messages">
+      <span class="hint">Try:</span>
+      <button class="chip" type="button">ogrenci belgesi lazim acil</button>
+      <button class="chip" type="button">Şifremi unuttum, sisteme giremiyorum</button>
+      <button class="chip" type="button">Bütünleme sınavı ne zaman?</button>
+      <button class="chip" type="button">Staj defterimi kime teslim edeceğim</button>
+      <button class="chip" type="button">Yemekhanede bugün ne var?</button>
+    </div>
+  </form>
+
+  <div class="error" id="error" role="alert" hidden></div>
+
+  <section class="card" id="result" aria-live="polite" hidden>
+    <span class="badge" id="badge"></span>
+    <div class="unit" id="unit"></div>
+    <div class="hint" id="summary"></div>
+
+    <h2>Confidence</h2>
+    <div class="meter" aria-hidden="true">
+      <div class="fill" id="fill"></div><div class="mark" id="mark"></div>
+    </div>
+    <div class="hint" id="conf-text"></div>
+
+    <h2>All intents</h2>
+    <table id="probs" aria-label="Probability per intent"></table>
+
+    <h2>Why this intent</h2>
+    <div class="hint">Stemmed words and character pieces that moved the linear model towards (+) or away
+      from (−) the top intent. <code>␣</code> is a space.</div>
+    <table id="features" aria-label="Top contributing features"></table>
+  </section>
+
+  <footer>
+    The model is a calibrated linear classifier trained on synthetic messages. It can be wrong,
+    and it only knows seven kinds of request. Messages are not stored.
+    <span id="model-info"></span>
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x) => (100 * x).toFixed(0) + "%";
+
+function cell(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function barRow(name, value, shown, cls, scale) {
+  const tr = document.createElement("tr");
+  tr.append(cell("td", "name", name));
+  const td = cell("td");
+  const bar = cell("div", "bar " + cls);
+  bar.style.width = Math.max(1, 100 * Math.abs(value) / scale) + "%";
+  td.append(bar);
+  tr.append(td, cell("td", "num", shown));
+  return tr;
+}
+
+function render(r) {
+  const auto = r.decision === "auto";
+  $("badge").className = "badge " + (auto ? "auto" : "human");
+  $("badge").textContent = auto ? "Routed automatically" : "Needs human review";
+  $("unit").textContent = r.unit;
+  const guess = r.label ? `${r.label_title} (${r.label_title_tr})` : "no guess";
+  $("summary").textContent = auto
+    ? `Intent: ${guess}.`
+    : `Best guess was ${guess}, but the confidence is below the bar, so a person should read it.`;
+  $("fill").style.width = pct(r.confidence);
+  $("mark").style.left = pct(r.threshold);
+  $("conf-text").textContent =
+    `${pct(r.confidence)} confident; messages below ${pct(r.threshold)} (the marker) go to a person.`;
+
+  const probs = $("probs"); probs.replaceChildren();
+  Object.entries(r.probabilities).sort((a, b) => b[1] - a[1]).forEach(([name, p], i) => {
+    probs.append(barRow(name, p, pct(p), i === 0 ? "top" : "", 1));
+  });
+
+  const feats = $("features"); feats.replaceChildren();
+  const scale = Math.max(...r.top_features.map((f) => Math.abs(f.weight)), 1e-9);
+  r.top_features.forEach((f) => {
+    const sign = f.weight >= 0 ? "+" : "−";
+    feats.append(barRow(`${f.feature}  (${f.kind})`, f.weight, sign + Math.abs(f.weight).toFixed(2),
+                        f.weight >= 0 ? "top" : "neg", scale));
+  });
+  $("result").hidden = false;
+}
+
+async function route(text) {
+  $("error").hidden = true;
+  $("send").disabled = true;
+  $("status").textContent = "Routing…";
+  try {
+    const res = await fetch("/route", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+    const body = await res.json();
+    if (!res.ok) {
+      const detail = typeof body.detail === "string" ? body.detail : "The message was not accepted.";
+      throw new Error(res.status === 503 ? "No trained model is loaded on the server. " + detail : detail);
+    }
+    render(body);
+    $("status").textContent = "";
+  } catch (err) {
+    $("result").hidden = true;
+    $("error").textContent = "Could not route the message: " + err.message;
+    $("error").hidden = false;
+    $("status").textContent = "";
+  } finally {
+    $("send").disabled = false;
+  }
+}
+
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!text) { $("status").textContent = "Type a message first."; return; }
+  route(text);
+});
+document.querySelectorAll("button.chip").forEach((b) => b.addEventListener("click", () => {
+  $("text").value = b.textContent; route(b.textContent);
+}));
+fetch("/health").then((r) => r.json()).then((h) => {
+  $("model-info").textContent = h.model_loaded
+    ? ` Model: ${h.model}, threshold ${h.threshold}.`
+    : " No model loaded: run `message-router train` and restart.";
+}).catch(() => {});
+</script>
+</body>
+</html>

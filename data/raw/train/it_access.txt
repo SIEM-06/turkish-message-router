@@ -1,0 +1,111 @@
+Öğrenci bilgi sistemine giriş yapamıyorum.
+Şifremi unuttum, nasıl sıfırlayabilirim?
+sifre degistirme maili gelmiyor
+Okul e-posta hesabım kilitlendi.
+Kampüs wifi ağına bağlanamıyorum.
+Sisteme girerken kullanıcı adı veya parola hatalı diyor ama doğru yazıyorum.
+İki adımlı doğrulama kodu telefonuma gelmiyor.
+Öğrenci mail adresim ne zaman açılır?
+Uzaktan eğitim sistemine girince sayfa boş geliyor.
+Telefon numaram değişti, doğrulama kodunu alamıyorum.
+eduroam baglanmiyor
+Hesabım askıya alınmış görünüyor, neden olabilir?
+Otomasyon sistemi sürekli oturumu kapatıyor.
+VPN ile kütüphane veritabanlarına nasıl bağlanırım?
+E-posta kotam dolmuş, artırılabilir mi?
+Yeni kayıt oldum, kullanıcı adım ve ilk şifrem nedir?
+Mobil uygulama açılmıyor, güncelleme sonrası sürekli kapanıyor.
+Parolamı sıfırladım ama yeni parolayla da giriş olmuyor.
+Öğrenci hesabımla lisanslı Office programını nasıl indirebilirim?
+sisteme giremiyorum sayfa hata veriyor
+Bilgisayar laboratuvarındaki makinelerde oturum açamıyorum.
+Kurumsal e-postama gelen kutusundan ulaşamıyorum, yönlendirme yapabilir miyiz?
+Hesabım başka biri tarafından ele geçirilmiş olabilir, şüpheli girişler var.
+Tek şifre sistemi ile giriş yapınca yetkiniz yok uyarısı alıyorum.
+Mezun oldum, okul mailim kapatılacak mı?
+Kablosuz ağ şifresi nedir, misafir olarak nasıl bağlanırım?
+Şifre sıfırlama bağlantısının süresi dolmuş diyor.
+Öğrenci numaramla sisteme kayıt olamıyorum, böyle bir kullanıcı yok hatası çıkıyor.
+obs acilmiyor baska tarayicida da denedim
+Çevrimiçi ders platformunda derslerim görünmüyor, hesabım eşleşmemiş sanırım.
+Güvenlik sorusunun cevabını hatırlamıyorum, hesabımı nasıl kurtarırım?
+E-posta adresimdeki soyadımı güncelletmek istiyorum, evlendim.
+Yurt dışındayım, sisteme erişim engelli görünüyor.
+Kampüste internet çok yavaş, yurtta hiç çekmiyor.
+Yazıcı sistemine kartımı tanımlayamıyorum, kullanıcı bulunamadı diyor.
+Çok fazla hatalı deneme yaptım, hesabım ne zaman açılır?
+Sistem bakımda yazıyor, ne zaman erişime açılacak?
+Matlab lisansı için öğrenci hesabı nasıl oluşturulur?
+mail sifremi unuttum kurtarma telefonu da eski
+Doğrulama e-postası spam klasörüne de düşmüyor.
+Okul hesabımla Teams'e giriş yapamıyorum.
+Sisteme girdiğimde başka bir öğrencinin bilgileri çıkıyor.
+Parola en az kaç karakter olmalı, sistem kabul etmiyor.
+Sertifika hatası veriyor, öğrenci portalı güvenli değil diye uyarı çıkıyor.
+Uzaktan erişim için proxy ayarlarını nasıl yapacağım?
+E-devlet ile giriş seçeneği çalışmıyor.
+Kimlik kartımla turnikeden geçemiyorum, kart sistemde tanımsız görünüyor.
+Hesabımın süresi dolmuş, yeniden etkinleştirilmesini istiyorum.
+ogrenci mailime giris yapamiyorum sifre yanlis diyor
+Canlı derse bağlanamıyorum, bağlantı zaman aşımına uğruyor.
+Sunucuya ssh erişimi için hesap talep ediyorum, bitirme projem için gerekiyor.
+Telefonumu değiştirdim, kimlik doğrulayıcı uygulamayı yeniden nasıl kurarım?
+Sistem şifremi sürekli değiştirmemi istiyor, döngüye girdi.
+Wifi'a bağlanıyorum ama internet yok.
+Okul mailinden mail gönderemiyorum, alabiliyorum sadece.
+Portalda profil fotoğrafım yüklenmiyor, dosya hatası veriyor.
+Kullanıcı adımı unuttum, öğrenci numaram mıydı?
+Tarayıcı çerez hatası veriyor, giriş sayfası yenilenip duruyor.
+bilgi sistemi telefondan acilmiyor
+Hesabımda çift kayıt oluşmuş, eski öğrenci numaram ile yenisi karışmış.
+Kütüphane sistemine okul hesabımla giremiyorum.
+Öğrenci e-postamı kişisel Gmail'ime yönlendirebilir miyim?
+Bulut depolama alanım dolmuş, okul hesabının kotası ne kadar?
+Kampüs ağına cihaz kaydı nasıl yapılıyor, MAC adresi mi gerekiyor?
+Giriş ekranında captcha görünmüyor, o yüzden devam edemiyorum.
+Parola sıfırlama için kimliğimle şahsen mi gelmem gerekiyor?
+Sisteme sadece okul ağından mı girilebiliyor, evden açılmıyor.
+Zoom lisansım tanımlanmamış, kırk dakikada kapanıyor.
+sifremi kac kere yanlis girdim bilmiyorum hesap bloke oldu
+Öğrenci portalındaki iletişim bilgilerimi güncelleyemiyorum, kaydet tuşu çalışmıyor.
+Eski öğrenciyim, yeniden kayıt oldum, eski hesabım açılabilir mi?
+Laboratuvar bilgisayarına program kurmak için yönetici yetkisi lazım.
+E-postalarım gelmiyor, hocaların gönderdiği duyurular ulaşmıyor.
+Mobil uygulamada bildirimler gelmiyor ve giriş yapınca atıyor.
+Kampüs kartıma yüklediğim bakiye sistemde görünmüyor.
+Sınav sistemine giriş için tarayıcı kilidi programı kurulmuyor.
+Hesabıma yabancı bir ülkeden giriş yapıldı uyarısı aldım.
+kullanici adi sifre nereden aliniyor yeni ogrenciyim
+Okul hesabımdaki dosyalarım silinmiş, geri getirilebilir mi?
+Çok faktörlü doğrulamayı kapatabilir miyim, sürekli sorun çıkarıyor.
+Sistemde yanlış e-posta adresi kayıtlı olduğu için şifre yenileyemiyorum.
+Uzaktan masaüstü ile laboratuvar bilgisayarına bağlanmak istiyorum.
+Yurt internetine giriş için istenen kullanıcı bilgileri hangisi?
+Öğrenci hesabım hangi yazılımlara ücretsiz erişim sağlıyor?
+Giriş yaptıktan sonra menüler görünmüyor, sayfa yarım yükleniyor.
+Parolamı değiştirdikten sonra telefonumdaki mail uygulaması çalışmaz oldu.
+ders videolari acilmiyor erisim reddedildi yaziyor
+Sistemden çıkış yapamıyorum, ortak bilgisayarda hesabım açık kaldı.
+Öğrenci e-posta adresimin formatı nedir, numara mı isim mi?
+Hesabıma yeni cihazdan girince onay istiyor, onay ekranı gelmiyor.
+İnternet erişimim kampüste kısıtlanmış, bazı sitelere giremiyorum.
+Kayıt sırasında verdiğim e-postaya aktivasyon bağlantısı ulaşmadı.
+Portal İngilizce açılıyor, dili Türkçeye çeviremiyorum.
+Github öğrenci paketi için okul mailimin doğrulanması gerekiyor, mail aktif değil.
+sifre sifirlama ekrani tc kimlik no kabul etmiyor
+Sunucu hatası 500 alıyorum, not görüntüleme sayfası açılmıyor.
+Bilgi işlem ofisi nerede, hesabımla ilgili yüz yüze destek almak istiyorum.
+Okul e-postama gelen şüpheli bir mailde şifremi girdim, ne yapmalıyım?
+Kablolu internet için oda prizim çalışmıyor.
+Hesabım pasif görünüyor, mezun değilim, hâlâ öğrenciyim.
+Oturum açma sayfası sürekli başa dönüyor, şifreyi kabul edip tekrar soruyor.
+Ödev yükleme sistemi dosyamı kabul etmiyor, yetki hatası veriyor.
+Akıllı telefonum kayboldu, doğrulama uygulaması ondaydı, hesabıma giremiyorum.
+ogrenci bilgi sistemi sifremi nasil alirim
+Sanal masaüstü hizmetine bağlanırken lisans hatası alıyorum.
+Kullanıcı hesabımın yetkileri eksik, danışman ekranı yerine öğrenci ekranı açılmalıydı.
+E-posta imzamı ve görünen adımı nasıl değiştiririm?
+Ağ sürücüsündeki proje klasörüne erişim iznim kaldırılmış.
+Sistem saat aşımı yüzünden formu doldururken sürekli atıyor.
+Kampüs dışından kütüphane e-kaynaklarına erişmek için hangi hesabı kullanmalıyım?
+wifi sifresi degismis yenisini nerden ogrenicem

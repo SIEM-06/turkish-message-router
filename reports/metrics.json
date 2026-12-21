@@ -1,0 +1,280 @@
+{
+  "model": "snowball+char-fold-svm",
+  "threshold": 0.5449,
+  "bootstrap": {
+    "n_resamples": 2000,
+    "interval": "95% percentile",
+    "seed": 42
+  },
+  "n_test": 294,
+  "n_test_hard": 98,
+  "n_out_of_scope_test": 75,
+  "forced_choice": {
+    "accuracy": 0.7789,
+    "accuracy_ci": [
+      0.7313,
+      0.8265
+    ],
+    "macro_f1": 0.776,
+    "macro_f1_ci": [
+      0.7264,
+      0.8218
+    ],
+    "accuracy_plain": 0.8214,
+    "accuracy_plain_ci": [
+      0.7653,
+      0.8724
+    ],
+    "accuracy_hard": 0.6939,
+    "accuracy_hard_ci": [
+      0.602,
+      0.7755
+    ],
+    "ece": 0.1051
+  },
+  "with_abstention": {
+    "in_scope_coverage": 0.7551,
+    "in_scope_coverage_ci": [
+      0.7075,
+      0.8027
+    ],
+    "in_scope_selective_accuracy": 0.8423,
+    "in_scope_selective_accuracy_ci": [
+      0.7936,
+      0.887
+    ],
+    "in_scope_wrong_and_auto": 35,
+    "in_scope_sent_to_human": 72,
+    "errors_caught_by_abstention": 30,
+    "correct_sent_to_human": 42,
+    "out_of_scope_rejection_rate": 0.7067,
+    "out_of_scope_rejection_rate_ci": [
+      0.6,
+      0.8
+    ],
+    "mixed_stream_coverage": 0.6612,
+    "mixed_stream_risk": 0.2336,
+    "mixed_stream_risk_ci": [
+      0.1818,
+      0.2891
+    ],
+    "aurc_in_scope": 0.1007,
+    "auroc_in_scope_vs_out_of_scope": 0.8039
+  },
+  "out_of_scope_rejection_by_subcategory": {
+    "campus_life": {
+      "n": 15,
+      "rejected": 11
+    },
+    "chitchat": {
+      "n": 10,
+      "rejected": 9
+    },
+    "complaint": {
+      "n": 8,
+      "rejected": 2
+    },
+    "everyday": {
+      "n": 12,
+      "rejected": 9
+    },
+    "foreign": {
+      "n": 5,
+      "rejected": 4
+    },
+    "homework": {
+      "n": 10,
+      "rejected": 6
+    },
+    "noise": {
+      "n": 8,
+      "rejected": 5
+    },
+    "prospective": {
+      "n": 7,
+      "rejected": 7
+    }
+  },
+  "per_class": {
+    "course_registration": {
+      "precision": 0.7321428571428571,
+      "recall": 0.9761904761904762,
+      "f1-score": 0.8367346938775511,
+      "support": 42.0
+    },
+    "document_request": {
+      "precision": 0.7619047619047619,
+      "recall": 0.7619047619047619,
+      "f1-score": 0.7619047619047619,
+      "support": 42.0
+    },
+    "exams": {
+      "precision": 0.8043478260869565,
+      "recall": 0.8809523809523809,
+      "f1-score": 0.8409090909090909,
+      "support": 42.0
+    },
+    "fees_scholarships": {
+      "precision": 0.8055555555555556,
+      "recall": 0.6904761904761905,
+      "f1-score": 0.7435897435897436,
+      "support": 42.0
+    },
+    "graduation": {
+      "precision": 0.8055555555555556,
+      "recall": 0.6904761904761905,
+      "f1-score": 0.7435897435897436,
+      "support": 42.0
+    },
+    "internship": {
+      "precision": 0.9,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.75,
+      "support": 42.0
+    },
+    "it_access": {
+      "precision": 0.7083333333333334,
+      "recall": 0.8095238095238095,
+      "f1-score": 0.7555555555555555,
+      "support": 42.0
+    },
+    "accuracy": 0.7789115646258503,
+    "macro avg": {
+      "precision": 0.7882628413684314,
+      "recall": 0.7789115646258503,
+      "f1-score": 0.7760405127752066,
+      "support": 294.0
+    },
+    "weighted avg": {
+      "precision": 0.7882628413684315,
+      "recall": 0.7789115646258503,
+      "f1-score": 0.7760405127752066,
+      "support": 294.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "course_registration",
+      "document_request",
+      "exams",
+      "fees_scholarships",
+      "graduation",
+      "internship",
+      "it_access"
+    ],
+    "matrix": [
+      [
+        41,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        32,
+        0,
+        0,
+        3,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        37,
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        4,
+        2,
+        1,
+        29,
+        2,
+        1,
+        3
+      ],
+      [
+        3,
+        4,
+        2,
+        1,
+        29,
+        0,
+        3
+      ],
+      [
+        3,
+        2,
+        3,
+        2,
+        1,
+        27,
+        4
+      ],
+      [
+        0,
+        2,
+        3,
+        2,
+        1,
+        0,
+        34
+      ]
+    ]
+  },
+  "threshold_sweep_analysis_only": [
+    {
+      "threshold": 0.5,
+      "in_scope_coverage": 0.8367,
+      "in_scope_selective_accuracy": 0.8252,
+      "out_of_scope_rejection_rate": 0.6533,
+      "mixed_stream_risk": 0.2537
+    },
+    {
+      "threshold": 0.6,
+      "in_scope_coverage": 0.6599,
+      "in_scope_selective_accuracy": 0.8557,
+      "out_of_scope_rejection_rate": 0.7333,
+      "mixed_stream_risk": 0.2243
+    },
+    {
+      "threshold": 0.7,
+      "in_scope_coverage": 0.5204,
+      "in_scope_selective_accuracy": 0.8693,
+      "out_of_scope_rejection_rate": 0.8667,
+      "mixed_stream_risk": 0.184
+    },
+    {
+      "threshold": 0.8,
+      "in_scope_coverage": 0.3741,
+      "in_scope_selective_accuracy": 0.9455,
+      "out_of_scope_rejection_rate": 0.9333,
+      "mixed_stream_risk": 0.0957
+    },
+    {
+      "threshold": 0.9,
+      "in_scope_coverage": 0.2007,
+      "in_scope_selective_accuracy": 0.9831,
+      "out_of_scope_rejection_rate": 1.0,
+      "mixed_stream_risk": 0.0169
+    }
+  ],
+  "validation_reference": {
+    "n_in_scope_out_of_fold": 778,
+    "n_out_of_scope_val": 75,
+    "coverage": 0.8816,
+    "risk": 0.0492,
+    "out_of_scope_rejection_rate": 0.72,
+    "in_scope_coverage": 0.9396,
+    "in_scope_selective_accuracy": 0.9781,
+    "out_of_fold_accuracy": 0.9563,
+    "out_of_fold_macro_f1": 0.9565,
+    "out_of_fold_ece": 0.1108
+  }
+}

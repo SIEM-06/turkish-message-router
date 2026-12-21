@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turkish-message-router"
+version = "0.1.0"
+description = "Routes short Turkish messages to the right unit and hands off to a human when it is not confident."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Arda Furkan Deveci" }]
+keywords = ["nlp", "turkish", "text-classification", "intent-routing", "abstention"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Turkish",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "scikit-learn>=1.10",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "joblib>=1.4",
+    "snowballstemmer>=3.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+report = ["matplotlib>=3.9", "rapidfuzz>=3.9"]
+slides = ["python-pptx>=1.0"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "httpx2>=2.0",
+    "matplotlib>=3.9",
+    "rapidfuzz>=3.9",
+    "python-pptx>=1.0",
+]
+
+[project.scripts]
+message-router = "message_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+message_router = ["static/*.html"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Turkish letters (ı, İ) are intentional, not ambiguous
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

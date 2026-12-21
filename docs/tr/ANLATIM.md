@@ -105,7 +105,7 @@ gözünle gör.
 | `experiments.py` | Karşılaştırma, eğitim, değerlendirme, rapor yazımı | Bütün sayılar tek komutla yeniden üretilebilsin diye |
 | `api.py` + `static/index.html` | `/health`, `/route` ve web arayüzü | Model bir ürün gibi denenebilsin diye |
 | `cli.py` | `message-router train / predict / evaluate / ablation / serve` | Not defteri yerine tekrar çalıştırılabilir komutlar |
-| `tests/` | 62 test | Kod değişince bozulanı hemen görmek için |
+| `tests/` | 63 test | Kod değişince bozulanı hemen görmek için |
 
 Küçük örnekler:
 
@@ -258,7 +258,7 @@ oranını ve sınıf dağılımını. Geri gönderme oranı artıyorsa ya dil de
 bir konu çıkmıştır."
 
 **15. Testlerin neyi kapsıyor?**
-"62 test var. Türkçe küçük harf ve sadeleştirme, kök bulma, eşik seçimi ve risk-kapsama
+"63 test var. Türkçe küçük harf ve sadeleştirme, kök bulma, eşik seçimi ve risk-kapsama
 hesapları, modelin eğitilip kaydedilip geri yüklenmesi, API'nin geçerli ve geçersiz
 girdilere verdiği yanıtlar, komut satırı. Testler küçük bir örnek veriyle çalışıyor, ağa
 ihtiyaç duymuyor."
@@ -304,7 +304,7 @@ tekrar çalıştırıldığında birebir aynı çıktı):
   mesajların yüzde 70,7'si insana gitti.
 - 65 hatanın 30'unu eşik yakaladı, 35'i otomatik gitti, 42 doğru yanıt gereksiz yere insana
   gitti.
-- 62 test geçiyor, ruff temiz.
+- 63 test geçiyor, ruff temiz.
 
 **Henüz doğrulanmayanlar:**
 

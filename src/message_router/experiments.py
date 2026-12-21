@@ -301,7 +301,7 @@ def evaluate_router(model: RouterModel, data_dir: Path, reports_dir: Path) -> di
         "with_abstention": {
             "in_scope_coverage": round(float(auto.mean()), 4),
             "in_scope_coverage_ci": boot(lambda i: float(auto[i].mean())),
-            "in_scope_selective_accuracy": round(float(correct[auto].mean()), 4),
+            "in_scope_selective_accuracy": round(sel_acc(np.arange(n)), 4),
             "in_scope_selective_accuracy_ci": boot(sel_acc),
             "in_scope_wrong_and_auto": int((auto & ~correct).sum()),
             "in_scope_sent_to_human": int((~auto).sum()),
@@ -310,7 +310,7 @@ def evaluate_router(model: RouterModel, data_dir: Path, reports_dir: Path) -> di
             "out_of_scope_rejection_rate": round(float((~oos_auto).mean()), 4),
             "out_of_scope_rejection_rate_ci": boot(lambda i: float((~oos_auto[i]).mean()), n_oos),
             "mixed_stream_coverage": round(float(mix_auto.mean()), 4),
-            "mixed_stream_risk": round(float((~mix_correct[mix_auto]).mean()), 4),
+            "mixed_stream_risk": round(mix_risk(np.arange(n + n_oos)), 4),
             "mixed_stream_risk_ci": boot(mix_risk, n + n_oos),
             "aurc_in_scope": round(area_under_risk_coverage(confidence, correct), 4),
             "auroc_in_scope_vs_out_of_scope": round(
@@ -512,11 +512,16 @@ def _write_classification_report(metrics: dict[str, Any], path: Path) -> None:
     for row in metrics["threshold_sweep_analysis_only"]:
         lines.append(
             f"| {row['threshold']:.1f} | {row['in_scope_coverage']:.3f} | "
-            f"{row['in_scope_selective_accuracy']:.3f} | "
-            f"{row['out_of_scope_rejection_rate']:.3f} | {row['mixed_stream_risk']:.3f} |"
+            f"{_num(row['in_scope_selective_accuracy'])} | "
+            f"{row['out_of_scope_rejection_rate']:.3f} | {_num(row['mixed_stream_risk'])} |"
         )
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def _num(value: float | None) -> str:
+    """Three decimals, or n/a when nothing was answered at that threshold."""
+    return "n/a" if value is None else f"{value:.3f}"
 
 
 def _fmt_features(features: list[dict[str, Any]]) -> str:

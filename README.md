@@ -170,7 +170,7 @@ cover most of the list:
   Run from a fresh clone, it reproduced the committed metrics exactly.
 - The test set is never used for a decision: the model variant is chosen by cross-validation and
   the threshold on validation data.
-- 62 tests (text handling, abstention maths, model, API, CLI) that run offline on a small
+- 63 tests (text handling, abstention maths, model, API, CLI) that run offline on a small
   fixture dataset, ruff, and a GitHub Actions workflow.
 - A [model card](docs/MODEL_CARD.md), a [data sheet](docs/DATA.md), [slides](docs/slides/slides.pdf)
   and a Colab notebook for the transformer comparison.
@@ -193,7 +193,7 @@ cover most of the list:
 
 | Item | Status |
 |---|---|
-| `pip install -e ".[dev]"`, `ruff check .`, `pytest -q` (62 tests) | run, passing (Python 3.13, Linux) |
+| `pip install -e ".[dev]"`, `ruff check .`, `pytest -q` (63 tests) | run, passing (Python 3.13, Linux) |
 | `make all` from a fresh clone | run; metrics identical to the committed reports |
 | API and web UI | started locally, `/health`, `/route` and `/` exercised; screenshots in `docs/img/` are real |
 | Turkish BERT comparison | **not run.** Hugging Face was unreachable from the build environment. [`notebooks/colab_transformer_baseline.ipynb`](notebooks/colab_transformer_baseline.ipynb) was syntax-checked only; no number from it appears anywhere |

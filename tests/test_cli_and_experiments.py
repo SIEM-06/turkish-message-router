@@ -79,3 +79,11 @@ def test_data_loaders_validate(data_dir: Path, tmp_path: Path):
     (tmp_path / "train.csv").write_text("id,text,label\n1,merhaba,unknown_label\n", "utf-8")
     with pytest.raises(ValueError, match="unknown labels"):
         load_train(tmp_path)
+
+
+def test_evaluate_handles_threshold_nobody_passes(model: RouterModel, data_dir: Path, tmp_path):
+    strict = RouterModel(model.pipeline, model.config, threshold=1.01, metadata=model.metadata)
+    metrics = evaluate_router(strict, data_dir, tmp_path)
+    assert metrics["with_abstention"]["in_scope_coverage"] == 0.0
+    assert metrics["with_abstention"]["out_of_scope_rejection_rate"] == 1.0
+    assert "n/a" in (tmp_path / "classification_report.md").read_text("utf-8")

@@ -234,7 +234,7 @@ def _tags(text: str, hard: bool, vocabulary: set[str]) -> list[str]:
     if hard:
         tags.append("mixed-intent")
     if normalize(text) == normalize(text, fold=True):
-        tags.append("no-diacritics")
+        tags.append("ascii-only")
     if len(tokens) <= 5:
         tags.append("short")
     if tokens and sum(t not in vocabulary for t in tokens) / len(tokens) >= 0.5:
@@ -569,7 +569,11 @@ def _write_error_analysis(
         "",
         "## Error rate by message property",
         "",
-        "Tags are assigned automatically; a message can have several.",
+        "Tags are assigned automatically; a message can have several. `mixed-intent` is the "
+        "flag set when the test message was written; `ascii-only` means no Turkish-specific "
+        "letters (typed without diacritics, or the words have none); `short` is five tokens "
+        "or fewer; `mostly-unseen-words` means at least half of the words never occur in "
+        "the training pool.",
         "",
         "| tag | messages | misclassified | error rate |",
         "|---|---|---|---|",

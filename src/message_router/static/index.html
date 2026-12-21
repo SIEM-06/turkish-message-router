@@ -193,6 +193,8 @@ $("form").addEventListener("submit", (e) => {
 document.querySelectorAll("button.chip").forEach((b) => b.addEventListener("click", () => {
   $("text").value = b.textContent; route(b.textContent);
 }));
+const preset = new URLSearchParams(location.search).get("q");
+if (preset) { $("text").value = preset; route(preset); }
 fetch("/health").then((r) => r.json()).then((h) => {
   $("model-info").textContent = h.model_loaded
     ? ` Model: ${h.model}, threshold ${h.threshold}.`

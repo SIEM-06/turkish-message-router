@@ -6,13 +6,13 @@ Feature weights are `tf-idf value x coefficient` in the linear model for the nam
 
 ## Error rate by message property
 
-Tags are assigned automatically; a message can have several.
+Tags are assigned automatically; a message can have several. `mixed-intent` is the flag set when the test message was written; `ascii-only` means no Turkish-specific letters (typed without diacritics, or the words have none); `short` is five tokens or fewer; `mostly-unseen-words` means at least half of the words never occur in the training pool.
 
 | tag | messages | misclassified | error rate |
 |---|---|---|---|
 | mixed-intent | 98 | 30 | 0.31 |
 | short | 10 | 3 | 0.30 |
-| no-diacritics | 62 | 14 | 0.23 |
+| ascii-only | 62 | 14 | 0.23 |
 | mostly-unseen-words | 36 | 7 | 0.19 |
 | (all test messages) | 294 | 65 | 0.22 |
 
@@ -51,7 +51,7 @@ Sorted by confidence, most confident mistakes first.
 > dersi biraktim o dersin parasini geri alabilir miyim
 
 - gold: `fees_scholarships`, predicted: `course_registration`, confidence 0.90, decision: auto (error reaches the user)
-- tags: mixed-intent, no-diacritics
+- tags: mixed-intent, ascii-only
 - pushing towards `course_registration`: `dersi` (+0.23), `der` (+0.12), `␣ders` (+0.09), `ders` (+0.09), `␣der` (+0.09)
 - evidence for gold `fees_scholarships`: `ger` (+0.06), `ger␣alabilir` (+0.05), `dersi` (-0.05), `o␣der` (+0.05), `rs` (+0.04)
 
@@ -96,7 +96,7 @@ Sorted by confidence, most confident mistakes first.
 > online sinav sistemine girerken kilitli tarayici hata veriyo sinav yarin
 
 - gold: `it_access`, predicted: `exams`, confidence 0.79, decision: auto (error reaches the user)
-- tags: mixed-intent, no-diacritics
+- tags: mixed-intent, ascii-only
 - pushing towards `exams`: `sinav` (+0.53), `inav` (+0.07), `sinav` (+0.07), `nav` (+0.07), `ina` (+0.07)
 - evidence for gold `it_access`: `sinav` (-0.14), `tarayic` (+0.05), `sinav␣sistem` (+0.03), `sistem` (+0.03), `ici␣` (+0.02)
 
@@ -132,7 +132,7 @@ Sorted by confidence, most confident mistakes first.
 > okulu bitirince kartimi geri vermem gerekiyor mu
 
 - gold: `graduation`, predicted: `document_request`, confidence 0.77, decision: auto (error reaches the user)
-- tags: no-diacritics
+- tags: ascii-only
 - pushing towards `document_request`: `kart` (+0.13), `ger` (+0.05), `gerekiyor` (+0.04), `ge` (+0.03), `verme␣gerekiyor` (+0.03)
 - evidence for gold `graduation`: `ger` (-0.06), `kart` (-0.06), `okul` (-0.04), `verme␣gerekiyor` (+0.03), `gerekiyor␣mu` (+0.03)
 
@@ -141,7 +141,7 @@ Sorted by confidence, most confident mistakes first.
 > aylik aldigim destek bu ay hesabima gecmedi
 
 - gold: `fees_scholarships`, predicted: `it_access`, confidence 0.75, decision: auto (error reaches the user)
-- tags: no-diacritics
+- tags: ascii-only
 - pushing towards `it_access`: `hesap` (+0.29), `bu` (-0.04), `esabi` (+0.04), `destek` (+0.04), `sabi` (+0.03)
 - evidence for gold `fees_scholarships`: `destek` (+0.08), `hesap` (-0.05), `␣bu` (+0.04), `bu` (+0.04), `des` (+0.03)
 
@@ -177,7 +177,7 @@ Sorted by confidence, most confident mistakes first.
 > ilisik kesmek icin sistem sifremle giremiyorum formu doldurmam lazim
 
 - gold: `graduation`, predicted: `it_access`, confidence 0.73, decision: auto (error reaches the user)
-- tags: mixed-intent, no-diacritics
+- tags: mixed-intent, ascii-only
 - pushing towards `it_access`: `sifre` (+0.19), `siste` (+0.15), `siste␣sifre` (+0.05), `laz` (-0.04), `ilisik` (-0.04)
 - evidence for gold `graduation`: `ilisik` (+0.23), `siste` (-0.03), `␣ili` (+0.03), `␣ilis` (+0.03), `ilisi` (+0.03)
 
@@ -285,7 +285,7 @@ Sorted by confidence, most confident mistakes first.
 > diploma gelene kadar ise vermek icin not ortalamami gosteren yazi verir misiniz
 
 - gold: `document_request`, predicted: `graduation`, confidence 0.60, decision: auto (error reaches the user)
-- tags: mixed-intent, no-diacritics
+- tags: mixed-intent, ascii-only
 - pushing towards `graduation`: `diplo` (+0.19), `␣dip` (+0.04), `␣dipl` (+0.04), `diplo` (+0.04), `iplom` (+0.04)
 - evidence for gold `document_request`: `gostere` (+0.11), `vermek` (+0.07), `diplo` (-0.06), `not` (+0.05), `yazi` (+0.05)
 
@@ -303,7 +303,7 @@ Sorted by confidence, most confident mistakes first.
 > sifremi unuttugum icin burs basvuru formuna giremiyorum
 
 - gold: `it_access`, predicted: `fees_scholarships`, confidence 0.59, decision: auto (error reaches the user)
-- tags: mixed-intent, no-diacritics
+- tags: mixed-intent, ascii-only
 - pushing towards `fees_scholarships`: `burs` (+0.41), `burs␣basvur` (+0.13), `urs` (+0.06), `␣bur` (+0.06), `burs` (+0.06)
 - evidence for gold `it_access`: `sifre` (+0.19), `burs` (-0.06), `basvur` (-0.04), `miyo` (+0.03), `miyor` (+0.03)
 
@@ -375,7 +375,7 @@ Sorted by confidence, most confident mistakes first.
 > bitirdigim sistemde gorunmuyo e devlette hala ogrenci yaziyo
 
 - gold: `graduation`, predicted: `it_access`, confidence 0.52, decision: human review (error caught)
-- tags: no-diacritics
+- tags: ascii-only
 - pushing towards `it_access`: `siste` (+0.17), `e` (+0.14), `devlet` (-0.04), `hal` (-0.04), `ogrenci` (+0.04)
 - evidence for gold `graduation`: `e` (+0.05), `ogrenci` (-0.05), `siste` (-0.03), `e␣devlet` (+0.03), `devlet` (+0.02)
 
@@ -465,7 +465,7 @@ Sorted by confidence, most confident mistakes first.
 > puanim aciklanmadi herkesinki girilmis
 
 - gold: `exams`, predicted: `it_access`, confidence 0.46, decision: human review (error caught)
-- tags: no-diacritics, short, mostly-unseen-words
+- tags: ascii-only, short, mostly-unseen-words
 - pushing towards `it_access`: `␣he` (+0.03), `he` (+0.03), `aciklanmadi` (-0.02), `pu` (+0.02), `␣ac` (+0.02)
 - evidence for gold `exams`: `aciklanmadi` (+0.07), `herkes` (+0.05), `sin` (+0.03), `␣gir` (+0.01), `gir` (+0.01)
 
@@ -474,7 +474,7 @@ Sorted by confidence, most confident mistakes first.
 > ikinci sinifim yaz uygulamasina baslayabiliyor muyum
 
 - gold: `internship`, predicted: `fees_scholarships`, confidence 0.46, decision: human review (error caught)
-- tags: no-diacritics
+- tags: ascii-only
 - pushing towards `fees_scholarships`: `ikinci` (+0.08), `mu` (+0.02), `yaz` (-0.02), `ikinci␣sinif` (-0.02), `␣u` (+0.01)
 - evidence for gold `internship`: `ikinci␣sinif` (+0.03), `mu` (+0.03), `sinif` (+0.03), `yaz` (+0.02), `␣s` (+0.01)
 
@@ -519,7 +519,7 @@ Sorted by confidence, most confident mistakes first.
 > kimligimdeki fotograf cok eski degistirmek istiyorum
 
 - gold: `document_request`, predicted: `course_registration`, confidence 0.41, decision: human review (error caught)
-- tags: no-diacritics
+- tags: ascii-only
 - pushing towards `course_registration`: `istiyor` (+0.06), `degistirmek` (+0.05), `degistirmek␣istiyor` (+0.05), `eski` (+0.03), `␣de` (+0.03)
 - evidence for gold `document_request`: `istiyor` (+0.05), `eski` (-0.03), `cok` (+0.03), `kimli` (+0.02), `imli` (+0.02)
 
@@ -537,7 +537,7 @@ Sorted by confidence, most confident mistakes first.
 > vizeler hangi hafta
 
 - gold: `exams`, predicted: `course_registration`, confidence 0.36, decision: human review (error caught)
-- tags: no-diacritics, short
+- tags: ascii-only, short
 - pushing towards `course_registration`: `haf` (+0.07), `fta` (+0.03), `hangi` (+0.03), `␣haft` (+0.03), `aft` (+0.03)
 - evidence for gold `exams`: `vize` (+0.07), `vi` (+0.06), `ze` (+0.03), `␣viz` (+0.03), `viz` (+0.03)
 
@@ -591,7 +591,7 @@ Sorted by confidence, most confident mistakes first.
 > ortalamam 1.98 bitirebiliyor muyum
 
 - gold: `graduation`, predicted: `exams`, confidence 0.28, decision: human review (error caught)
-- tags: no-diacritics, short, mostly-unseen-words
+- tags: ascii-only, short, mostly-unseen-words
 - pushing towards `exams`: `ortalama` (+0.11), `itir` (+0.02), `iti` (+0.01), `ta` (-0.01), `bi` (-0.01)
 - evidence for gold `graduation`: `ortalama` (-0.07), `mu` (+0.03), `mam` (+0.02), `mam␣` (+0.01), `amam␣` (+0.01)
 
@@ -618,7 +618,7 @@ Sorted by confidence, most confident mistakes first.
 > komisyon otuz gunun onunu saymamis neden
 
 - gold: `internship`, predicted: `graduation`, confidence 0.22, decision: human review (error caught)
-- tags: no-diacritics, mostly-unseen-words
+- tags: ascii-only, mostly-unseen-words
 - pushing towards `graduation`: `om` (+0.04), `un` (+0.04), `on` (+0.03), `un␣` (+0.02), `mam` (+0.02)
 - evidence for gold `internship`: `ot` (+0.04), `␣s` (+0.02), `on` (+0.02), `komisyo` (+0.01), `␣gu` (+0.01)
 

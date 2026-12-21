@@ -1,4 +1,0 @@
-{
-  "model": "snowball+char-fold-svm",
-  "skipped": "selected classifier is a linear SVM; it has no uncalibrated probabilities"
-}

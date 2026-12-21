@@ -1,7 +1,6 @@
 {
   "package_version": "0.1.0",
   "sklearn_version": "1.10.0",
-  "trained_at": "2026-12-21T12:51:46+00:00",
   "n_train": 778,
   "config": {
     "features": "snowball+char",

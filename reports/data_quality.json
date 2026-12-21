@@ -86,5 +86,61 @@
   "near_duplicates_within_train": [],
   "near_duplicates_within_test": [],
   "near_duplicates_train_vs_test": [],
-  "near_duplicates_in_scope_vs_out_of_scope": []
+  "near_duplicates_in_scope_vs_out_of_scope": [],
+  "most_similar_pairs_for_reference": {
+    "within_train": [
+      {
+        "a": "ogrenci belgesi icin sıra almam gerekiyomu",
+        "b": "Öğrenci belgesi almak için randevu gerekiyor mu?",
+        "score": 83.1
+      },
+      {
+        "a": "Öğrenci belgemi Almanca olarak alabilir miyim?",
+        "b": "Öğrenci belgesini mail olarak alabilir miyim?",
+        "score": 83.1
+      },
+      {
+        "a": "Burs sonuçları açıklandı mı?",
+        "b": "staj sonuclari aciklandi mi",
+        "score": 81.5
+      },
+      {
+        "a": "Yeterlilik sınavı için başvuru tarihi ne zaman?",
+        "b": "Yaz stajı için son başvuru tarihi ne zaman?",
+        "score": 79.5
+      },
+      {
+        "a": "Diploma eki veriliyor mu?",
+        "b": "diploma eki ingilizce mi veriliyor",
+        "score": 79.3
+      }
+    ],
+    "train_vs_test": [
+      {
+        "a": "İki adımlı doğrulama kodu telefonuma gelmiyor.",
+        "b": "Telefonuma gelmesi gereken altı haneli kod gelmiyor",
+        "score": 70.8
+      },
+      {
+        "a": "SGK işe giriş bildirgem henüz gelmedi, stajım pazartesi başlıyor.",
+        "b": "İşe giriş bildirgemde başlangıç günü yanlış yazılmış, pazartesi başlıyorum",
+        "score": 70.6
+      },
+      {
+        "a": "mezuniyet icin tek ders sinavina ne zaman girilir",
+        "b": "Diploma için gereken yeterlik sınavına ne zaman girebilirim",
+        "score": 70.4
+      },
+      {
+        "a": "Sistem bakımda yazıyor, ne zaman erişime açılacak?",
+        "b": "Sistem bakımda yazıyor üç gündür, ne zaman düzelir",
+        "score": 70.1
+      },
+      {
+        "a": "Sunucu hatası 500 alıyorum, not görüntüleme sayfası açılmıyor.",
+        "b": "Not görüntüleme sayfası hata veriyor, sınav sonucuma bakamıyorum",
+        "score": 69.9
+      }
+    ]
+  }
 }

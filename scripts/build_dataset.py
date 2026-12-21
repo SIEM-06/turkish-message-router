@@ -67,13 +67,16 @@ def build_frames(raw_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
     return pd.DataFrame(train_rows), pd.DataFrame(test_rows), oos
 
 
-def near_duplicates(texts_a: list[str], texts_b: list[str] | None = None) -> list[dict]:
+def near_duplicates(
+    texts_a: list[str], texts_b: list[str] | None = None, threshold: float | None = None
+) -> list[dict]:
     """Pairs scoring >= threshold. Within one list if ``texts_b`` is None, else across lists."""
+    threshold = NEAR_DUP_THRESHOLD if threshold is None else threshold
     canon_a = [_canonical(t) for t in texts_a]
     canon_b = canon_a if texts_b is None else [_canonical(t) for t in texts_b]
     scores = process.cdist(canon_a, canon_b, scorer=fuzz.token_sort_ratio, workers=-1)
     pairs = []
-    for i, j in zip(*np.where(scores >= NEAR_DUP_THRESHOLD), strict=True):
+    for i, j in zip(*np.where(scores >= threshold), strict=True):
         if texts_b is None and j <= i:
             continue
         b_text = texts_a[j] if texts_b is None else texts_b[j]
@@ -140,6 +143,12 @@ def main() -> None:
             train["text"].tolist(), test["text"].tolist()
         ),
         "near_duplicates_in_scope_vs_out_of_scope": near_duplicates(in_scope, oos["text"].tolist()),
+        "most_similar_pairs_for_reference": {
+            "within_train": near_duplicates(train["text"].tolist(), threshold=70.0)[:5],
+            "train_vs_test": near_duplicates(
+                train["text"].tolist(), test["text"].tolist(), threshold=60.0
+            )[:5],
+        },
     }
 
     args.out_dir.mkdir(parents=True, exist_ok=True)

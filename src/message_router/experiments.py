@@ -15,7 +15,6 @@ Three stages, each writing files under ``reports/``:
 from __future__ import annotations
 
 import json
-import time
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -68,7 +67,6 @@ def out_of_fold_proba(
 # --------------------------------------------------------------------------- ablation
 def _ablate_one(config: ModelConfig, train: pd.DataFrame, test: pd.DataFrame) -> dict[str, Any]:
     texts, labels = train["text"].tolist(), train["label"].to_numpy()
-    started = time.perf_counter()
     proba, classes, folds = out_of_fold_proba(config, texts, labels)
     predicted = np.array(classes)[proba.argmax(axis=1)]
     fold_f1 = [macro_f1(labels[idx], predicted[idx], classes) for idx in folds]
@@ -86,7 +84,6 @@ def _ablate_one(config: ModelConfig, train: pd.DataFrame, test: pd.DataFrame) ->
         "test_macro_f1_not_used_for_selection": round(
             macro_f1(test["label"].to_numpy(), test_pred, classes), 4
         ),
-        "seconds": round(time.perf_counter() - started, 1),
     }
 
 
@@ -219,7 +216,10 @@ def train_router(
     model.metadata["threshold_selection"] = selection
     model.save(model_path)
     if reports_dir is not None:
-        _write_json(Path(reports_dir) / "training.json", model.metadata)
+        # The timestamp stays in the artefact but not in the report, so that rerunning the
+        # pipeline leaves the committed report byte-identical.
+        report = {k: v for k, v in model.metadata.items() if k != "trained_at"}
+        _write_json(Path(reports_dir) / "training.json", report)
     return model
 
 
@@ -638,29 +638,9 @@ def _write_error_analysis(
     (reports_dir / "error_analysis.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def calibration_comparison(data_dir: Path, config: ModelConfig) -> dict[str, float]:
-    """ECE of the selected classifier with and without the calibration wrapper (test set).
-
-    Only meaningful for logistic regression, which has native probabilities.
-    """
-    train, test = load_train(data_dir), load_test(data_dir)
-    out: dict[str, float] = {}
-    for calibrate in (True, False):
-        cfg = ModelConfig(config.features, config.fold, config.classifier, calibrate, config.seed)
-        model = RouterModel.train(train["text"].tolist(), train["label"].tolist(), cfg)
-        proba = model.predict_proba(test["text"].tolist())
-        correct = np.array(model.classes)[proba.argmax(axis=1)] == test["label"].to_numpy()
-        key = "calibrated" if calibrate else "uncalibrated"
-        out[f"ece_{key}"] = round(expected_calibration_error(proba.max(axis=1), correct), 4)
-        out[f"mean_confidence_{key}"] = round(float(proba.max(axis=1).mean()), 4)
-        out[f"accuracy_{key}"] = round(float(correct.mean()), 4)
-    return out
-
-
 __all__ = [
     "ABLATION_GRID",
     "LABELS",
-    "calibration_comparison",
     "config_from_ablation",
     "evaluate_router",
     "out_of_fold_proba",

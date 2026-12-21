@@ -16,7 +16,6 @@ train:            ## fit the configuration selected by the ablation, pick the th
 
 evaluate:         ## held-out test metrics, figures, error analysis
 	message-router evaluate
-	$(PY) scripts/calibration_check.py
 
 all: data ablation train evaluate   ## full pipeline: regenerates everything under reports/
 

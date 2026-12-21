@@ -77,7 +77,7 @@ def plot_risk_coverage(metrics: dict, curves: dict, path: Path) -> None:
                 f"risk {risk[i]:.2f}",
                 (coverage[i], risk[i]),
                 textcoords="offset points",
-                xytext=(8, -28 if key == "in_scope" else 10),
+                xytext=(10, -30) if key == "in_scope" else (-175, 22),
                 fontsize=9,
                 color=colour,
             )

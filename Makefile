@@ -1,4 +1,4 @@
-.PHONY: install data ablation train evaluate all test lint serve slides clean
+.PHONY: install data ablation train evaluate massive all test lint serve slides clean
 
 PY ?= python
 
@@ -8,14 +8,17 @@ install:          ## editable install with dev tools
 data:             ## raw message files -> CSVs + near-duplicate report
 	$(PY) scripts/build_dataset.py
 
-ablation:         ## cross-validate all preprocessing / classifier variants
+ablation:         ## compare training data and model variants on the dev split
 	message-router ablation
 
 train:            ## fit the configuration selected by the ablation, pick the threshold
 	message-router train --from-ablation reports/ablation.json
 
-evaluate:         ## held-out test metrics, figures, error analysis
+evaluate:         ## blind-test metrics, figures, error analysis
 	message-router evaluate
+
+massive:          ## real-data check on MASSIVE tr-TR (downloads 40 MB)
+	$(PY) scripts/benchmark_massive.py
 
 all: data ablation train evaluate   ## full pipeline: regenerates everything under reports/
 

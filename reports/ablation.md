@@ -1,28 +1,40 @@
-# Preprocessing and model ablation
+# Model and training-data ablation
 
-Stratified 5-fold cross-validation on the 778-message training pool (seed 42). The configuration with the highest mean CV macro-F1 is selected. The last column is the held-out test score; it is shown for transparency and was **not** used to choose anything.
+Trained on 1652 messages, scored on the 441-message dev split, which was written separately and in a different style. The blind test split plays no part.
 
-| features | diacritic folding | classifier | CV macro-F1 (mean ± std) | CV accuracy | test macro-F1 (not used) |
-|---|---|---|---|---|---|
-| snowball+char **(selected)** | yes | svm | 0.956 ± 0.011 | 0.956 | 0.776 |
-| char | yes | svm | 0.955 ± 0.015 | 0.955 | 0.748 |
-| snowball+char | yes | logreg | 0.951 ± 0.020 | 0.951 | 0.787 |
-| snowball+char | no | svm | 0.947 ± 0.015 | 0.947 | 0.746 |
-| char | yes | logreg | 0.945 ± 0.015 | 0.946 | 0.759 |
-| snowball+char | no | logreg | 0.945 ± 0.017 | 0.945 | 0.728 |
-| snowball | yes | svm | 0.944 ± 0.010 | 0.944 | 0.754 |
-| char | no | svm | 0.942 ± 0.012 | 0.942 | 0.722 |
-| char | no | logreg | 0.942 ± 0.016 | 0.942 | 0.719 |
-| prefix5 | yes | svm | 0.937 ± 0.009 | 0.937 | 0.764 |
-| snowball | yes | logreg | 0.934 ± 0.016 | 0.934 | 0.746 |
-| snowball | no | svm | 0.933 ± 0.014 | 0.933 | 0.729 |
-| snowball | no | logreg | 0.928 ± 0.014 | 0.928 | 0.729 |
-| prefix5 | no | svm | 0.926 ± 0.021 | 0.925 | 0.736 |
-| prefix5 | yes | logreg | 0.924 ± 0.018 | 0.924 | 0.754 |
-| prefix5 | no | logreg | 0.918 ± 0.023 | 0.918 | 0.733 |
-| word | yes | svm | 0.867 ± 0.025 | 0.866 | 0.713 |
-| word | yes | logreg | 0.858 ± 0.026 | 0.857 | 0.716 |
-| word | no | svm | 0.850 ± 0.022 | 0.850 | 0.683 |
-| word | no | logreg | 0.840 ± 0.022 | 0.839 | 0.676 |
+## What the training data contributes
 
-Feature kinds: `word` = whole lowercased words; `prefix5` = first five letters of each word; `snowball` = Snowball Turkish stemmer; `char` = character n-grams (2-5) inside word boundaries; `snowball+char` = both concatenated. Word-level kinds use unigrams and bigrams. All classifiers are wrapped in 5-fold sigmoid calibration.
+Same model (`snowball+char-fold-svm`), growing training set.
+
+| training data | messages | macro-F1 | out-of-scope AUROC |
+|---|---:|---:|---:|
+| messages that name the service (v0.1) | 765 | 0.776 | 0.808 |
+| + messages that describe a situation | 1462 | 0.880 | 0.877 |
+| + an explicit out-of-scope class (v0.2) | 1652 | 0.877 | 0.978 |
+
+## What the model contributes
+
+| features | diacritic folding | classifier | 8-class macro-F1 | 7-intent macro-F1 | out-of-scope AUROC |
+|---|---|---|---:|---:|---:|
+| snowball+char **(selected)** | yes | svm | 0.859 | 0.877 | 0.978 |
+| snowball+char | yes | logreg | 0.848 | 0.863 | 0.983 |
+| char | yes | svm | 0.842 | 0.867 | 0.974 |
+| char | no | logreg | 0.841 | 0.860 | 0.975 |
+| char | yes | logreg | 0.839 | 0.860 | 0.981 |
+| snowball+char | no | logreg | 0.836 | 0.856 | 0.977 |
+| snowball+char | no | svm | 0.836 | 0.866 | 0.973 |
+| prefix5 | yes | svm | 0.829 | 0.874 | 0.954 |
+| char | no | svm | 0.825 | 0.846 | 0.971 |
+| prefix5 | yes | logreg | 0.824 | 0.874 | 0.967 |
+| snowball | yes | svm | 0.822 | 0.877 | 0.954 |
+| snowball | yes | logreg | 0.816 | 0.870 | 0.956 |
+| prefix5 | no | logreg | 0.808 | 0.846 | 0.967 |
+| prefix5 | no | svm | 0.804 | 0.840 | 0.956 |
+| snowball | no | svm | 0.803 | 0.860 | 0.946 |
+| snowball | no | logreg | 0.800 | 0.859 | 0.953 |
+| word | yes | svm | 0.793 | 0.844 | 0.936 |
+| word | yes | logreg | 0.785 | 0.837 | 0.947 |
+| word | no | svm | 0.776 | 0.827 | 0.929 |
+| word | no | logreg | 0.761 | 0.813 | 0.940 |
+
+`word` = whole words; `prefix5` = first five letters; `snowball` = Snowball Turkish stemmer; `char` = character 2-5 grams inside word boundaries; `snowball+char` = both.

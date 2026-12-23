@@ -1,0 +1,44 @@
+{
+  "dataset": "MASSIVE 1.1 tr-TR, CC BY 4.0",
+  "url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
+  "results": [
+    {
+      "config": "word-fold-svm",
+      "n": {
+        "dev": 2033,
+        "test": 2974,
+        "train": 11514
+      },
+      "n_intents": 60,
+      "test_accuracy": 0.7956,
+      "test_accuracy_ci": [
+        0.7811,
+        0.8107
+      ],
+      "test_macro_f1": 0.7629,
+      "threshold_from_dev": 0.6394,
+      "test_coverage": 0.6261,
+      "test_accuracy_on_answered": 0.9538,
+      "majority_class_accuracy": 0.0703
+    },
+    {
+      "config": "snowball+char-fold-svm",
+      "n": {
+        "dev": 2033,
+        "test": 2974,
+        "train": 11514
+      },
+      "n_intents": 60,
+      "test_accuracy": 0.8416,
+      "test_accuracy_ci": [
+        0.8285,
+        0.8551
+      ],
+      "test_macro_f1": 0.8227,
+      "threshold_from_dev": 0.6111,
+      "test_coverage": 0.7418,
+      "test_accuracy_on_answered": 0.9519,
+      "majority_class_accuracy": 0.0703
+    }
+  ]
+}

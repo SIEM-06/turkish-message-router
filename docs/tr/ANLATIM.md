@@ -1,123 +1,65 @@
 # Türkçe Mesaj Yönlendirici: Anlatım Notları
 
-Bu dosya senin için, Arda. Projeyi bir mülakatta ya da sunumda kendi cümlelerinle
-anlatabilmen için yazıldı. Buradaki her sayı `reports/` klasöründeki dosyalardan geliyor;
-ezberlemeden önce bir kez `reports/classification_report.md` dosyasını aç ve sayıları kendi
-gözünle gör.
+Arda, bu dosya projeyi bir mülakatta kendi cümlelerinle anlatabilmen için. Sayıların hepsi
+`reports/` klasöründen geliyor. Ezberlemeden önce arayüzü bir kez aç ve
+`reports/error_analysis.md` dosyasını oku; hatalar toplam on tane, beş dakika sürer.
 
 ---
 
 ## 1. Anlatım metinleri
 
-### 30 saniyelik anlatım
+### 30 saniye
 
-> "Bir kuruma gelen kısa Türkçe mesajları doğru birime yönlendiren bir servis yaptım. Örnek
-> olarak öğrenci işlerini aldım: belge, ders kaydı, sınav, harç ve burs, staj, bilgi işlem,
-> mezuniyet. İşin ilginç tarafı şu: sistem emin olmadığında tahmin yürütmüyor, mesajı insana
-> bırakıyor. Eğitim verisi üzerinde yüzde 96 görünen başarı, farklı üslupla yazılmış test
-> mesajlarında yüzde 78'e düşüyor. Bu farkı saklamadım, projenin ana bulgusu olarak raporladım."
+> "Ortak bir gelen kutusuna düşen kısa Türkçe mesajları doğru birime gönderen bir servis
+> yaptım. Örnek olarak öğrenci işlerini aldım. Asıl önemsediğim şey, sistemin emin olmadığında
+> ya da mesaj hiçbir birime ait olmadığında susup insana bırakması. Kör testte isteklerin yüzde
+> 86'sını kendisi yanıtladı, bunların yüzde 99'u doğruydu. Birimlere ait olmayan mesajların
+> yüzde 90'ını da insana bıraktı."
 
-### 2 dakikalık anlatım
+### 2 dakika
 
-> "Projenin çıkış noktası basit: ortak bir gelen kutusuna düşen mesajların her biri başka bir
-> birimi ilgilendiriyor. Elle dağıtmak yavaş, yanlış birime otomatik göndermek ise daha kötü.
-> O yüzden modelin iki işi var: birim seçmek ve ne zaman seçmemesi gerektiğini bilmek.
+> "Bir öğrenci işleri masasına gün boyu 'transkript lazım', 'şifremi unuttum' gibi mesajlar
+> geliyor. Yanlış birime giden mesaj günlerce bekleyebilir. O yüzden modelin iki işi var: birim
+> seçmek ve ne zaman seçmemesi gerektiğini bilmek.
 >
-> Türkçe bu işi zorlaştırıyor. Python'ın `lower()` fonksiyonu büyük I'yı yanlış küçültüyor.
-> Kelimeler ek alarak uzuyor. 'Kayıt' kelimesi 'kaydımı' olunca kök bile değişiyor. İnsanlar
-> da 'ogrenci belgesi' diye Türkçe karaktersiz yazıyor. Ben bu dört sorun için ayrı çözümler
-> denedim ve yirmi farklı kombinasyonu çapraz doğrulamayla karşılaştırdım. Kazanan: Snowball
-> kök bulucu ile karakter n-gramlarının birleşimi, Türkçe karakterler sadeleştirilmiş halde,
-> üstüne doğrusal SVM.
+> İlk sürümü çapraz doğrulamada 0,96 gösteriyordu, ama farklı üslupla yazılmış mesajlarda
+> 0,78'e düştü. Hataları tek tek okudum. Model, 'öğrenci belgesi istiyorum' diyeni anlıyor, 'ev
+> sahibi okuduğumu kanıtlayan bir kağıt istiyor' diyeni anlamıyordu. Bir de konu dışı
+> mesajları tanımıyordu, çünkü hiç görmemişti.
 >
-> Veriyi sıfırdan yazdırdım: 778 eğitim mesajı, 294 test mesajı, 150 kapsam dışı mesaj. Test
-> mesajları bilerek farklı üslupla yazıldı; üçte biri iki konuyu birden içeriyor. Sonuç:
-> çapraz doğrulamada makro-F1 0,956, test setinde 0,776.
+> Daha büyük bir model denemek yerine veriyi düzelttim: durum anlatan 700 mesaj ve 'hiçbiri'
+> diye ayrı bir sınıf ekledim. Sonra modeli hiç görmemiş ayrı bir yazara 360 mesajlık kör bir
+> test yazdırdım ve kararlar bittikten sonra ölçtüm. Eski sürüm 0,857, yeni sürüm 0,964 makro-F1
+> aldı. Otomatik yanıtlardaki yanlış oranı yüzde 20'den 4,4'e indi; hedefim yüzde 5'ti.
 >
-> Model her tahminle birlikte bir güven skoru veriyor. Eşiğin altındaki mesajlar insana
-> gidiyor. Test setinde mesajların yüzde 76'sını kendisi yanıtladı ve bunların yüzde 84'ü
-> doğruydu. Kapsam dışı mesajların yüzde 71'ini insana gönderdi. Bunlar parlak sayılar değil,
-> ama gerçek sayılar ve neden böyle olduklarını hata analiziyle açıklayabiliyorum.
->
-> Üstüne komut satırı aracı, FastAPI servisi, küçük bir web arayüzü, testler ve CI ekledim."
+> Bu veriler sentetik. O yüzden yöntemi insanların yazdığı bir veri setinde de denedim: MASSIVE
+> Türkçe, 60 niyet. Yüzde 84,2 doğruluk aldım. Yayımlanan XLM-R modeli 86,3. Yani işlemcide
+> dakikalar içinde eğitilen doğrusal bir model, büyük modellerin iki üç puan gerisinde."
 
-### 5 dakikalık anlatım
+### 5 dakika için sıra
 
-1. **Problem (30 sn).** "Bir öğrenci işleri masası düşünün. Gün boyu 'transkript lazım',
-   'şifremi unuttum', 'bütünleme ne zaman' gibi kısa mesajlar geliyor. Her biri başka birimin
-   işi. Yanlış birime giden mesaj günlerce bekleyebilir. O yüzden hedefim sadece doğru
-   sınıflandırmak değil, emin olmadığımda 'bunu bir insan okusun' diyebilmekti."
-
-2. **Türkçe neden zor (45 sn).** "Dört somut sorun var. Bir: `'ISPARTA'.lower()` Python'da
-   'isparta' verir, Türkçede doğrusu 'ısparta'. İki: 'sınav, sınavım, sınavına, sınavlardan'
-   aynı kelime ama bilgisayar için dört ayrı kelime. Üç: 'kayıt' ek alınca 'kaydı' oluyor,
-   yani kökün kendisi değişiyor; ilk beş harfi alma hilesi burada bozuluyor, Snowball kök
-   bulucu da burada tutarsız. Dört: insanlar 'ogrenci belgesi' diye yazıyor. Test
-   mesajlarımın yüzde 21'inde hiç Türkçe karakter yok."
-
-3. **Veri (45 sn).** "Gerçek mesaj verisine erişimim yoktu, kişisel veri de kullanmak
-   istemedim. O yüzden veri sentetik: 7 sınıfta 778 eğitim mesajı. Test setini ayrı bir
-   turda, farklı kurallarla yazdırdım: hizmetin adını söylemek yerine durumu anlatan
-   mesajlar. Örneğin 'öğrenci belgesi istiyorum' yerine 'ev sahibi okuduğumu kanıtlayan bir
-   kağıt istiyor'. Ayrıca 150 kapsam dışı mesaj var: yemekhane, sohbet, ödev sorusu, spam.
-   Bunları modele hiç göstermedim, sadece reddetme başarısını ölçmek için kullandım. Benzer
-   mesaj kontrolü de yaptım: 85 ve üzeri benzerlikte hiç çift çıkmadı."
-
-4. **Yaklaşımlar (45 sn).** "Okul projesindeki ilk sürümde kelimenin ilk beş harfini
-   alıyordum. Burada dört yöntemi karşılaştırdım: tam kelime 0,87, ilk beş harf 0,94,
-   Snowball kök bulucu 0,94, karakter n-gramları 0,95, ikisinin birleşimi 0,956. Türkçe
-   karakterleri sadeleştirmek on çiftin onunda da fayda sağladı. Dürüst olmak gerekirse ilk
-   beş sıradaki yöntemlerin farkı bir standart sapmanın içinde, yani aralarındaki sıralama
-   istatistiksel olarak anlamlı değil."
-
-5. **Sonuçlar (45 sn).** "Çapraz doğrulama 0,956 diyor. Farklı üslupla yazılmış test seti
-   0,776 diyor, yüzde 95 güven aralığı 0,73 ile 0,82 arası. Düz mesajlarda doğruluk 0,82,
-   iki konuyu birden içeren mesajlarda 0,69. Yalnızca çapraz doğrulama skorunu raporlasaydım
-   bu fark görünmezdi."
-
-6. **Emin olmadığında susmak (45 sn).** "Eşiği sadece doğrulama verisinde seçtim: otomatik
-   yanıtların en fazla yüzde 5'i yanlış olsun diye. Eşik 0,545 çıktı. Doğrulamada işe
-   yaradı, ama test setinde otomatik yanıtlanan mesajların yüzde 16'sı yanlıştı. Yani eşik
-   de eğitim verisinin üslubuna göre iyimser kalmış. Buradan çıkardığım ders: eşik, hangi
-   veride ayarlandıysa o kadar güvenilir. Gerçek kullanımda eşiği gerçek mesajlarda yeniden
-   seçmek gerekir."
-
-7. **Hata analizi ve sonraki adımlar (45 sn).** (Bunu söylemeden önce
-   `reports/error_analysis.md` dosyasını gerçekten baştan sona oku.) "65 hatalı mesajın
-   hepsini okudum. Üç kalıp
-   var: iki konulu mesajlarda model en baskın kelimeye gidiyor; anahtar kelime geçmeyen
-   anlatımları kaçırıyor; 'hata, sistem, giremiyorum' gibi genel arıza kelimeleri her şeyi
-   bilgi işleme çekiyor. Sıradaki adımlar: gerçek mesaj toplamak, kapsam dışı mesajları ayrı
-   bir sınıf olarak eğitmek, Türkçe BERT ile karşılaştırmak."
+1. Problem ve "susmayı bilmek" (30 sn).
+2. Türkçe neden zor: I/ı, ekler, kayıt → kaydımı, Türkçe karaktersiz yazım (45 sn).
+3. İlk sürümün düştüğü yer ve hataları okuyunca ne gördüğün (60 sn).
+4. Veriyi düzeltmek ve kör test (60 sn).
+5. Eşik: yüzde 5 hata bütçesi, geliştirme verisinde seçildi, kör testte tuttu (45 sn).
+6. Gerçek veri: MASSIVE (30 sn).
+7. Arayüzde canlı gösterim ve zayıf yanlar (60 sn).
 
 ---
 
-## 2. Projenin parçaları: ne yapıyor, neden öyle
+## 2. Projenin parçaları
 
 | Parça | Ne yapıyor | Neden böyle |
 |---|---|---|
-| `data/raw/` | Elle düzenlenen ham mesaj dosyaları, her satır bir mesaj | Veri küçük ve metin; depoda durması incelemeyi kolaylaştırıyor |
-| `scripts/build_dataset.py` | Ham dosyaları CSV'ye çevirir, benzer mesaj kontrolü yapar | Veri kalitesi iddiası bir komutla tekrar doğrulanabilsin diye |
-| `text.py` | Türkçe küçük harfe çevirme, karakter sadeleştirme, kök bulma | Türkçeye özgü hataların hepsi tek yerde çözülsün diye |
-| `model.py` | Özellik çıkarma, sınıflandırıcı, güven skoru, açıklama, kaydetme | Eğitim ve servis aynı kodu kullansın diye |
-| `abstention.py` | Risk-kapsama eğrisi, eşik seçimi | "Ne zaman insana bırakmalı" sorusunun matematiği |
-| `metrics.py` | Makro-F1, kalibrasyon hatası, bootstrap güven aralığı | Tek sayı yerine belirsizliğiyle birlikte sonuç vermek için |
-| `experiments.py` | Karşılaştırma, eğitim, değerlendirme, rapor yazımı | Bütün sayılar tek komutla yeniden üretilebilsin diye |
-| `api.py` + `static/index.html` | `/health`, `/route` ve web arayüzü | Model bir ürün gibi denenebilsin diye |
-| `cli.py` | `message-router train / predict / evaluate / ablation / serve` | Not defteri yerine tekrar çalıştırılabilir komutlar |
-| `tests/` | 63 test | Kod değişince bozulanı hemen görmek için |
-
-Küçük örnekler:
-
-- **Türkçe küçük harf:** `tr_lower("ISPARTA")` sonucu `"ısparta"`. Python'ın kendi `lower()`
-  fonksiyonu `"isparta"` verir.
-- **Sadeleştirme (folding):** "Öğrenci Belgesi", "ogrenci belgesi" ve "OGRENCI BELGESI"
-  hepsi `"ogrenci belgesi"` olur.
-- **Karakter n-gramı:** "kaydımı" kelimesinden " ka", "kay", "ayd", "ydı" gibi parçalar
-  çıkar. "kayıt" ile ortak parçaları olduğu için kök değişse de benzerlik korunur.
-- **Eşik:** Model "yüzde 37 sınav" derse ve eşik yüzde 54 ise mesaj insana gider.
-- **Açıklama:** Model "document_request" dediğinde en çok katkı yapan özellikleri de verir,
-  örneğin `transkript +0,23`.
+| `scripts/build_dataset.py` | Ham mesajları CSV'ye çevirir, birbirine çok benzeyenleri atar | Test mesajının benzeri eğitimde olursa sonuç şişer |
+| `text.py` | Türkçe küçük harf, sadeleştirme, kök bulma | Türkçeye özgü sorunlar tek yerde çözülsün |
+| `model.py` | Özellikler, sınıflandırıcı, güven, açıklama | Eğitim ve servis aynı kodu kullansın |
+| `abstention.py` | Eşik seçimi, risk ve kapsama | "Ne zaman insana bırakmalı" sorusunun hesabı |
+| `experiments.py` | Karşılaştırma, eğitim, değerlendirme | Bütün sayılar tek komutla yeniden üretilsin |
+| `api.py`, `static/` | HTTP servisi ve gelen kutusu arayüzü | Model bir ürün gibi denenebilsin |
+| `/feedback` | Arayüzdeki düzeltmeleri dosyaya yazar | Model kullanıldıkça düzelsin; mesaj metni tuttuğu için varsayılan kapalı |
+| `scripts/benchmark_massive.py` | Gerçek veri ölçümü | Sentetik veriye güvenmek yetmez |
 
 ---
 
@@ -144,11 +86,11 @@ Küçük örnekler:
 - **Kalibrasyon:** Modelin "yüzde 80 eminim" dediği durumların gerçekten yüzde 80'inde doğru
   olması. SVM olasılık vermediği için sigmoid kalibrasyon ekledim.
 - **ECE (beklenen kalibrasyon hatası):** Güven ile gerçek doğruluk arasındaki ortalama fark.
-  Testte 0,105.
+  Kör testte 0,137; model olduğundan daha az emin görünüyor.
 - **Çapraz doğrulama (cross-validation):** Veriyi 5 parçaya bölüp her seferinde 4'ünde
   eğitip 1'inde ölçmek. Tek bir bölünmeye bağlı kalmamak için.
 - **Katman dışı tahmin (out-of-fold):** Her mesaj için, o mesajı görmemiş modelin tahmini.
-  Eşiği bunlar üzerinde seçtim.
+  Geliştirme mesajlarını böyle puanlayıp eşiği onların üzerinde seçtim.
 - **Tabakalı bölme (stratified):** Her parçada sınıf oranlarının aynı kalması.
 - **Makro-F1:** Her sınıfın F1 skorunun eşit ağırlıklı ortalaması. Bir sınıfın kötü olması
   ortalamada saklanamaz.
@@ -164,159 +106,102 @@ Küçük örnekler:
   grafik.
 - **Ablasyon:** Bir parçayı değiştirip ya da çıkarıp etkisini ölçmek.
 - **Dağılım kayması (distribution shift):** Eğitim verisi ile gerçek kullanımın birbirine
-  benzememesi. Bu projede eğitim ve test üslubu arasındaki fark.
+  benzememesi. v0.1'in sorunu buydu: hizmetin adını söyleyen mesajlarla eğitilmiş, durumu
+  anlatan mesajlarla karşılaşmıştı.
 - **Veri sızıntısı (leakage):** Test bilgisinin eğitime ya da karar sürecine karışması.
 - **FastAPI:** Python'da HTTP servisi yazmak için kütüphane.
 - **CI:** Her kod gönderiminde lint ve testlerin otomatik çalışması.
+- **Kör test:** Yazan kişinin modeli, modeli kuranın da mesajları görmediği test. Kararlar
+  bittikten sonra bir kez ölçülür.
+- **Geliştirme kümesi (dev):** Seçimlerin yapıldığı veri. Buradaki sonuç "başarı" diye
+  sunulmaz, çünkü seçimler ona bakılarak yapıldı.
+- **AUROC:** İki grubu ayırma gücü. 0,5 yazı tura, 1,0 kusursuz. Burada "bu mesaj bize ait mi"
+  sorusu için kullandım.
+- **MASSIVE:** Amazon'un yayımladığı, çevirmenlerin yazdığı 51 dilli komut veri seti. Türkçe
+  kısmında 60 niyet var.
 
 ---
 
-## 4. Olası mülakat soruları ve cevapları
+## 4. Olası sorular
 
-**1. Bunu yapay zekâya mı yaptırdın?**
-"Evet, kodun uygulamasını Claude Code ile, kendi yazdığım beceri kütüphanesi üzerinden
-yönettiğim yapay zekâ ajanlarına yaptırdım; README'de de açıkça yazıyor. Veri setini de aynı
-şekilde ürettirdim. Benim yaptığım iş: problemi tanımlamak, hangi yöntemlerin
-karşılaştırılacağına ve nasıl ölçüleceğine karar vermek, sonuçları okuyup doğrulamak. Kodun
-her parçasının ne yaptığını ve neden öyle olduğunu anlatabilirim; isterseniz bir dosyayı
-açıp üzerinden geçelim."
+**Bunu yapay zekâya mı yaptırdın?**
+"Kodu, kendi beceri kütüphanem üzerinden yönettiğim Claude Code ajanlarına yazdırdım, README'de
+de yazıyor. Mesajları da öyle ürettirdim. Problemi, neyin nasıl ölçüleceğini ve hangi sonucun
+kabul edileceğini ben belirledim. İstediğiniz dosyayı açıp üzerinden geçebiliriz."
 
-**2. En zayıf yanı ne?**
-"Verinin sentetik olması. Bütün sayılar yapay mesajlar üzerinde. İkincisi kapsam dışı
-mesajları yakalama: test setinde yüzde 29'u otomatik yanıtlandı. Model bu tür mesajları
-eğitimde hiç görmedi ve en yüksek olasılık tek başına iyi bir 'bu bana yabancı' sinyali
-değil."
+**0,78 nasıl 0,96 oldu, test setine mi baktın?**
+"İki sayı aynı test değil, o yüzden doğrudan kıyaslamıyorum. Eski test setinin hatalarını
+okuduğum için onu geliştirme kümesine çevirdim ve yeni bir kör test yazdırdım. Aynı kör testte
+eski sürüm 0,857, yeni sürüm 0,964. Doğru karşılaştırma bu."
 
-**3. Gerçek ortamda neyi değiştirirdin?**
-"Önce birkaç yüz gerçek, anonimleştirilmiş mesaj toplar, eşiği onların üzerinde yeniden
-seçerdim. Kapsam dışı mesajları ayrı bir sınıf olarak eğitirdim. Her birime 'bu bize ait
-değil' düğmesi koyar, o geri bildirimi yeni eğitim verisi olarak kullanırdım. Kişisel veri
-işleneceği için saklama süresi, erişim yetkisi ve KVKK tarafını da baştan tasarlardım."
+**En zayıf yanı ne?**
+"Verinin sentetik olması. Eğitim ve test mesajlarını aynı model ailesi yazdı, benzer
+alışkanlıkları olabilir. İkincisi, bir mesajda iki konu geçerse doğruluk yüzde 86'ya düşüyor."
 
-**4. Çapraz doğrulama 0,96 iken test neden 0,78?**
-"Çünkü çapraz doğrulamadaki mesajlar eğitim verisiyle aynı üslupta. Test mesajları ayrı
-yazıldı, anahtar kelimeyi çoğu zaman kullanmıyor ve üçte biri iki konulu. Model kelime
-parçalarına bakıyor; görmediği ifadeyi tanıyamıyor. Bu fark, gerçek hayatta
-karşılaşacağım farkın küçük bir provası."
+**Neden BERT kullanmadın?**
+"Önce basit modelin nereye kadar gittiğini görmek istedim. MASSIVE'de büyük modellerin iki üç
+puan gerisinde kaldı ama işlemcide çalışıyor ve kararını açıklayabiliyor. Bu veride sorun model
+değil, eğitim mesajlarıydı. BERT için not defteri hazır, GPU'da çalıştırılması gerekiyor."
 
-**5. Neden BERT gibi büyük bir model kullanmadın?**
-"İki sebep. Birincisi yöntem: önce basit ve açıklanabilir bir temel çizgi kurup onu ölçmek
-gerekiyor, yoksa büyük modelin ne kazandırdığını bilemem. İkincisi pratik: geliştirme
-ortamında Hugging Face erişimi kapalıydı. Türkçe BERT için aynı veri bölünmesini kullanan
-bir Colab not defteri hazır ama henüz çalıştırmadım; o yüzden README'de sonucu 'beklemede'
-diye yazıyor, sayı uydurmadım."
+**Neden hem 'hiçbiri' sınıfı hem eşik var?**
+"Farklı şeyleri yakalıyorlar. Sınıf, yemekhane sorusu gibi başka dünyadan mesajları tanıyor.
+Eşik ise iki birim arasında kalan mesajları yakalıyor."
 
-**6. Eşiği nasıl seçtin, test setine baktın mı?**
-"Hayır. Eşik, eğitim havuzunun katman dışı tahminleri ile kapsam dışı setin doğrulama yarısı
-üzerinde seçildi; kural 'otomatik yanıtların en fazla yüzde 5'i yanlış olsun'. Test setinde
-bu hedef tutmadı. Raporda 0,8 eşiğinin testte daha iyi sonuç vereceğini de gösterdim ama
-eşiği değiştirmedim, çünkü test setine bakarak ayar yaparsam raporladığım sayının anlamı
-kalmaz."
+**Eşiği nasıl seçtin?**
+"Geliştirme mesajlarını, onları görmemiş modellere puanlattım. Sonra otomatik yanıtların en
+fazla yüzde 5'i yanlış olacak en düşük eşiği aldım: 0,644. Kör testte yanlış oranı 4,4 çıktı."
 
-**7. Neden doğruluk yerine makro-F1?**
-"Sınıflar burada dengeli, o yüzden ikisi yakın çıkıyor. Ama gerçek gelen kutusunda dengeli
-olmayacak. Makro-F1 her sınıfa eşit ağırlık verdiği için az mesaj alan bir birimin kötü
-sonucu ortalamada kaybolmuyor."
+**Güven aralığı neden var?**
+"280 mesajla ölçülen 0,964, aslında 0,939 ile 0,984 arası demek. Aralığı vermezsem bir puanlık
+farkı gelişme sanabilirim."
 
-**8. İlk beş harf hilesi neden yetersiz?**
-"'Kayıt' ve 'kaydımı' ilk beş harfte 'kayıt' ve 'kaydı' oluyor, yani aynı kelime iki farklı
-özelliğe dönüşüyor. Ayrıca kısa köklerde ek de kökün içine karışıyor. Yine de dürüst olayım:
-çapraz doğrulamada 0,94 ile Snowball'a çok yakın çıktı. Kaba ama işe yarayan bir yöntem;
-karakter n-gramları ise aynı fikri daha sistemli yapıyor."
+**Neden makro-F1?**
+"Her birime eşit ağırlık verdiği için. Az mesaj alan bir birimin kötü sonucu ortalamada
+kaybolmuyor."
 
-**9. Snowball kök bulucu her zaman doğru mu?**
-"Hayır. 'sınavına' için 'sınav' veriyor, güzel. Ama 'kaydı' için 'ka' veriyor, 'belgesi'
-için 'belges' veriyor. Türkçe karaktersiz yazılmış kelimelerde de kuralları tam çalışmıyor.
-O yüzden tek başına kullanmadım, karakter n-gramlarıyla birleştirdim."
+**Snowball kök bulucu yetmedi mi?**
+"'sınavlardan' için 'sınav' veriyor ama 'kaydımı' için 'kaydı' veriyor, yani 'kayıt' ile
+eşleşmiyor. Harf parçaları bu boşluğu kapatıyor."
 
-**10. Güven aralığını nasıl hesapladın, neden gerekli?**
-"Bootstrap ile: 294 test mesajından yerine koyarak 2000 kez örnek çekip metriği yeniden
-hesapladım, yüzde 2,5 ve 97,5'lik dilimleri aldım. 294 mesajla 0,78 demek aslında 0,73 ile
-0,83 arası demek. İki yöntem arasındaki 1 puanlık farkın anlamlı olmadığını bu sayede
-söyleyebiliyorum."
+**Model kararını nasıl açıklıyor?**
+"Doğrusal olduğu için her kelime parçasının katkısı, ağırlığı ile katsayısının çarpımı.
+Arayüzde en büyüklerini gösteriyorum. Bu, kalibrasyondan önceki skoru açıklar."
 
-**11. Model neden o kararı verdiğini nasıl açıklıyor?**
-"Model doğrusal olduğu için her özelliğin katkısı, TF-IDF değeri ile o sınıfa ait katsayının
-çarpımı. En büyük katkıları sıralayıp API yanıtına ve arayüze koyuyorum. Bu açıklama
-kalibrasyon öncesi skoru anlatıyor, son olasılığı birebir değil; bunu da belgede yazdım."
-
-**12. Veriyi yapay zekâ yazdıysa sonuçlara nasıl güveniyorsun?**
-"Gerçek dünyadaki doğruluk için güvenmiyorum ve öyle bir iddiam yok. Güvendiğim şey
-karşılaştırma: aynı veri üzerinde hangi ön işleme daha iyi, çekimser kalma hatanın ne
-kadarını yakalıyor. Test setini ayrı üslupla yazdırmam ve benzer mesaj kontrolü yapmam da
-sonucun ezbere dayanmasını engellemek içindi."
-
-**13. İki konulu mesajlarda neden zorlanıyor?**
-"'Dersi bıraktım, parasını geri alabilir miyim' mesajında 'dersi bıraktım' ders kaydına ait
-güçlü bir işaret. Model kelimeleri topluyor, 'hangisi asıl istek' diye düşünmüyor. Çözüm
-olarak bir mesaja iki etiket verebilmek ya da cümle yapısını anlayan bir model denemek
-gerekir."
-
-**14. Bu sistemi bir kurumda yayına alsan ilk gün neyi izlerdin?**
-"İnsana giden mesaj oranını, birimlerin 'bu bize ait değil' diye geri gönderdiği mesaj
-oranını ve sınıf dağılımını. Geri gönderme oranı artıyorsa ya dil değişmiştir ya da yeni
-bir konu çıkmıştır."
-
-**15. Testlerin neyi kapsıyor?**
-"63 test var. Türkçe küçük harf ve sadeleştirme, kök bulma, eşik seçimi ve risk-kapsama
-hesapları, modelin eğitilip kaydedilip geri yüklenmesi, API'nin geçerli ve geçersiz
-girdilere verdiği yanıtlar, komut satırı. Testler küçük bir örnek veriyle çalışıyor, ağa
-ihtiyaç duymuyor."
+**Yayına alsan ilk gün neyi izlersin?**
+"İnsana giden mesaj oranını, düzeltme oranını ve birimlerin dağılımını. Önce de eşiği birkaç yüz
+gerçek mesajla yeniden seçerdim. Kişisel veri işleneceği için KVKK, saklama süresi ve erişim
+yetkisi baştan tasarlanmalı; bunlar bu projede yok."
 
 ---
 
-## 5. Canlı demo adımları
-
-Hazırlık (demodan önce, bir kez):
+## 5. Canlı demo
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e .
 message-router train --from-ablation reports/ablation.json
+message-router serve          # http://127.0.0.1:8000
 ```
 
-| Adım | Komut ya da hareket | Ne göstereceksin | Ne söyleyeceksin |
-|---|---|---|---|
-| 1 | `message-router predict "ogrenci belgesi lazim acil"` | Belge masasına gidiyor, güven 0,97 | "Türkçe karaktersiz yazdım, yine de buldu. Altta hangi kelime parçalarının etkili olduğu yazıyor." |
-| 2 | `message-router predict "Yarın hava nasıl olacak?"` | HUMAN REVIEW, güven 0,37 | "Konu dışı bir mesaj. Model tahmin yürütmek yerine insana bırakıyor." |
-| 3 | `message-router serve` ve tarayıcıda `http://127.0.0.1:8000` | Web arayüzü | "Aynı model bir HTTP servisi olarak çalışıyor." |
-| 4 | Arayüzde "Şifremi unuttum, sisteme giremiyorum" örneğine tıkla | Yeşil rozet, güven çubuğu, eşik çizgisi | "Çubuktaki çizgi eşik. Sağında kalan mesajlar otomatik gidiyor." |
-| 5 | Arayüze "dersi biraktim o dersin parasini geri alabilir miyim" yaz | Ders kaydına yüksek güvenle gidiyor | "Bu bir hata örneği. Asıl konu ücret iadesi ama model 'dersi bıraktım'a takılıyor. Hata analizinde bunu raporladım." |
-| 6 | Arayüze "Sınıflar çok soğuk, kalorifer yanmıyor" yaz | Bilgi işleme gidiyor | "Bu da kapsam dışı mesajlardaki zayıflık. Saklamıyorum, sıradaki işim bu." |
-| 7 | `http://127.0.0.1:8000/docs` | Otomatik API belgesi | "FastAPI şemayı kendisi üretiyor; `/route` ve `/health` uçları burada." |
-| 8 | `reports/figures/risk_coverage.png` dosyasını aç | Risk-kapsama eğrisi | "Eşiği yükselttikçe daha az mesaj yanıtlıyor ama daha az hata yapıyor. Hangi noktada duracağımız bir iş kararı." |
+Docker varsa: `docker build -t message-router . && docker run --rm -p 8000:8000 message-router`
 
-5. ve 6. adımları atlama. Zayıf yanı kendin göstermen, bulunmasını beklemekten çok daha iyi
-bir izlenim bırakır.
+| Adım | Ne yap | Ne söyle |
+|---|---|---|
+| 1 | "Load sample inbox" düğmesine bas | "On dört mesaj, yedi birim. Kırmızı mavi çerçeveli kutu insana kalanlar." |
+| 2 | "dersi biraktim o dersin parasini…" mesajına tıkla | "Hem ders hem para geçiyor. Yüzde 75 finans, 22 ders kaydı. Eski sürüm bunu yanlış gönderiyordu." |
+| 3 | "Sınıflar çok soğuk…" mesajını göster | "Hiçbir birimin işi değil, model bunu biliyor." |
+| 4 | "wifi surekli kopuyor kutuphanede" mesajını göster | "Doğru birimi tahmin etti ama yüzde 56, eşiğin altında. İnsana bırakıyor." |
+| 5 | Kutuya "VPN kurulumu için destek alabilir miyim?" yaz | "Bu bir hata: 'destek' kelimesi yüzünden finansa gidiyor. Raporda yazıyor." |
+| 6 | `/docs` sayfasını aç | "Aynı şey bir HTTP servisi olarak da var." |
+
+5\. adımı atlama. Zayıf yanı kendin göstermen iyi izlenim bırakır.
 
 ---
 
-## 6. Dürüstlük notu
+## 6. Neyi söyleyebilirsin, neyi söyleyemezsin
 
-**Gerçek çalıştırmadan gelen sayılar** (hepsi `make all` ile üretildi, temiz bir kopyada
-tekrar çalıştırıldığında birebir aynı çıktı):
-
-- Veri: 778 eğitim, 294 test (98'i iki konulu), 150 kapsam dışı mesaj.
-- Çapraz doğrulama makro-F1: 0,956 ± 0,011.
-- Test doğruluğu 0,779 (yüzde 95 GA 0,731 - 0,827), makro-F1 0,776 (0,726 - 0,822).
-- Düz mesajlarda 0,821, iki konulu mesajlarda 0,694.
-- Eşik 0,545. Testte kapsama yüzde 75,5, yanıtlananlarda doğruluk yüzde 84,2, kapsam dışı
-  mesajların yüzde 70,7'si insana gitti.
-- 65 hatanın 30'unu eşik yakaladı, 35'i otomatik gitti, 42 doğru yanıt gereksiz yere insana
-  gitti.
-- 63 test geçiyor, ruff temiz.
-
-**Henüz doğrulanmayanlar:**
-
-- **Türkçe BERT karşılaştırması yapılmadı.** `notebooks/colab_transformer_baseline.ipynb`
-  yalnızca sözdizimi açısından kontrol edildi, hiç çalıştırılmadı. Colab'de çalıştırıp çıkan
-  `transformer_baseline.json` dosyasını `reports/` altına koyman gerekiyor. O zamana kadar
-  "BERT'ten iyi" ya da "BERT'e yakın" gibi bir cümle kurma.
-- **Docker imajı derlenmedi.** Geliştirme ortamında Docker servisi yoktu. İlk derlemede
-  düzeltme gerekebilir.
-- **GitHub Actions hiç çalışmadı.** Depoyu gönderdikten sonra ilk çalıştırmayı kontrol et.
-- **Gerçek mesajlarla hiçbir ölçüm yok.** "Gerçek hayatta yüzde 78 doğru" deme; "sentetik
-  ve farklı üslupla yazılmış test setinde yüzde 78" de.
-- Sadece Linux ve Python 3.13 üzerinde denendi.
-- Etiketleri tek kişi (tek yazar) verdi; iki konulu mesajlarda etiketin kendisi tartışmaya
-  açık.
+- Söyle: "Sentetik kör testte yüzde 86 kapsama, yüzde 98,8 doğruluk." Söyleme: "Gerçek hayatta
+  yüzde 99 doğru."
+- Söyle: "MASSIVE Türkçe'de yüzde 84,2; yayımlanan XLM-R sonucu 86,3." Söyleme: "BERT kadar
+  iyi."
+- Türkçe BERT not defteri henüz GPU'da çalıştırılmadı. Sonucu gelene kadar o konuda sayı verme.
+- Gerçek bir kurumun mesajlarıyla hiçbir ölçüm yok.

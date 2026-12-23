@@ -4,15 +4,18 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -22,8 +25,26 @@ jobs:
         run: ruff check .
       - name: Tests
         run: pytest -q
-      - name: Smoke test on the committed dataset (train a model, route one message)
+      - name: Rebuild the dataset, train a model, route one message
         run: |
           python scripts/build_dataset.py --report /tmp/data_quality.json
+          git diff --exit-code data/
           message-router train --features char --classifier svm --no-report
           message-router predict "ogrenci belgesi lazim"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image (trains the model inside)
+        run: docker build -t message-router .
+      - name: Start it and route a message
+        run: |
+          docker run -d --name router -p 8000:8000 message-router
+          timeout 60 sh -c 'until curl -sf localhost:8000/health; do sleep 1; done'
+          curl -sf -X POST localhost:8000/route -H 'Content-Type: application/json' \
+            -d '{"text":"ogrenci belgesi lazim acil"}' | tee /tmp/route.json
+          grep -q '"label":"document_request"' /tmp/route.json
+      - name: Container logs
+        if: failure()
+        run: docker logs router

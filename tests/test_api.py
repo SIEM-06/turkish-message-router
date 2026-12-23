@@ -53,3 +53,26 @@ def test_service_without_model_reports_it(tmp_path: Path):
     with TestClient(create_app(tmp_path / "missing.joblib")) as test_client:
         assert test_client.get("/health").json()["model_loaded"] is False
         assert test_client.post("/route", json={"text": "merhaba"}).status_code == 503
+
+
+def test_batch_route(client: TestClient):
+    body = client.post("/route/batch", json={"texts": ["şifremi unuttum", "asdfgh"]}).json()
+    assert [row["text"] for row in body] == ["şifremi unuttum", "asdfgh"]
+    assert body[0]["label"] == "it_access"
+    assert client.post("/route/batch", json={"texts": []}).status_code == 422
+    assert client.post("/route/batch", json={"texts": ["a"] * 201}).status_code == 422
+
+
+def test_feedback_is_off_by_default(client: TestClient):
+    response = client.post("/feedback", json={"text": "staj", "label": "internship"})
+    assert response.status_code == 409
+
+
+def test_feedback_is_stored_when_enabled(model_path: Path, tmp_path: Path, monkeypatch):
+    target = tmp_path / "feedback.jsonl"
+    monkeypatch.setenv("MESSAGE_ROUTER_FEEDBACK_FILE", str(target))
+    with TestClient(create_app(model_path)) as test_client:
+        ok = test_client.post("/feedback", json={"text": "staj", "label": "internship"})
+        bad = test_client.post("/feedback", json={"text": "staj", "label": "nope"})
+    assert ok.status_code == 201 and bad.status_code == 422
+    assert target.read_text("utf-8").count("internship") == 1

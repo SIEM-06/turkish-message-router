@@ -1,0 +1,442 @@
+id,text,label,style
+dev-document_request-000,"Kiracı olacağım ev sahibi okuduğumu kanıtlayan bir kağıt istiyor, bunu sizden mi alıyorum",document_request,plain
+dev-document_request-001,abonelik indirimi icin okulda oldugumu gosteren yazi lazimmis nasil hallederim,document_request,plain
+dev-document_request-002,"Aldığım bütün derslerin ve notların listesi lazım, İngilizce olması şart",document_request,plain
+dev-document_request-003,"Almanya'daki üniversite mühürlü zarfta not çizelgesi istiyor, hazırlayabilir misiniz?",document_request,plain
+dev-document_request-004,kartimi otobuste dusurdum yenisi icin nereye gelmem lazim,document_request,plain
+dev-document_request-005,"Askerlik şubesi okuduğuma dair kağıt gelmedi diyor, tekrar yollar mısınız",document_request,plain
+dev-document_request-006,Babamın işyeri çocuk yardımı için her yıl benden okuduğuma dair yazı istiyor,document_request,plain
+dev-document_request-007,bana kaşeli imzalı bi not listesi lazım internetten cıkardıgımı kabul etmediler,document_request,plain
+dev-document_request-008,"Dersin haftalık konularını gösteren onaylı doküman istiyorlar, başka okula geçiş yapacağım",document_request,plain
+dev-document_request-009,"Vize görüşmem haftaya, konsolosluğa sunmak için kayıtlı olduğumu gösteren İngilizce evrak gerekli",document_request,plain
+dev-document_request-010,ogrenci oldugumu ispatlayan bisey lazim telefon hattı icin,document_request,plain
+dev-document_request-011,Hangi sınıfta olduğumu ve ne zaman mezun olmamın beklendiğini yazan resmi bir kağıt düzenler misiniz?,document_request,plain
+dev-document_request-012,"Geçen hafta istediğim evrak hâlâ gelmedi, kime sorayım?",document_request,plain
+dev-document_request-013,Kayıt olurken size bıraktığım lise diplomasını geri almak mümkün mü,document_request,plain
+dev-document_request-014,"Sınıfta kaçıncı olduğumu gösteren bir kağıt verebilir misiniz, burs veren vakıf istiyor",document_request,plain
+dev-document_request-015,"Not çizelgemi iki nüsha halinde, biri Türkçe biri İngilizce olacak şekilde rica ediyorum.",document_request,plain
+dev-document_request-016,kimligimdeki fotograf cok eski degistirmek istiyorum,document_request,plain
+dev-document_request-017,"İstediğim yazıyı gelip almam şart mı, taratıp mail atsanız olmaz mı",document_request,plain
+dev-document_request-018,"Ceza almadığımı gösteren temiz kağıdı gibi bir şey veriyor musunuz, yurt istiyor",document_request,plain
+dev-document_request-019,"Derslerin içerik dökümanlarına okul mührü bastırmam lazım, bunu hangi ofis yapıyor",document_request,plain
+dev-document_request-020,şu an okula kayıtlı oldugumu gosteren pdf i sistemden indirdim ama banka ıslak imzalısını istedi,document_request,plain
+dev-document_request-021,Eğitim dilimizin yüzde yüz İngilizce olduğunu belirten bir yazı rica ediyorum.,document_request,plain
+dev-document_request-022,Annem benim adıma gelip evrakımı alsa verir misiniz?,document_request,plain
+dev-document_request-023,not dokumumde bi ders iki kere yaziyor duzgun halini basar misiniz,document_request,plain
+dev-document_request-024,"Öğrenci kartım olmadan kütüphaneye giremiyorum, kartım hâlâ basılmamış",document_request,plain
+dev-document_request-025,"Yurt dışı yüksek lisans başvurusu yapıyorum, bütün dönemlerin notlarını içeren resmi çıktıya ihtiyacım var.",document_request,plain
+dev-document_request-026,okuyor gozuktuğume dair belgeyi kac liraya veriyorsunuz,document_request,plain
+dev-document_request-027,"Evrak talebim sistemde reddedildi görünüyor, neden olabilir",document_request,plain
+dev-document_request-028,"Staj yapacağım yer öğrenci olduğuma dair yazı istiyor, onu nereden alacağım?",document_request,mixed
+dev-document_request-029,"Burs başvurusu için onaylı not dökümü şartmış, bugün çıkartabilir miyim",document_request,mixed
+dev-document_request-030,mezun olmadan once son halini gormek icin guncel transkript cikarabilir miyim,document_request,mixed
+dev-document_request-031,"Erasmus için İngilizce transkript ve öğrenci belgesi lazım, ikisini birden isteyebilir miyim?",document_request,mixed
+dev-document_request-032,"Sisteme giremediğim için e-devletten belge alamıyorum, bana elden öğrenci belgesi verir misiniz",document_request,mixed
+dev-document_request-033,"Harç borcum yokken bile belge vermiyor sistem, bana manuel öğrenci belgesi düzenler misiniz",document_request,mixed
+dev-document_request-034,"Sınavlara girebilmek için kimlik kartı şartmış, benimki kayıp, geçici bir kimlik yazısı alabilir miyim",document_request,mixed
+dev-document_request-035,diploma gelene kadar ise vermek icin not ortalamami gosteren yazi verir misiniz,document_request,mixed
+dev-document_request-036,"Tecil işlemim için gereken yazı çıkmadan dersi bırakırsam sorun olur mu, yazıyı hemen alabilir miyim?",document_request,mixed
+dev-document_request-037,KYK bursum için her dönem istenen öğrenci belgesini otomatik gönderiyor musunuz yoksa ben mi alacağım,document_request,mixed
+dev-document_request-038,Yaz stajı sigortası için firmaya vereceğim öğrenci belgesi üzerinde sınıfım yazıyor mu,document_request,mixed
+dev-document_request-039,"Yatay geçiş yapacağım okul ders içeriklerimi istiyor, kayıt haftası bitmeden alabilir miyim",document_request,mixed
+dev-document_request-040,transkriptte butunleme notum gorunmuyor yenisini cikarir misiniz,document_request,mixed
+dev-document_request-041,Okul mailim çalışmadığı için belgeyi kişisel adresime gönderir misiniz,document_request,mixed
+dev-course_registration-000,"Bu dönem hangi dersleri alacağımı sisteme işaretledim ama hocam hâlâ onay vermedi, yarın kapanıyormuş",course_registration,plain
+dev-course_registration-001,almak istedigim derste yer kalmamis bi kisi daha alamazlar mi,course_registration,plain
+dev-course_registration-002,"Salı günü iki dersim de aynı saatte görünüyor, bunu nasıl çözeceğiz",course_registration,plain
+dev-course_registration-003,"Bir dönem ara vermek istiyorum, ailevi sebeplerle. Hakkım yanmadan nasıl yapabilirim?",course_registration,plain
+dev-course_registration-004,gecen sene kaldigim dersi bu donem acmamislar napcam,course_registration,plain
+dev-course_registration-005,"Sabah grubundan öğleden sonra grubuna geçmem mümkün mü, işe gidiyorum",course_registration,plain
+dev-course_registration-006,Programıma bir ders daha sıkıştırmak istiyorum ama sistem kredi limitine takıldı diyor,course_registration,plain
+dev-course_registration-007,"dersi listeden cıkarmak istiyorum cok agir geldi, hala cıkarabilir miyim",course_registration,plain
+dev-course_registration-008,"Geçen hafta hastaydım, dönem başındaki seçim işlemini yapamadım, şimdi ne olacak",course_registration,plain
+dev-course_registration-009,Dördüncü sınıfın dersini üçüncü sınıfta alabiliyor muyuz,course_registration,plain
+dev-course_registration-010,Başka fakültedeki fotoğrafçılık dersine yazılmak istiyorum,course_registration,plain
+dev-course_registration-011,hocam dersleri sectim ama kesinlesti mi emin degilim taslakta kalmis olabilir,course_registration,plain
+dev-course_registration-012,"Ön şartı olan dersi, ön şartını aynı dönemde alarak seçebilir miyim?",course_registration,plain
+dev-course_registration-013,"Yanlış dersi seçmişim, onay da verilmiş, geri alınabiliyor mu",course_registration,plain
+dev-course_registration-014,"Akademik danışmanım değişsin istiyorum, hiç cevap vermiyor ve onay süresi geçecek",course_registration,plain
+dev-course_registration-015,bu donem en fazla kac ders yuklenebilirim ortalamam 3.2,course_registration,plain
+dev-course_registration-016,"Değişimden döndüm, orada aldığım derslerin burada sayılması için ne yapmalıyım",course_registration,plain
+dev-course_registration-017,Diğer üniversitede yazın ders alıp buraya saydırmak istiyorum,course_registration,plain
+dev-course_registration-018,"İlk iki hafta içinde ders değiştirme hakkımız var mıydı, hangi günler",course_registration,plain
+dev-course_registration-019,"Seçtiğim ders yeterli kişi olmadığı için kapanmış, kredim eksik kaldı",course_registration,plain
+dev-course_registration-020,ikinci kez alacagim derse devam etmek zorunda miyim ve yine secmem lazim mi,course_registration,plain
+dev-course_registration-021,Dersi resmen bırakırsam karnemde nasıl görünür,course_registration,plain
+dev-course_registration-022,Listede adım yok diye hoca yoklamaya yazmadı ama ben o dersi seçmiştim,course_registration,plain
+dev-course_registration-023,"Lab grubum teorik dersle aynı saate konmuş, grup değiştirmek istiyorum.",course_registration,plain
+dev-course_registration-024,okuldan tamamen ayrilmak istiyorum islemler nasil,course_registration,plain
+dev-course_registration-025,Dersi İngilizce anlatan hocanın sınıfına geçmek istiyorum,course_registration,plain
+dev-course_registration-026,"Yeni müfredata geçince eski aldığım dersler ne olacak, hangi dersleri seçmem gerekecek",course_registration,plain
+dev-course_registration-027,"Geçen yıl ara vermiştim, geri dönüyorum, derslerimi nasıl seçeceğim",course_registration,plain
+dev-course_registration-028,"Harç borcum yüzünden ders seçim ekranı açılmıyor ama ben ödedim, dersleri nasıl seçeceğim",course_registration,mixed
+dev-course_registration-029,sifrem calismadigi icin ders secemedim sure bitti ek sure verir misiniz,course_registration,mixed
+dev-course_registration-030,"Bütünlemeden kalırsam o dersi tekrar seçmem gerekecek, ama seçim haftası bütünleme sonuçlarından önce bitiyor",course_registration,mixed
+dev-course_registration-031,"Staj dersi kayıt ekranında çıkmıyor, onu da diğer dersler gibi seçmem gerekmiyor mu",course_registration,mixed
+dev-course_registration-032,"Mezuniyetime tek ders kaldı, o da bu dönem açılmamış, benim için açtırabilir miyiz",course_registration,mixed
+dev-course_registration-033,"Bursumun kesilmemesi için en az kaç kredi seçmeliyim, şu an eksik seçmişim, ekleme yapabilir miyim",course_registration,mixed
+dev-course_registration-034,"Sınav programına göre çakışmayan şubeye geçmek istiyorum, şube değişikliği hâlâ yapılıyor mu",course_registration,mixed
+dev-course_registration-035,kayit yenileme ucretini yatirdim ama ders secimi yapmadim kaydim yenilenmis sayilir mi,course_registration,mixed
+dev-course_registration-036,"Uzatmalı öğrenciyim, sadece kaldığım iki dersi seçeceğim, danışman onayı yine gerekli mi",course_registration,mixed
+dev-course_registration-037,"Staj yüzünden haftada iki gün okula gelemeyeceğim, derslerimi ona göre hangi şubelerden seçebilirim",course_registration,mixed
+dev-course_registration-038,"Sistem hata verdiği için seçtiğim dersler kaydolmamış, danışmanım manuel ekleyebilir mi",course_registration,mixed
+dev-course_registration-039,dersi biraktim ama parasini geri alamiyorsam birakmaktan vazgecip geri ekleyebilir miyim,course_registration,mixed
+dev-course_registration-040,"Transkriptimde muaf görünen dersi sistem yine zorunlu diye önüme çıkarıyor, seçmeli miyim",course_registration,mixed
+dev-course_registration-041,"Final notum açıklanmadığı için üst dönem dersini seçemiyorum, ön koşul sağlanmadı diyor",course_registration,mixed
+dev-exams-000,"Yarın sabahki arasınava ateşim olduğu için gelemeyeceğim, hakkım yanar mı",exams,plain
+dev-exams-001,kagidima tekrar bakilmasini istiyorum 48 almisim 50 ile geciliyodu,exams,plain
+dev-exams-002,"Aynı gün aynı saatte iki finalim var, hangisine gireceğim",exams,plain
+dev-exams-003,"Finalde kaldım, ikinci şans ne zaman",exams,plain
+dev-exams-004,"Notların ilan edilmesinin üzerinden bir hafta geçti, yanlış puanlama için hâlâ başvurabilir miyim",exams,plain
+dev-exams-005,hoca notu yanlis toplamis 65 olmasi lazim 56 girilmis,exams,plain
+dev-exams-006,"Dedem vefat etti, cuma günkü vizeye katılamadım, telafi için ne lazım",exams,plain
+dev-exams-007,Hangi sınıfta sınava gireceğimi nereden öğrenirim,exams,plain
+dev-exams-008,"Mezun olmama bir dersim kaldı, sadece onun için ekstra bir sınav hakkı var diyorlar, doğru mu",exams,plain
+dev-exams-009,vizeler hangi hafta,exams,plain
+dev-exams-010,"Kağıdım okunmamış, girmedi diye işaretlenmişim ama imza listesinde imzam var",exams,plain
+dev-exams-011,"Kopya çektiğimi iddia ediyorlar, kağıdımı aldılar, şimdi ne olacak",exams,plain
+dev-exams-012,"Sınav sırasında internetim gitti, sistem beni attı, tekrar girmeme izin verilmedi",exams,plain
+dev-exams-013,Dönem sonu sınavlarının günleri ve saatleri duyuruldu mu acaba,exams,plain
+dev-exams-014,sınava 20 dk gec geldim almadilar yeniden girebilir miyim,exams,plain
+dev-exams-015,"Arasınavdan düşük aldım, finalden kaç alırsam geçerim",exams,plain
+dev-exams-016,"Okuma güçlüğüm var, sınavlarda bana fazladan zaman tanınıyor mu",exams,plain
+dev-exams-017,"Maç için milli takım kampında olacağım, o haftaki sınavlarımı sonra verebilir miyim",exams,plain
+dev-exams-018,"İngilizce seviye belirleme sınavı ne zaman, girmezsem ne olur",exams,plain
+dev-exams-019,puanim aciklanmadi herkesinki girilmis,exams,plain
+dev-exams-020,Finale girmeden doğrudan ikinci sınava girsem olur mu,exams,plain
+dev-exams-021,"Optik formda kitapçık türünü işaretlemeyi unuttum, sıfır mı alırım",exams,plain
+dev-exams-022,"Hastaneden aldığım kağıdı kime vereceğim, salıdaki sınavı kaçırdım",exams,plain
+dev-exams-023,"Bir günde üç final var, bu normal mi, birini başka güne aldırabilir miyim",exams,plain
+dev-exams-024,Sınav kağıdımı hocayla birlikte incelemek için gün belirlendi mi,exams,plain
+dev-exams-025,harf notlari cana gore mi verildi 70 aldim CC gelmis,exams,plain
+dev-exams-026,"Sözlü kısmına gelemedim, yazılıya girmiştim, sözlü için yeni gün alabilir miyim",exams,plain
+dev-exams-027,"Gözetmen süre bitmeden kağıtları topladı, hak kaybım var",exams,plain
+dev-exams-028,"Mezuniyetim tek ders sınavına bağlı, sınavın tarihi belli oldu mu",exams,mixed
+dev-exams-029,sisteme giremedigim icin online sinavi kacirdim telafisi olur mu,exams,mixed
+dev-exams-030,"Staj sunumuyla aynı saate final sınavım konmuş, sınavım ertelenebilir mi",exams,mixed
+dev-exams-031,"Bursum notuma bağlı, final notuma itiraz etsem burs kesilmeden sonuçlanır mı",exams,mixed
+dev-exams-032,"Dersi ekle-sil haftasında aldığım için ilk kısa sınavı kaçırdım, telafi sınavı yapılır mı",exams,mixed
+dev-exams-033,"Harcımı geç yatırdım diye sınav listesinde adım çıkmamış, sınava girebilecek miyim",exams,mixed
+dev-exams-034,Bütünleme sınavına girebilmek için önce derse yeniden kayıt mı olmam lazım,exams,mixed
+dev-exams-035,mazeret sinavi icin rapor disinda ogrenci belgesi falan gerekiyor mu,exams,mixed
+dev-exams-036,"Sınav sonuç ekranı açılmıyor, notumu başka nereden öğrenebilirim, itiraz süresi kaçacak",exams,mixed
+dev-exams-037,Diploma için gereken yeterlik sınavına ne zaman girebilirim,exams,mixed
+dev-exams-038,"Kimlik kartım kayıp, yarınki sınava ehliyetle alırlar mı",exams,mixed
+dev-exams-039,"Staj yaptığım için vizeye gelemedim, firma yazısı mazeret olarak kabul edilir mi",exams,mixed
+dev-exams-040,Yaz okulunda aldığım dersin finali ile bütünleme aynı güne geldi,exams,mixed
+dev-exams-041,not ortalamam bursu etkiliyor o yuzden sinav kagidimi yeniden okutmak istiyorum,exams,mixed
+dev-fees_scholarships-000,Bu dönemin parasını ne zamana kadar yatırmam gerekiyor,fees_scholarships,plain
+dev-fees_scholarships-001,odemeyi yaptim ama sistemde hala borclu gozukuyorum,fees_scholarships,plain
+dev-fees_scholarships-002,"Aileme yük olmamak için okulun verdiği maddi desteklere başvurmak istiyorum, neler var",fees_scholarships,plain
+dev-fees_scholarships-003,"Parayı iki kere çekmişler karttan, fazlasını nasıl geri alırım",fees_scholarships,plain
+dev-fees_scholarships-004,aylik aldigim destek bu ay hesabima gecmedi,fees_scholarships,plain
+dev-fees_scholarships-005,"Okul ücretini bölerek ödeme şansım var mı, tek seferde çıkaramıyorum",fees_scholarships,plain
+dev-fees_scholarships-006,"Okulu uzattım, artık para ödemem gerekiyormuş, ne kadar tutar",fees_scholarships,plain
+dev-fees_scholarships-007,"Ortalamam düşünce indirim oranım da düşmüş, bu kalıcı mı",fees_scholarships,plain
+dev-fees_scholarships-008,"IBAN'a gönderdiğim para hangi hesaba geçti bilmiyorum, açıklamaya numaramı yazmayı unuttum",fees_scholarships,plain
+dev-fees_scholarships-009,yemek karti destegi icin kime basvuruyoruz,fees_scholarships,plain
+dev-fees_scholarships-010,"Babam gazi, ücretten muaf olmam gerekiyor diye biliyorum, nasıl tanımlatırım",fees_scholarships,plain
+dev-fees_scholarships-011,Okulu bırakırsam yatırdığım paranın ne kadarı geri verilir,fees_scholarships,plain
+dev-fees_scholarships-012,"Kardeşim de burada okuyor, ikimize indirim yapılıyor mu",fees_scholarships,plain
+dev-fees_scholarships-013,"Kütüphanede çalışıp karşılığında para alan öğrenciler varmış, ben de başvurabilir miyim",fees_scholarships,plain
+dev-fees_scholarships-014,gecikme zammi ne kadar bir hafta gec yatirsam,fees_scholarships,plain
+dev-fees_scholarships-015,"Makbuz yerine fatura kesiyor musunuz, şirketim eğitim masrafımı karşılayacak",fees_scholarships,plain
+dev-fees_scholarships-016,"Tam burslu girdim, beşinci yılda da ücretsiz mi okuyacağım",fees_scholarships,plain
+dev-fees_scholarships-017,Sıralamada ilk üçe girenlere verilen para ödülü ne zaman yatıyor,fees_scholarships,plain
+dev-fees_scholarships-018,"Yabancı öğrenciyim, ücretimi euro ile yatırabilir miyim",fees_scholarships,plain
+dev-fees_scholarships-019,"Maddi durum formu doldurmuştum, görüşmeye çağrılacak mıyım",fees_scholarships,plain
+dev-fees_scholarships-020,deprem bolgesinden geliyorum ucret odemiyoruz diye duydum dogru mu,fees_scholarships,plain
+dev-fees_scholarships-021,"Ödeme sayfasında kart bilgilerimi girince işlem reddediliyor, başka ödeme yolu var mı",fees_scholarships,plain
+dev-fees_scholarships-022,Yazın alacağım iki ders için ne kadar ödeyeceğim,fees_scholarships,plain
+dev-fees_scholarships-023,"Desteğim neden yarı yarıya azaltıldı, bana bilgi verilmedi",fees_scholarships,plain
+dev-fees_scholarships-024,Öğrenim kredisi çıkanların okula ödeme yapmasına gerek var mı,fees_scholarships,plain
+dev-fees_scholarships-025,borcum kac lira nereden bakabilirim,fees_scholarships,plain
+dev-fees_scholarships-026,"Geri ödeme talebimin üzerinden bir ay geçti, hesabıma hâlâ bir şey gelmedi",fees_scholarships,plain
+dev-fees_scholarships-027,"Spor takımındayım, sporculara verilen indirimden yararlanmak istiyorum",fees_scholarships,plain
+dev-fees_scholarships-028,"Harcı yatırdım ama ders seçim ekranı hâlâ borçlu diyor ve açılmıyor, dekontu kime göstereyim",fees_scholarships,mixed
+dev-fees_scholarships-029,"Bursum kesilmiş çünkü bir dersin notu girilmemiş, not girilince geri gelir mi",fees_scholarships,mixed
+dev-fees_scholarships-030,dersi biraktim o dersin parasini geri alabilir miyim,fees_scholarships,mixed
+dev-fees_scholarships-031,Staj yaparken okul ücreti ödemeye devam mı edeceğim,fees_scholarships,mixed
+dev-fees_scholarships-032,"Diplomamı almak için borcum olmaması gerekiyormuş, ne kadar borcum var ve nasıl kapatırım",fees_scholarships,mixed
+dev-fees_scholarships-033,Bursun devamı için transkript mi vermem lazım yoksa siz notlarıma kendiniz mi bakıyorsunuz,fees_scholarships,mixed
+dev-fees_scholarships-034,"Ödeme sistemi hata verdi, şifre ekranından sonra sayfa dondu, para çekildi mi bilmiyorum",fees_scholarships,mixed
+dev-fees_scholarships-035,kayit dondurunca bursum yanar mi,fees_scholarships,mixed
+dev-fees_scholarships-036,"Bütünleme sınavları için ayrıca para ödeniyor mu, hesabıma borç yansımış",fees_scholarships,mixed
+dev-fees_scholarships-037,Mezun olduktan sonra fazla yatırdığım parayı geri alabilir miyim,fees_scholarships,mixed
+dev-fees_scholarships-038,"Erasmus hibesi ne zaman yatacak, burs ofisi mi ilgileniyor",fees_scholarships,mixed
+dev-fees_scholarships-039,Çift anadal yapınca bursum iki bölümü de kapsıyor mu yoksa ek ücret çıkar mı,fees_scholarships,mixed
+dev-fees_scholarships-040,ogrenci belgesi icin para yatirdim ama yanlislikla harc hesabina gitmis,fees_scholarships,mixed
+dev-fees_scholarships-041,"Final notuma itirazım sonuçlanmadan burs sıralaması açıklandı, bursum için yeniden hesaplama yapılır mı",fees_scholarships,mixed
+dev-internship-000,"Yazın bir şirkette çalışacağım, okulun benden istediği kağıtlar neler",internship,plain
+dev-internship-001,firma beni kabul etti simdi okul tarafinda ne yapiyorum,internship,plain
+dev-internship-002,Çalışacağım yer sigortamı okulun yaptığını gösteren bir evrak istiyor,internship,plain
+dev-internship-003,"İşyerinde tuttuğum günlük defteri kime teslim ediyorum, her sayfayı imzalattım",internship,plain
+dev-internship-004,zorunlu olan yaz calismasi kac gun olmali,internship,plain
+dev-internship-005,"Şirket beni iki hafta erken başlatmak istiyor, tarihleri güncellemem gerekir mi",internship,plain
+dev-internship-006,"Kendi başıma yer bulamadım, bölümün anlaşmalı olduğu şirketler var mı",internship,plain
+dev-internship-007,"Yazın yaptığım işyeri uygulamasının sonucu açıklanmadı, kabul edildi mi",internship,plain
+dev-internship-008,intern olarak basladigim yerde 3 ay calisicam bunu zorunlu olanin yerine saydirabilir miyim,internship,plain
+dev-internship-009,"İşyerindeki amirim değerlendirme kağıdını doldurdu, ben mi getireceğim yoksa posta ile mi gelmeli",internship,plain
+dev-internship-010,Evden çalışarak yaptığım uygulamalı eğitimi kabul ediyor musunuz,internship,plain
+dev-internship-011,Dayımın atölyesinde yapsam sayılır mı zorunlu uygulamam,internship,plain
+dev-internship-012,"Yurt dışındaki bir laboratuvardan kabul aldım, yaz uygulamam için okul onayı nasıl alınır",internship,plain
+dev-internship-013,Okul bitmeden önce yapmam gereken iş yeri pratiğini dönem içinde haftada üç gün yapabilir miyim,internship,plain
+dev-internship-014,komisyon otuz gunun onunu saymamis neden,internship,plain
+dev-internship-015,"Fabrikadaki uygulama sırasında hastalandım, beş gün gidemedim, sonradan tamamlasam olur mu",internship,plain
+dev-internship-016,"İş güvenliği sertifikası olmadan sahaya çıkamıyormuşum, okul bu eğitimi veriyor mu",internship,plain
+dev-internship-017,Yaz dönemi işyeri eğitimi sonunda yapılacak sunumların takvimi belli mi,internship,plain
+dev-internship-018,stajyer maasi alicam okul bunu biliyor olmali mi,internship,plain
+dev-internship-019,"Şirket benimle sözleşme imzalamak istiyor, okulun da imzası gerekiyormuş",internship,plain
+dev-internship-020,Uygulama yapacağım hastane rotasyon çizelgesini ne zaman duyuracak,internship,plain
+dev-internship-021,ikinci sinifim yaz uygulamasina baslayabiliyor muyum,internship,plain
+dev-internship-022,"İşe giriş bildirgemde başlangıç günü yanlış yazılmış, pazartesi başlıyorum",internship,plain
+dev-internship-023,"Bir ay yerine iki ay çalışmak istiyorum firmada, sigorta süresi uzatılır mı",internship,plain
+dev-internship-024,Firmadaki mühendis sayısı yetersiz diye başvurum geri çevrilmiş,internship,plain
+dev-internship-025,defterimi bilgisayarda yazsam olur mu elle mi olmali,internship,plain
+dev-internship-026,"Şirket kapandı, yarım kalan günlerimi başka yerde tamamlayabilir miyim",internship,plain
+dev-internship-027,Öğretmenlik uygulaması için hangi okula gideceğim belli oldu mu,internship,plain
+dev-internship-028,"Staj yapacağım firma öğrenci belgesi ve transkript istiyor, bunları staj ofisi mi veriyor",internship,mixed
+dev-internship-029,Mezuniyetim için eksik kalan stajımın notunu sisteme kim girecek,internship,mixed
+dev-internship-030,staj ile yaz okulu ayni anda olmuyor mu derslerim var,internship,mixed
+dev-internship-031,"Staj başvuru sistemine şifremle giremiyorum, başvurunun son günü bugün",internship,mixed
+dev-internship-032,Staj yaparken alacağım ücret bursumun kesilmesine neden olur mu,internship,mixed
+dev-internship-033,"Stajım finallerle aynı haftaya denk geliyor, stajın başlangıcını kaydırabilir miyim",internship,mixed
+dev-internship-034,"Staj dersini ders kaydında seçmedim ama stajımı yaptım, defterim kabul edilir mi",internship,mixed
+dev-internship-035,staj sigortasi icin harc borcumun olmamasi sart mi,internship,mixed
+dev-internship-036,"Diplomamı alabilmem için staj defterimin onaylanması bekleniyor, komisyon ne zaman bakacak",internship,mixed
+dev-internship-037,Uzun dönem staja gidersem o dönem ders almadan öğrenciliğim devam eder mi,internship,mixed
+dev-internship-038,"Staj sunumum bütünleme sınavımla aynı güne denk geldi, sunumu başka güne alabilir miyiz",internship,mixed
+dev-internship-039,stajimi tamamladim mezuniyet icin baska bir sey gerekiyor mu staj tarafinda,internship,mixed
+dev-internship-040,Staj için firmaya vereceğim zorunluluk yazısını öğrenci işlerinden mi staj biriminden mi alacağım,internship,mixed
+dev-internship-041,"Okul mailime gelen staj onay linki açılmıyor, başvurumu başka yoldan onaylayabilir misiniz",internship,mixed
+dev-it_access-000,"Parolamı kaç kere denedim bilmiyorum, artık hiç girmiyor",it_access,plain
+dev-it_access-001,okulun interneti telefonumda calisiyo bilgisayarimda calismiyo,it_access,plain
+dev-it_access-002,Not baktığım siteye girince beyaz ekran geliyor,it_access,plain
+dev-it_access-003,Telefonuma gelmesi gereken altı haneli kod gelmiyor,it_access,plain
+dev-it_access-004,okulun verdigi mail adresine hic giremedim ilk parola neydi,it_access,plain
+dev-it_access-005,Evden kütüphanenin abone olduğu makalelere ulaşamıyorum,it_access,plain
+dev-it_access-006,"Hesabıma benim dışımda biri girmiş gibi, giriş geçmişinde tanımadığım cihaz var",it_access,plain
+dev-it_access-007,Uygulamayı telefona kurdum ama açar açmaz kapanıyor,it_access,plain
+dev-it_access-008,giris yaparken yetkisiz erisim diyo,it_access,plain
+dev-it_access-009,"Yeni hat aldım, eski numaram sistemde kayıtlı kaldı, kod oraya gidiyor",it_access,plain
+dev-it_access-010,Bilgisayar odasındaki cihazlar kullanıcı adımı tanımıyor,it_access,plain
+dev-it_access-011,Yurttaki ağa bağlanmak için hangi bilgileri gireceğim,it_access,plain
+dev-it_access-012,"Canlı ders bağlantısına tıklayınca toplantıya alınmıyorum, hesabınız kurum dışı diyor",it_access,plain
+dev-it_access-013,maillerim dolmus yeni gelenleri alamiyorum,it_access,plain
+dev-it_access-014,Bölümün verdiği lisanslı çizim programını kendi laptopuma nasıl kurarım,it_access,plain
+dev-it_access-015,"Sahte bir maile tıklayıp bilgilerimi yazdım, hesabım tehlikede mi",it_access,plain
+dev-it_access-016,Portal sürekli beni giriş sayfasına geri atıyor,it_access,plain
+dev-it_access-017,"Kartımı okutunca kapı açılmıyor, sistemde kayıtlı değilsiniz yazıyor",it_access,plain
+dev-it_access-018,parolami yeniledim ama yeni parolayi da kabul etmiyo,it_access,plain
+dev-it_access-019,"Sistem bakımda yazıyor üç gündür, ne zaman düzelir",it_access,plain
+dev-it_access-020,"Hocaların attığı duyurular bana ulaşmıyor, adresim listede yanlış kayıtlı olabilir",it_access,plain
+dev-it_access-021,Okul hesabıyla gelen bulut alanındaki klasörlerim kaybolmuş,it_access,plain
+dev-it_access-022,ortak bilgisayarda hesabimi acik unuttum uzaktan kapatabilir miyim,it_access,plain
+dev-it_access-023,"Tarayıcı bu site güvenli değil diyor, devam etsem sorun olur mu",it_access,plain
+dev-it_access-024,"Yeni öğrenciyim, sistemlere hangi kullanıcı adıyla gireceğimi kimse söylemedi",it_access,plain
+dev-it_access-025,"Çift doğrulama uygulaması eski telefonumda kaldı, telefon bozuldu",it_access,plain
+dev-it_access-026,"Kampüste bazı sitelere erişim kapalı, araştırmam için açtırabilir miyim",it_access,plain
+dev-it_access-027,Öğrenci numaramı yazınca kayıt bulunamadı diyor,it_access,plain
+dev-it_access-028,"Sisteme giremediğim için ders seçemiyorum, şifre sıfırlama da çalışmıyor",it_access,mixed
+dev-it_access-029,online sinav sistemine girerken kilitli tarayici hata veriyo sinav yarin,it_access,mixed
+dev-it_access-030,"Harç ödeme sayfası açılmıyor, sunucu hatası veriyor, ödeme süresi bugün bitiyor",it_access,mixed
+dev-it_access-031,"Staj başvuru portalı kullanıcı adımı tanımıyor, diğer sistemlere girebiliyorum",it_access,mixed
+dev-it_access-032,"Mezun olduktan sonra okul mail hesabım kapanmış, içindeki dosyalarımı kurtarabilir miyim",it_access,mixed
+dev-it_access-033,Belge talep ekranına girince oturum süreniz doldu diyip atıyor,it_access,mixed
+dev-it_access-034,"Not görüntüleme sayfası hata veriyor, sınav sonucuma bakamıyorum",it_access,mixed
+dev-it_access-035,sifremi unuttugum icin burs basvuru formuna giremiyorum,it_access,mixed
+dev-it_access-036,"Ders kayıt sistemi telefonumdan açılmıyor, bilgisayarım da yok, başka nasıl girebilirim",it_access,mixed
+dev-it_access-037,Diploma takip ekranına e-devlet şifresiyle girince hata veriyor,it_access,mixed
+dev-it_access-038,"Uzaktan eğitim sistemi ders videolarını açmıyor, final haftasına girdik",it_access,mixed
+dev-it_access-039,e postama gelen harc dekontu linki acilmiyor guvenlik uyarisi veriyor,it_access,mixed
+dev-it_access-040,"Sınav sonuçlarının geldiği okul mailine giremiyorum, parola hatalı diyor",it_access,mixed
+dev-it_access-041,"Kimlik kartım turnikede okunmuyor, yeni kart mı almalıyım yoksa sistemden mi düzeltiliyor",it_access,mixed
+dev-graduation-000,"Bütün derslerimi verdim, okulla bağımı koparmak için hangi imzaları toplamam gerekiyor",graduation,plain
+dev-graduation-001,cubbeyi nerden alicaz toren icin,graduation,plain
+dev-graduation-002,"Okulu bitirdim, asıl belgem çıkana kadar işe sunabileceğim bir kağıt veriyor musunuz",graduation,plain
+dev-graduation-003,"Diplomamı sel bastığında kaybettim, yenisi çıkar mı",graduation,plain
+dev-graduation-004,"Törene annem babam ve kardeşlerim gelecek, kaç kişi getirebiliyoruz",graduation,plain
+dev-graduation-005,bitirdigim sistemde gorunmuyo e devlette hala ogrenci yaziyo,graduation,plain
+dev-graduation-006,Diplomanın üstünde adım yanlış harfle basılmış,graduation,plain
+dev-graduation-007,Okulu derece ile bitirenlere verilen belge törende mi veriliyor,graduation,plain
+dev-graduation-008,"Okulu bitirmek için toplam kaç kredi lazımdı, ben 236 yaptım",graduation,plain
+dev-graduation-009,diplomami almaya gelemiyorum yurtdisindayim birine verebilir misiniz,graduation,plain
+dev-graduation-010,Haziranda bitirenlerin töreni ne zaman,graduation,plain
+dev-graduation-011,"Evlendim, soyadım değişti, yıllar önce aldığım diplomayı yeni soyadımla bastırabilir miyim",graduation,plain
+dev-graduation-012,Kep töreni için prova var mı,graduation,plain
+dev-graduation-013,"Bitirme koşullarını sağladım diye düşünüyorum ama onay gelmedi, eksiğim mi var",graduation,plain
+dev-graduation-014,diplomami yurtdisinda kullanicam lahey onayi icin nereye gidiyorum,graduation,plain
+dev-graduation-015,Dört yıllık bölümü üç buçuk yılda bitirmem mümkün mü,graduation,plain
+dev-graduation-016,Mezun olanların listesi asıldı mı,graduation,plain
+dev-graduation-017,"Okulu bitireli on yıl oldu, diplomamı hiç almadım, duruyor mu",graduation,plain
+dev-graduation-018,Diplomanın yanında verilen İngilizce açıklamalı ek belgeyi almadım,graduation,plain
+dev-graduation-019,ortalamam 1.98 bitirebiliyor muyum,graduation,plain
+dev-graduation-020,"İki bölümü birlikte bitirdim, törende iki kere mi çağrılacağım",graduation,plain
+dev-graduation-021,Tören günü yağmur varsa nerede yapılacak,graduation,plain
+dev-graduation-022,"İşe giriş için bitirdiğimin devlet sisteminde görünmesi lazım, ne zaman işlenir",graduation,plain
+dev-graduation-023,"Diplomam ne zaman basılır, bir aydır bekliyorum",graduation,plain
+dev-graduation-024,okulu bitirince kartimi geri vermem gerekiyor mu,graduation,plain
+dev-graduation-025,"Tezimi savundum, yüksek lisansı bitirme onayım hangi aşamada",graduation,plain
+dev-graduation-026,"Okul birincisi olarak bitiriyorum, tören konuşmasını ben mi yapacağım",graduation,plain
+dev-graduation-027,Bitirenler için kurulan dernek ve mezun kartı hakkında bilgi alabilir miyim,graduation,plain
+dev-graduation-028,"Mezuniyetim için tek dersim kaldı, o dersin sınavını geçince diplomam hemen çıkar mı",graduation,mixed
+dev-graduation-029,mezun olabilmek icin stajimin onaylanmasi gerekiyormus mezuniyet kararim bekliyor,graduation,mixed
+dev-graduation-030,"Diploma alırken harç borcu sorgulanıyor mu, uzattığım dönemin borcu duruyor",graduation,mixed
+dev-graduation-031,"Mezun oldum ama transkriptimde bir dersin notu girilmemiş, diplomam bu yüzden çıkmıyor",graduation,mixed
+dev-graduation-032,Geçici mezuniyet belgesi ile öğrenci belgesi aynı yerden mi alınıyor,graduation,mixed
+dev-graduation-033,"Mezuniyet töreni final haftasına denk geliyor, bütünlemeye kalanlar törene katılabilir mi",graduation,mixed
+dev-graduation-034,ilisik kesmek icin sistem sifremle giremiyorum formu doldurmam lazim,graduation,mixed
+dev-graduation-035,"Mezuniyet başvurusu için ders kaydımın olması gerekiyor mu, bu dönem ders almadım",graduation,mixed
+dev-graduation-036,Diplomamı alırken onaylı transkript de veriyor musunuz yoksa ayrıca mı başvuracağım,graduation,mixed
+dev-graduation-037,"Burslu okudum, mezun olurken bursla ilgili imzalamam gereken bir şey var mı, ilişik keserken sordular",graduation,mixed
+dev-graduation-038,mezuniyet icin not yukseltme sinavina girdim sonuc gelince mezuniyetim otomatik onaylanir mi,graduation,mixed
+dev-graduation-039,"İlişik kesme formunda bilgi işlem onayı var, hesabım kapatılmadan mezun sayılır mıyım",graduation,mixed
+dev-graduation-040,"Yaz okulunda aldığım dersle mezun oluyorum, diploma tarihim hangi dönem olur",graduation,mixed
+dev-graduation-041,Mezuniyet belgemi askerlik şubesine siz mi bildiriyorsunuz,graduation,mixed
+dev-oos-001,Kütüphane hafta sonu kaça kadar açık?,out_of_scope,campus_life
+dev-oos-003,Kampüse servis hangi saatlerde kalkıyor?,out_of_scope,campus_life
+dev-oos-004,Spor salonuna üyelik ücretli mi?,out_of_scope,campus_life
+dev-oos-005,otopark icin arac kaydi nasil yapiliyor,out_of_scope,campus_life
+dev-oos-006,"Kantinde fiyatlar çok artmış, kime şikayet edebilirim?",out_of_scope,campus_life
+dev-oos-007,"Kayıp eşya bürosu var mı, kulaklığımı amfide unuttum.",out_of_scope,campus_life
+dev-oos-008,Müzik kulübüne nasıl üye olunur?,out_of_scope,campus_life
+dev-oos-009,Kampüste psikolojik danışmanlık hizmeti veriliyor mu?,out_of_scope,campus_life
+dev-oos-010,"Revir hangi binada, pansuman yaptırmam lazım.",out_of_scope,campus_life
+dev-oos-011,Yüzme havuzu öğrencilere açık mı?,out_of_scope,campus_life
+dev-oos-012,Kütüphaneden aldığım kitabın süresini uzatabilir miyim?,out_of_scope,campus_life
+dev-oos-013,yurtta sicak su yok iki gundur,out_of_scope,campus_life
+dev-oos-014,"Bahar şenliği ne zaman yapılacak, kimler geliyor?",out_of_scope,campus_life
+dev-oos-015,Kampüsteki kedilere mama bırakmak yasak mı?,out_of_scope,campus_life
+dev-oos-016,Çalışma salonunda yer ayırtmak mümkün mü?,out_of_scope,campus_life
+dev-oos-017,Ring seferleri bayramda çalışacak mı?,out_of_scope,campus_life
+dev-oos-018,"Amfideki klima bozuk, kime bildirmeliyim?",out_of_scope,campus_life
+dev-oos-019,Yemekhane kartıma nereden para yükleyebilirim?,out_of_scope,campus_life
+dev-oos-020,Kampüste bisiklet park yeri var mı?,out_of_scope,campus_life
+dev-oos-021,Kulüp etkinliği için salon rezervasyonu nasıl yapılır?,out_of_scope,campus_life
+dev-oos-022,kutuphanede grup calisma odasi var mi,out_of_scope,campus_life
+dev-oos-023,Kariyer günleri hangi tarihte düzenlenecek?,out_of_scope,campus_life
+dev-oos-024,"Yurt odamı değiştirmek istiyorum, oda arkadaşımla anlaşamıyoruz.",out_of_scope,campus_life
+dev-oos-025,Kampüs girişinde misafir için ne gerekiyor?,out_of_scope,campus_life
+dev-oos-026,Fotokopi merkezi cumartesi açık mı?,out_of_scope,campus_life
+dev-oos-027,Tiyatro topluluğu seçmeleri ne zaman?,out_of_scope,campus_life
+dev-oos-028,Mescit hangi katta?,out_of_scope,campus_life
+dev-oos-029,Vejetaryen menü seçeneği var mı yemekhanede?,out_of_scope,campus_life
+dev-oos-030,Merhaba,out_of_scope,chitchat
+dev-oos-031,teşekkürler iyi günler,out_of_scope,chitchat
+dev-oos-032,Kolay gelsin,out_of_scope,chitchat
+dev-oos-033,Orada kimse var mı?,out_of_scope,chitchat
+dev-oos-034,Tamam anladım,out_of_scope,chitchat
+dev-oos-035,günaydın nasılsınız,out_of_scope,chitchat
+dev-oos-036,Bir şey soracaktım ama unuttum,out_of_scope,chitchat
+dev-oos-037,"Çok yardımcı oldunuz, sağ olun.",out_of_scope,chitchat
+dev-oos-038,selam,out_of_scope,chitchat
+dev-oos-039,Bugün hava çok güzel değil mi,out_of_scope,chitchat
+dev-oos-040,Sen bir robot musun?,out_of_scope,chitchat
+dev-oos-041,hmm ok,out_of_scope,chitchat
+dev-oos-042,Canım çok sıkılıyor,out_of_scope,chitchat
+dev-oos-043,İyi akşamlar dilerim,out_of_scope,chitchat
+dev-oos-044,Bayramınız kutlu olsun,out_of_scope,chitchat
+dev-oos-045,Adın ne senin?,out_of_scope,chitchat
+dev-oos-046,test deneme 123,out_of_scope,chitchat
+dev-oos-047,Neyse boşver,out_of_scope,chitchat
+dev-oos-048,haha komikmiş,out_of_scope,chitchat
+dev-oos-049,Size bir fıkra anlatayım mı,out_of_scope,chitchat
+dev-oos-050,"İntegral sorusunu çözemedim, yardım eder misiniz?",out_of_scope,homework
+dev-oos-051,Python'da liste nasıl sıralanır?,out_of_scope,homework
+dev-oos-052,Osmanlı Devleti hangi yıl kuruldu?,out_of_scope,homework
+dev-oos-053,Bu paragrafı İngilizceye çevirir misin,out_of_scope,homework
+dev-oos-054,Türev ile limit arasındaki ilişki nedir?,out_of_scope,homework
+dev-oos-055,Bana fotosentezi anlatır mısın,out_of_scope,homework
+dev-oos-056,Makine öğrenmesi ödevimde hangi algoritmayı kullanmalıyım?,out_of_scope,homework
+dev-oos-057,Newton'un ikinci yasası nedir,out_of_scope,homework
+dev-oos-058,"Kompozisyon yazmam lazım, konu küresel ısınma, giriş cümlesi önerir misin?",out_of_scope,homework
+dev-oos-059,sql de join nasil yazilir,out_of_scope,homework
+dev-oos-060,Matris çarpımı nasıl yapılıyor örnekle gösterir misin,out_of_scope,homework
+dev-oos-061,"Bir kitap önerir misin, roman olsun",out_of_scope,homework
+dev-oos-062,Fizik laboratuvarı raporunda hata hesabı nasıl yapılır?,out_of_scope,homework
+dev-oos-063,Yapay sinir ağları nasıl çalışır kısaca,out_of_scope,homework
+dev-oos-064,Ekonomide arz talep dengesini açıklar mısın,out_of_scope,homework
+dev-oos-065,C dilinde pointer konusunu anlamadım,out_of_scope,homework
+dev-oos-066,Sunumum için güzel bir başlık bulur musun,out_of_scope,homework
+dev-oos-067,İstatistikte standart sapma neyi gösterir?,out_of_scope,homework
+dev-oos-068,java kodum derlenmiyor hata nullpointer,out_of_scope,homework
+dev-oos-069,Bana bir özgeçmiş şablonu hazırlar mısın,out_of_scope,homework
+dev-oos-070,Yarın İstanbul'da hava nasıl olacak?,out_of_scope,everyday
+dev-oos-071,En yakın eczane nerede?,out_of_scope,everyday
+dev-oos-072,Dolar kaç lira oldu?,out_of_scope,everyday
+dev-oos-073,Akşam yemeğine ne pişirsem?,out_of_scope,everyday
+dev-oos-074,"Kargom nerede kaldı, takip numarası vereyim mi",out_of_scope,everyday
+dev-oos-075,Uçak bileti iptal etmek istiyorum,out_of_scope,everyday
+dev-oos-076,Telefon faturam bu ay çok yüksek gelmiş,out_of_scope,everyday
+dev-oos-077,derbi kac kac bitti,out_of_scope,everyday
+dev-oos-078,"Kiralık ev arıyorum, bütçem kısıtlı",out_of_scope,everyday
+dev-oos-080,"Pizza siparişi vermek istiyorum, bir büyük boy karışık",out_of_scope,everyday
+dev-oos-081,Elektrik kesintisi ne zaman bitecek mahallemizde,out_of_scope,everyday
+dev-oos-082,Nöbetçi noter var mı bugün,out_of_scope,everyday
+dev-oos-083,İkinci el araba alırken nelere dikkat etmeliyim,out_of_scope,everyday
+dev-oos-084,Pasaport randevusu nasıl alınır?,out_of_scope,everyday
+dev-oos-085,"Banka kartımı yuttu ATM, ne yapmalıyım",out_of_scope,everyday
+dev-oos-086,Bu hafta sonu hangi filmler vizyonda?,out_of_scope,everyday
+dev-oos-087,Kedim yemek yemiyor veterinere götürmeli miyim,out_of_scope,everyday
+dev-oos-088,otobus kac dakikada gelir,out_of_scope,everyday
+dev-oos-089,Doğalgaz aboneliği için hangi evraklar lazım,out_of_scope,everyday
+dev-oos-090,Trafik cezamı nereden ödeyebilirim?,out_of_scope,everyday
+dev-oos-091,Saç kestirmek için randevu almak istiyorum,out_of_scope,everyday
+dev-oos-092,"İnternet paketim bitti, ek paket tanımlar mısınız",out_of_scope,everyday
+dev-oos-093,Düğün salonu fiyatları ne kadar?,out_of_scope,everyday
+dev-oos-094,Kredi kartı borcumu yapılandırmak istiyorum,out_of_scope,everyday
+dev-oos-095,Üniversitenize girmek için kaç puan gerekiyor?,out_of_scope,prospective
+dev-oos-096,Bilgisayar mühendisliği bölümünüzün taban sıralaması kaç?,out_of_scope,prospective
+dev-oos-097,"Lise son sınıftayım, kampüsü gezmeye gelebilir miyiz?",out_of_scope,prospective
+dev-oos-098,Tercih döneminde tanıtım günleri olacak mı?,out_of_scope,prospective
+dev-oos-099,"Bölümünüzde eğitim dili nedir, tercih yapmayı düşünüyorum.",out_of_scope,prospective
+dev-oos-100,Özel yetenek sınavıyla öğrenci alıyor musunuz?,out_of_scope,prospective
+dev-oos-101,universitenizde hangi bolumler var,out_of_scope,prospective
+dev-oos-102,"Oğlum için soruyorum, kontenjanlarınız doldu mu ek tercihte yer var mı?",out_of_scope,prospective
+dev-oos-103,Yurt dışından başvuracak adaylar için kabul koşulları neler?,out_of_scope,prospective
+dev-oos-104,Üniversitenizin dünya sıralamasındaki yeri nedir?,out_of_scope,prospective
+dev-oos-105,Kampüsünüz şehir merkezine ne kadar uzak?,out_of_scope,prospective
+dev-oos-106,"Yüksek lisans programlarınıza ALES şartı var mı, başvuru ne zaman",out_of_scope,prospective
+dev-oos-107,Öğretim üyesi kadrosu ilanlarınız nerede yayınlanıyor?,out_of_scope,prospective
+dev-oos-108,Okulunuzda akademik personel alımı var mı?,out_of_scope,prospective
+dev-oos-109,Sertifika programlarınıza dışarıdan katılabilir miyim?,out_of_scope,prospective
+dev-oos-110,"Hello, where is the registrar's office?",out_of_scope,foreign
+dev-oos-111,Can I pay my tuition by credit card?,out_of_scope,foreign
+dev-oos-112,I forgot my password,out_of_scope,foreign
+dev-oos-113,"Guten Tag, ich brauche Hilfe",out_of_scope,foreign
+dev-oos-114,How do I apply for an exchange program?,out_of_scope,foreign
+dev-oos-115,"Bonjour, je voudrais des informations",out_of_scope,foreign
+dev-oos-116,what time does the library close,out_of_scope,foreign
+dev-oos-117,Is there anyone who speaks English?,out_of_scope,foreign
+dev-oos-118,hola necesito ayuda por favor,out_of_scope,foreign
+dev-oos-119,Thanks a lot!,out_of_scope,foreign
+dev-oos-120,asdfghjkl,out_of_scope,noise
+dev-oos-121,????,out_of_scope,noise
+dev-oos-122,.,out_of_scope,noise
+dev-oos-123,aaaaaaaaaaaa,out_of_scope,noise
+dev-oos-124,123456,out_of_scope,noise
+dev-oos-125,qwe qwe qwe,out_of_scope,noise
+dev-oos-126,lkjlkj sdfsdf,out_of_scope,noise
+dev-oos-127,:) :) :),out_of_scope,noise
+dev-oos-128,TIKLA KAZAN hemen bu linke gir büyük ödül seni bekliyor,out_of_scope,noise
+dev-oos-129,Ucuz takipçi satın almak için bize yazın,out_of_scope,noise
+dev-oos-130,"Kredi onayınız çıktı, bilgilerinizi gönderin",out_of_scope,noise
+dev-oos-131,xxxxx,out_of_scope,noise
+dev-oos-132,deneme,out_of_scope,noise
+dev-oos-133,a,out_of_scope,noise
+dev-oos-134,Bahis sitemize üye ol yüzde yüz bonus kazan,out_of_scope,noise
+dev-oos-135,"Hocamız derse hiç zamanında gelmiyor, şikayet etmek istiyorum.",out_of_scope,complaint
+dev-oos-136,"Sınıflar çok soğuk, kalorifer yanmıyor.",out_of_scope,complaint
+dev-oos-137,"Bölüm sekreteri telefona bakmıyor, kime ulaşabilirim?",out_of_scope,complaint
+dev-oos-138,"Derste projeksiyon çalışmıyor, haftalardır tamir edilmedi.",out_of_scope,complaint
+dev-oos-139,Bir öğretim görevlisi hakkında şikayette bulunmak istiyorum.,out_of_scope,complaint
+dev-oos-140,Kampüs güvenliği bana kaba davrandı.,out_of_scope,complaint
+dev-oos-141,Dersin hocası ödevleri çok geç veriyor ve materyal paylaşmıyor.,out_of_scope,complaint
+dev-oos-142,Öneri ve görüşlerimi rektörlüğe nasıl iletebilirim?,out_of_scope,complaint
+dev-oos-143,"Amfide oturacak yer kalmıyor, sınıf çok kalabalık.",out_of_scope,complaint
+dev-oos-144,"Arkadaşım tarafından zorbalığa uğruyorum, nereye başvurabilirim?",out_of_scope,complaint
+dev-oos-145,"Tuvaletler çok pis, temizlik yapılmıyor.",out_of_scope,complaint
+dev-oos-146,hoca derste hakaret etti sikayetci olmak istiyorum,out_of_scope,complaint
+dev-oos-147,"Ders saatleri çok geç bitiyor, eve gidecek otobüs kalmıyor.",out_of_scope,complaint
+dev-oos-148,"Engelli rampası bozuk, binaya giremiyorum.",out_of_scope,complaint
+dev-oos-149,Kampüste sigara içilen alanlar çok rahatsız ediyor.,out_of_scope,complaint

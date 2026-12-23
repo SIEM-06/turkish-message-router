@@ -1,0 +1,12 @@
+{
+  "what": "The v0.1 model (commit tagged v0.1.0: 778 training messages, no out-of-scope class) scored once on the blind test of v0.2.",
+  "how": "Check out v0.1.0, train with its own reports/ablation.json, route the 360 messages of data/test.csv, compute the same metrics.",
+  "forced_choice_macro_f1": {"value": 0.857, "ci": [0.814, 0.898]},
+  "in_scope_coverage": 0.796,
+  "accuracy_on_answered": 0.933,
+  "out_of_scope_sent_to_human": 0.538,
+  "wrong_among_automatic": 0.200,
+  "accuracy_situation_style": 0.60,
+  "accuracy_mixed_style": 0.83,
+  "out_of_scope_auroc": 0.73
+}

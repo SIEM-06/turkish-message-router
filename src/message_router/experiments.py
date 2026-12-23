@@ -1,15 +1,14 @@
-"""Reproducible experiments: preprocessing/model ablation, training and evaluation.
+"""Reproducible experiments: model selection, training and evaluation.
 
-Three stages, each writing files under ``reports/``:
+Three data splits, each with one job:
 
-1. :func:`run_ablation` cross-validates every feature/classifier combination on the
-   training pool and records which one wins. The held-out test set plays no part in
-   the choice.
-2. :func:`train_router` fits the chosen configuration on the full training pool and
-   picks the abstention threshold from out-of-fold predictions plus the validation
-   half of the out-of-scope set.
-3. :func:`evaluate_router` scores the saved model once on the held-out test set and
-   the test half of the out-of-scope set.
+* ``train``  fits the candidate models;
+* ``dev``    was written separately, in a different phrasing style. It selects the
+             configuration and (through cross-fitting) the abstention threshold;
+* ``test``   was written blind, by an author who saw neither of the other two. It is scored
+             once, by :func:`evaluate_router`, and decides nothing.
+
+Every function writes its result under ``reports/``.
 """
 
 from __future__ import annotations
@@ -23,7 +22,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.model_selection import StratifiedKFold
 
 from message_router.abstention import (
     area_under_risk_coverage,
@@ -31,11 +30,10 @@ from message_router.abstention import (
     select_threshold,
     selective_point,
 )
-from message_router.data import load_out_of_scope, load_test, load_train
-from message_router.labels import LABELS
+from message_router.data import load_split
+from message_router.labels import ALL_LABELS, LABELS, OUT_OF_SCOPE
 from message_router.metrics import accuracy, bootstrap_ci, expected_calibration_error, macro_f1
-from message_router.model import SEED, ModelConfig, RouterModel, build_pipeline
-from message_router.text import normalize, tokenize
+from message_router.model import SEED, ModelConfig, RouterModel
 
 N_SPLITS = 5
 N_BOOT = 2000
@@ -48,102 +46,167 @@ ABLATION_GRID: tuple[ModelConfig, ...] = tuple(
     for classifier in ("logreg", "svm")
 )
 
+DATA_STEPS: tuple[tuple[str, str], ...] = (
+    ("service", "messages that name the service (v0.1)"),
+    ("service+situation", "+ messages that describe a situation"),
+    ("service+situation+oos", "+ an explicit out-of-scope class (v0.2)"),
+)
+
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def out_of_fold_proba(
-    config: ModelConfig, texts: list[str], labels: np.ndarray
-) -> tuple[np.ndarray, list[str], list[np.ndarray]]:
-    """Stratified 5-fold out-of-fold probabilities, class order and test-fold indices."""
-    cv = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=config.seed)
-    folds = [test_idx for _, test_idx in cv.split(texts, labels)]
-    proba = cross_val_predict(build_pipeline(config), texts, labels, cv=cv, method="predict_proba")
-    return proba, sorted(set(labels)), folds
+def _r(value: float) -> float:
+    return round(float(value), 4)
+
+
+def score(model: RouterModel, frame: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Predictions for a split. Out-of-scope rows can never be ``correct``."""
+    predicted, confidence = model.predict_with_confidence(frame["text"].tolist())
+    gold = frame["label"].to_numpy()
+    in_scope = gold != OUT_OF_SCOPE
+    proba = model.predict_proba(frame["text"].tolist())
+    top = np.array(model.classes)[proba.argmax(axis=1)]
+    return {
+        "gold": gold,
+        "top": top,
+        "predicted": predicted,
+        "confidence": np.where(top == OUT_OF_SCOPE, 0.0, confidence),
+        "raw_confidence": confidence,
+        "in_scope": in_scope,
+        "correct": in_scope & (predicted == gold),
+    }
+
+
+def _summary(s: dict[str, np.ndarray]) -> dict[str, float]:
+    known = s["in_scope"]
+    return {
+        "selection_f1": _r(macro_f1(s["gold"], s["top"], list(ALL_LABELS))),
+        "macro_f1": _r(macro_f1(s["gold"][known], s["predicted"][known], list(LABELS))),
+        "accuracy": _r(s["correct"][known].mean()),
+        "out_of_scope_auroc": _r(roc_auc_score(known, s["raw_confidence"])),
+    }
+
+
+def _data_step(train: pd.DataFrame, step: str) -> pd.DataFrame:
+    keep = (train["source"] == "service") & (train["label"] != OUT_OF_SCOPE)
+    if "situation" in step:
+        keep |= train["label"] != OUT_OF_SCOPE
+    if "oos" in step:
+        keep |= train["label"] == OUT_OF_SCOPE
+    return train[keep]
 
 
 # --------------------------------------------------------------------------- ablation
-def _ablate_one(config: ModelConfig, train: pd.DataFrame, test: pd.DataFrame) -> dict[str, Any]:
-    texts, labels = train["text"].tolist(), train["label"].to_numpy()
-    proba, classes, folds = out_of_fold_proba(config, texts, labels)
-    predicted = np.array(classes)[proba.argmax(axis=1)]
-    fold_f1 = [macro_f1(labels[idx], predicted[idx], classes) for idx in folds]
-    fold_acc = [accuracy(labels[idx], predicted[idx]) for idx in folds]
-
-    model = RouterModel.train(texts, labels.tolist(), config)
-    test_pred = np.array(model.classes)[model.predict_proba(test["text"].tolist()).argmax(axis=1)]
-    return {
-        "name": config.name,
-        "config": asdict(config),
-        "cv_macro_f1_mean": round(float(np.mean(fold_f1)), 4),
-        "cv_macro_f1_std": round(float(np.std(fold_f1)), 4),
-        "cv_accuracy_mean": round(float(np.mean(fold_acc)), 4),
-        "cv_macro_f1_folds": [round(v, 4) for v in fold_f1],
-        "test_macro_f1_not_used_for_selection": round(
-            macro_f1(test["label"].to_numpy(), test_pred, classes), 4
-        ),
-    }
+def _fit_and_score(config: ModelConfig, train: pd.DataFrame, dev: pd.DataFrame) -> dict:
+    model = RouterModel.train(train["text"].tolist(), train["label"].tolist(), config)
+    return {"n_train": len(train), **_summary(score(model, dev))}
 
 
 def run_ablation(data_dir: Path, reports_dir: Path, n_jobs: int = -1) -> dict[str, Any]:
-    """Cross-validate every configuration in :data:`ABLATION_GRID` and pick the best.
+    """Compare every configuration, then every training-data step, on the dev split.
 
-    Selection rule: highest mean cross-validated macro-F1 on the training pool.
+    Selection rule: highest dev macro-F1 over the seven intents *and* out-of-scope, because the
+    router has to get both right. The blind test split is not loaded here.
     """
-    train, test = load_train(data_dir), load_test(data_dir)
-    rows = Parallel(n_jobs=n_jobs)(
-        delayed(_ablate_one)(config, train, test) for config in ABLATION_GRID
-    )
-    rows.sort(key=lambda r: -r["cv_macro_f1_mean"])
+    train, dev = load_split("train", data_dir), load_split("dev", data_dir)
+    jobs = [(config, train) for config in ABLATION_GRID]
+    results = Parallel(n_jobs=n_jobs)(delayed(_fit_and_score)(c, t, dev) for c, t in jobs)
+    rows = [
+        {"name": config.name, "config": asdict(config), **result}
+        for config, result in zip(ABLATION_GRID, results, strict=True)
+    ]
+    rows.sort(key=lambda r: -r["selection_f1"])
+    best = ModelConfig(**rows[0]["config"])
+    steps = [
+        {
+            "step": key,
+            "description": text,
+            **_fit_and_score(best, _data_step(train, key), dev),
+        }
+        for key, text in DATA_STEPS
+    ]
     payload = {
         "seed": SEED,
-        "n_splits": N_SPLITS,
         "n_train": len(train),
-        "selection_rule": "highest mean 5-fold cross-validated macro-F1 on the training pool",
+        "n_dev": len(dev),
+        "selection_rule": "highest 8-class macro-F1 (7 intents + out-of-scope) on the dev split",
         "selected": rows[0]["config"],
         "selected_name": rows[0]["name"],
         "results": rows,
+        "training_data_steps": steps,
     }
     _write_json(reports_dir / "ablation.json", payload)
-
     lines = [
-        "# Preprocessing and model ablation",
+        "# Model and training-data ablation",
         "",
-        f"Stratified {N_SPLITS}-fold cross-validation on the {len(train)}-message training pool "
-        f"(seed {SEED}). The configuration with the highest mean CV macro-F1 is selected. "
-        "The last column is the held-out test score; it is shown for transparency and was "
-        "**not** used to choose anything.",
+        f"Trained on {len(train)} messages, scored on the {len(dev)}-message dev split, which "
+        "was written separately and in a different style. The blind test split plays no part.",
         "",
-        "| features | diacritic folding | classifier | CV macro-F1 (mean ± std) | CV accuracy "
-        "| test macro-F1 (not used) |",
-        "|---|---|---|---|---|---|",
+        "## What the training data contributes",
+        "",
+        f"Same model (`{rows[0]['name']}`), growing training set.",
+        "",
+        "| training data | messages | macro-F1 | out-of-scope AUROC |",
+        "|---|---:|---:|---:|",
+        *(
+            f"| {s['description']} | {s['n_train']} | {s['macro_f1']:.3f} "
+            f"| {s['out_of_scope_auroc']:.3f} |"
+            for s in steps
+        ),
+        "",
+        "## What the model contributes",
+        "",
+        "| features | diacritic folding | classifier | 8-class macro-F1 | 7-intent macro-F1 "
+        "| out-of-scope AUROC |",
+        "|---|---|---|---:|---:|---:|",
     ]
     for row in rows:
         cfg = row["config"]
         marker = " **(selected)**" if row["name"] == payload["selected_name"] else ""
         lines.append(
             f"| {cfg['features']}{marker} | {'yes' if cfg['fold'] else 'no'} | "
-            f"{cfg['classifier']} | {row['cv_macro_f1_mean']:.3f} ± {row['cv_macro_f1_std']:.3f} | "
-            f"{row['cv_accuracy_mean']:.3f} | {row['test_macro_f1_not_used_for_selection']:.3f} |"
+            f"{cfg['classifier']} | {row['selection_f1']:.3f} | {row['macro_f1']:.3f} "
+            f"| {row['out_of_scope_auroc']:.3f} |"
         )
     lines += [
         "",
-        "Feature kinds: `word` = whole lowercased words; `prefix5` = first five letters of each "
-        "word; `snowball` = Snowball Turkish stemmer; `char` = character n-grams (2-5) inside "
-        "word boundaries; `snowball+char` = both concatenated. Word-level kinds use unigrams "
-        "and bigrams. All classifiers are wrapped in 5-fold sigmoid calibration.",
+        "`word` = whole words; `prefix5` = first five letters; `snowball` = Snowball Turkish "
+        "stemmer; `char` = character 2-5 grams inside word boundaries; `snowball+char` = both.",
         "",
     ]
     (reports_dir / "ablation.md").write_text("\n".join(lines), encoding="utf-8")
     return payload
 
 
-# --------------------------------------------------------------------------- training
 def config_from_ablation(path: Path) -> ModelConfig:
     """Read the configuration selected by :func:`run_ablation`."""
     return ModelConfig(**json.loads(Path(path).read_text(encoding="utf-8"))["selected"])
+
+
+# --------------------------------------------------------------------------- training
+def cross_fit_dev(
+    train: pd.DataFrame, dev: pd.DataFrame, config: ModelConfig, n_jobs: int = -1
+) -> dict[str, np.ndarray]:
+    """Score every dev message with a model that never saw it.
+
+    Each fold's model is trained on ``train`` plus the other dev folds, i.e. on almost exactly
+    what the final model sees. The scores are therefore usable for choosing its threshold.
+    """
+    folds = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=config.seed)
+    splits = [test for _, test in folds.split(dev["text"], dev["label"])]
+
+    def one(held_out: np.ndarray) -> dict[str, np.ndarray]:
+        rest = dev.drop(index=dev.index[held_out])
+        fit = pd.concat([train[["text", "label"]], rest[["text", "label"]]])
+        model = RouterModel.train(fit["text"].tolist(), fit["label"].tolist(), config)
+        return score(model, dev.iloc[held_out])
+
+    parts = Parallel(n_jobs=n_jobs)(delayed(one)(s) for s in splits)
+    order = np.argsort(np.concatenate(splits))
+    return {key: np.concatenate([p[key] for p in parts])[order] for key in parts[0]}
 
 
 def train_router(
@@ -152,68 +215,47 @@ def train_router(
     reports_dir: Path | None,
     config: ModelConfig | None = None,
     target_risk: float = TARGET_RISK,
+    feedback: pd.DataFrame | None = None,
 ) -> RouterModel:
-    """Fit on the full training pool, choose the abstention threshold, save the artefact.
+    """Pick the threshold on cross-fitted dev scores, then fit on train + dev and save.
 
     The threshold is the lowest confidence at which at most ``target_risk`` of the
-    automatically answered *validation* messages are wrong. Validation data are the
-    out-of-fold predictions for the training pool plus, if available, the validation
-    half of the out-of-scope set (never correct when answered automatically).
+    automatically answered dev messages, out-of-scope ones included, are wrong.
+    ``feedback`` holds corrections made by staff; they are added to the training messages.
     """
     config = config or ModelConfig()
-    train = load_train(data_dir)
-    texts, labels = train["text"].tolist(), train["label"].to_numpy()
+    train, dev = load_split("train", data_dir), load_split("dev", data_dir)
+    if feedback is not None and len(feedback):
+        train = pd.concat([train, feedback], ignore_index=True)
+    s = cross_fit_dev(train, dev, config)
+    chosen = select_threshold(s["confidence"], s["correct"], target_risk)
+    known = s["in_scope"]
+    in_scope = selective_point(s["confidence"][known], s["correct"][known], chosen.threshold)
 
-    proba, classes, _ = out_of_fold_proba(config, texts, labels)
-    confidence = proba.max(axis=1)
-    correct = np.array(classes)[proba.argmax(axis=1)] == labels
-
-    model = RouterModel.train(texts, labels.tolist(), config)
-
-    n_oos_val = 0
-    try:
-        oos = load_out_of_scope(data_dir)
-    except FileNotFoundError:
-        oos = None
-    val_confidence, val_correct = confidence, correct
-    if oos is not None:
-        oos_val = oos[oos["split"] == "val"]
-        n_oos_val = len(oos_val)
-        if n_oos_val:
-            _, oos_confidence = model.predict_with_confidence(oos_val["text"].tolist())
-            val_confidence = np.concatenate([confidence, oos_confidence])
-            val_correct = np.concatenate([correct, np.zeros(n_oos_val, dtype=bool)])
-
-    chosen = select_threshold(val_confidence, val_correct, target_risk)
+    everything = pd.concat([train[["text", "label"]], dev[["text", "label"]]])
+    model = RouterModel.train(everything["text"].tolist(), everything["label"].tolist(), config)
     model.threshold = chosen.threshold
-    in_scope_point = selective_point(confidence, correct, chosen.threshold)
-    selection = {
+    model.metadata["n_feedback"] = 0 if feedback is None else len(feedback)
+    model.metadata["threshold_selection"] = {
         "rule": (
             f"lowest threshold with at most {target_risk:.0%} wrong among automatically "
-            "answered validation messages (maximises coverage under that limit)"
+            "answered dev messages, scored by cross-fitting"
         ),
         "target_risk": target_risk,
-        "threshold": round(chosen.threshold, 4),
-        "validation": {
-            "n_in_scope_out_of_fold": len(confidence),
-            "n_out_of_scope_val": n_oos_val,
-            "coverage": round(chosen.coverage, 4),
-            "risk": round(chosen.risk, 4),
-            "out_of_scope_rejection_rate": round(
-                float((val_confidence[len(confidence) :] < chosen.threshold).mean()), 4
-            )
-            if n_oos_val
-            else None,
-            "in_scope_coverage": round(in_scope_point.coverage, 4),
-            "in_scope_selective_accuracy": round(1 - in_scope_point.risk, 4),
-            "out_of_fold_accuracy": round(float(correct.mean()), 4),
-            "out_of_fold_macro_f1": round(
-                macro_f1(labels, np.array(classes)[proba.argmax(axis=1)], classes), 4
+        "threshold": _r(chosen.threshold),
+        "dev": {
+            "n_in_scope": int(known.sum()),
+            "n_out_of_scope": int((~known).sum()),
+            **_summary(s),
+            "coverage": _r(chosen.coverage),
+            "risk": _r(chosen.risk),
+            "in_scope_coverage": _r(in_scope.coverage),
+            "in_scope_selective_accuracy": _r(1 - in_scope.risk),
+            "out_of_scope_rejection_rate": _r(
+                (s["confidence"][~known] < chosen.threshold).mean() if (~known).any() else 1.0
             ),
-            "out_of_fold_ece": round(expected_calibration_error(confidence, correct), 4),
         },
     }
-    model.metadata["threshold_selection"] = selection
     model.save(model_path)
     if reports_dir is not None:
         # The timestamp stays in the artefact but not in the report, so that rerunning the
@@ -224,431 +266,194 @@ def train_router(
 
 
 # ------------------------------------------------------------------------- evaluation
-def _ci(values: tuple[float, float]) -> list[float]:
-    return [round(values[0], 4), round(values[1], 4)]
-
-
-def _tags(text: str, hard: bool, vocabulary: set[str]) -> list[str]:
-    tokens = tokenize(normalize(text, fold=True))
-    tags = []
-    if hard:
-        tags.append("mixed-intent")
-    if normalize(text) == normalize(text, fold=True):
-        tags.append("ascii-only")
-    if len(tokens) <= 5:
-        tags.append("short")
-    if tokens and sum(t not in vocabulary for t in tokens) / len(tokens) >= 0.5:
-        tags.append("mostly-unseen-words")
-    return tags
-
-
 def evaluate_router(model: RouterModel, data_dir: Path, reports_dir: Path) -> dict[str, Any]:
-    """Score ``model`` on the held-out test set and the out-of-scope test half."""
+    """Score ``model`` on the blind test split and write every report."""
     reports_dir = Path(reports_dir)
-    train, test = load_train(data_dir), load_test(data_dir)
-    oos = load_out_of_scope(data_dir)
-    oos_test = oos[oos["split"] == "test"].reset_index(drop=True)
-    classes = model.classes
-    threshold = model.threshold
+    test = load_split("test", data_dir)
+    s = score(model, test)
+    known, correct, confidence = s["in_scope"], s["correct"], s["confidence"]
+    auto = confidence >= model.threshold
+    n, n_known, n_oos = len(test), int(known.sum()), int((~known).sum())
 
-    y_true = test["label"].to_numpy()
-    hard = test["hard"].to_numpy()
-    y_pred, confidence = model.predict_with_confidence(test["text"].tolist())
-    correct = y_pred == y_true
-    auto = confidence >= threshold
+    def ci(stat: Any, size: int) -> list[float]:
+        return [_r(v) for v in bootstrap_ci(stat, size, n_boot=N_BOOT, seed=SEED)]
 
-    oos_pred, oos_confidence = model.predict_with_confidence(oos_test["text"].tolist())
-    oos_auto = oos_confidence >= threshold
+    def ratio(mask: np.ndarray, among: np.ndarray, empty: float) -> dict[str, Any]:
+        """Share of ``mask`` among rows where ``among`` holds, resampling whole messages."""
 
-    n, n_oos = len(test), len(oos_test)
+        def stat(idx: np.ndarray) -> float:
+            chosen = among[idx]
+            return float(mask[idx][chosen].mean()) if chosen.any() else empty
 
-    def boot(stat: Any, size: int = n) -> list[float]:
-        return _ci(bootstrap_ci(stat, size, n_boot=N_BOOT, seed=SEED))
+        return {"value": _r(stat(np.arange(n))), "ci": ci(stat, n)}
 
-    def sel_acc(idx: np.ndarray) -> float:
-        answered = auto[idx]
-        return float(correct[idx][answered].mean()) if answered.any() else 1.0
-
-    # Mixed stream: every test message plus every out-of-scope test message.
-    mix_conf = np.concatenate([confidence, oos_confidence])
-    mix_correct = np.concatenate([correct, np.zeros(n_oos, dtype=bool)])
-    mix_auto = mix_conf >= threshold
-
-    def mix_risk(idx: np.ndarray) -> float:
-        answered = mix_auto[idx]
-        return float((~mix_correct[idx][answered]).mean()) if answered.any() else 0.0
-
+    gold_k, pred_k = s["gold"][known], s["predicted"][known]
+    f1 = {
+        "value": _r(macro_f1(gold_k, pred_k, list(LABELS))),
+        "ci": ci(lambda i: macro_f1(gold_k[i], pred_k[i], list(LABELS)), n_known),
+    }
     metrics: dict[str, Any] = {
         "model": model.metadata.get("config_name"),
-        "threshold": round(threshold, 4),
+        "threshold": _r(model.threshold),
         "bootstrap": {"n_resamples": N_BOOT, "interval": "95% percentile", "seed": SEED},
-        "n_test": n,
-        "n_test_hard": int(hard.sum()),
-        "n_out_of_scope_test": n_oos,
+        "n_in_scope": n_known,
+        "n_out_of_scope": n_oos,
         "forced_choice": {
-            "accuracy": round(accuracy(y_true, y_pred), 4),
-            "accuracy_ci": boot(lambda i: accuracy(y_true[i], y_pred[i])),
-            "macro_f1": round(macro_f1(y_true, y_pred, classes), 4),
-            "macro_f1_ci": boot(lambda i: macro_f1(y_true[i], y_pred[i], classes)),
-            "accuracy_plain": round(float(correct[~hard].mean()), 4),
-            "accuracy_plain_ci": boot(
-                lambda i: float(correct[~hard][i].mean()), int((~hard).sum())
-            ),
-            "accuracy_hard": round(float(correct[hard].mean()), 4),
-            "accuracy_hard_ci": boot(lambda i: float(correct[hard][i].mean()), int(hard.sum())),
-            "ece": round(expected_calibration_error(confidence, correct), 4),
+            "macro_f1": f1,
+            "accuracy": {
+                "value": _r(accuracy(gold_k, pred_k)),
+                "ci": ci(lambda i: accuracy(gold_k[i], pred_k[i]), n_known),
+            },
+            "ece": _r(expected_calibration_error(s["raw_confidence"][known], correct[known])),
+            "accuracy_by_style": {
+                style: {"n": len(g), "accuracy": _r(correct[g.index].mean())}
+                for style, g in test[known].groupby("style")
+            },
         },
         "with_abstention": {
-            "in_scope_coverage": round(float(auto.mean()), 4),
-            "in_scope_coverage_ci": boot(lambda i: float(auto[i].mean())),
-            "in_scope_selective_accuracy": round(sel_acc(np.arange(n)), 4),
-            "in_scope_selective_accuracy_ci": boot(sel_acc),
-            "in_scope_wrong_and_auto": int((auto & ~correct).sum()),
-            "in_scope_sent_to_human": int((~auto).sum()),
-            "errors_caught_by_abstention": int((~auto & ~correct).sum()),
-            "correct_sent_to_human": int((~auto & correct).sum()),
-            "out_of_scope_rejection_rate": round(float((~oos_auto).mean()), 4),
-            "out_of_scope_rejection_rate_ci": boot(lambda i: float((~oos_auto[i]).mean()), n_oos),
-            "mixed_stream_coverage": round(float(mix_auto.mean()), 4),
-            "mixed_stream_risk": round(mix_risk(np.arange(n + n_oos)), 4),
-            "mixed_stream_risk_ci": boot(mix_risk, n + n_oos),
-            "aurc_in_scope": round(area_under_risk_coverage(confidence, correct), 4),
-            "auroc_in_scope_vs_out_of_scope": round(
-                float(
-                    roc_auc_score(
-                        np.concatenate([np.ones(n), np.zeros(n_oos)]),
-                        np.concatenate([confidence, oos_confidence]),
-                    )
-                ),
-                4,
-            ),
-        },
-        "out_of_scope_rejection_by_subcategory": {
-            str(name): {
-                "n": len(group),
-                "rejected": int((~oos_auto[group.index]).sum()),
-            }
-            for name, group in oos_test.groupby("subcategory")
+            "in_scope_coverage": ratio(auto, known, 0.0),
+            "accuracy_on_answered": ratio(correct, known & auto, 1.0),
+            "out_of_scope_sent_to_human": ratio(~auto, ~known, 1.0),
+            "wrong_among_automatic": ratio(~correct, auto, 0.0),
+            "errors_caught": int((known & ~auto & ~correct).sum()),
+            "correct_sent_to_human": int((known & ~auto & correct).sum()),
+            "wrong_and_automatic": int((known & auto & ~correct).sum()),
+            "out_of_scope_and_automatic": int((~known & auto).sum()),
+            "aurc_in_scope": _r(area_under_risk_coverage(confidence[known], correct[known])),
+            "out_of_scope_auroc": _r(roc_auc_score(known, s["raw_confidence"])),
         },
         "per_class": classification_report(
-            y_true, y_pred, labels=classes, output_dict=True, zero_division=0
+            gold_k, pred_k, labels=list(LABELS), output_dict=True, zero_division=0
         ),
         "confusion_matrix": {
-            "labels": classes,
-            "matrix": confusion_matrix(y_true, y_pred, labels=classes).tolist(),
+            "labels": list(LABELS),
+            "matrix": confusion_matrix(gold_k, pred_k, labels=list(LABELS)).tolist(),
         },
     }
-    # What other thresholds would have done on the test data. Analysis only: the
-    # operating threshold above was fixed on validation data before this was computed.
-    sweep = []
-    for t in (0.5, 0.6, 0.7, 0.8, 0.9):
-        t_auto, t_oos_auto, t_mix = confidence >= t, oos_confidence >= t, mix_conf >= t
-        sweep.append(
-            {
-                "threshold": t,
-                "in_scope_coverage": round(float(t_auto.mean()), 4),
-                "in_scope_selective_accuracy": round(float(correct[t_auto].mean()), 4)
-                if t_auto.any()
-                else None,
-                "out_of_scope_rejection_rate": round(float((~t_oos_auto).mean()), 4),
-                "mixed_stream_risk": round(float((~mix_correct[t_mix]).mean()), 4)
-                if t_mix.any()
-                else None,
-            }
-        )
-    metrics["threshold_sweep_analysis_only"] = sweep
     selection = model.metadata.get("threshold_selection")
     if selection:
-        metrics["validation_reference"] = selection["validation"]
+        metrics["dev_reference"] = selection["dev"]
     _write_json(reports_dir / "metrics.json", metrics)
 
-    # Arrays for plotting, kept small and separate from the headline metrics.
-    thresholds, coverage, risk = risk_coverage_curve(confidence, correct)
-    mix_thresholds, mix_coverage, mix_risk_curve = risk_coverage_curve(mix_conf, mix_correct)
-    _write_json(
-        reports_dir / "curves.json",
-        {
-            "in_scope": {
-                "threshold": np.round(thresholds, 4).tolist(),
-                "coverage": np.round(coverage, 4).tolist(),
-                "risk": np.round(risk, 4).tolist(),
-            },
-            "mixed_stream": {
-                "threshold": np.round(mix_thresholds, 4).tolist(),
-                "coverage": np.round(mix_coverage, 4).tolist(),
-                "risk": np.round(mix_risk_curve, 4).tolist(),
-            },
-            "confidence": {
-                "in_scope_correct": np.round(confidence[correct], 4).tolist(),
-                "in_scope_wrong": np.round(confidence[~correct], 4).tolist(),
-                "out_of_scope": np.round(oos_confidence, 4).tolist(),
-            },
-        },
-    )
-
-    _write_classification_report(metrics, reports_dir / "classification_report.md")
-    _write_error_analysis(
-        model,
-        train,
-        test,
-        y_pred,
-        confidence,
-        auto,
-        oos_test,
-        oos_pred,
-        oos_confidence,
-        reports_dir,
-    )
+    curves = {}
+    for key, rows in (("in_scope", known), ("mixed_stream", np.ones(n, dtype=bool))):
+        thresholds, coverage, risk = risk_coverage_curve(confidence[rows], correct[rows])
+        curves[key] = {
+            "threshold": np.round(thresholds, 4).tolist(),
+            "coverage": np.round(coverage, 4).tolist(),
+            "risk": np.round(risk, 4).tolist(),
+        }
+    curves["confidence"] = {
+        "in_scope_correct": np.round(confidence[known & correct], 4).tolist(),
+        "in_scope_wrong": np.round(confidence[known & ~correct], 4).tolist(),
+        "out_of_scope": np.round(confidence[~known], 4).tolist(),
+    }
+    _write_json(reports_dir / "curves.json", curves)
+    _write_report(metrics, reports_dir / "classification_report.md")
+    _write_error_analysis(model, test, s, auto, reports_dir / "error_analysis.md")
     return metrics
 
 
-def _write_classification_report(metrics: dict[str, Any], path: Path) -> None:
+def _write_report(metrics: dict[str, Any], path: Path) -> None:
     fc, ab = metrics["forced_choice"], metrics["with_abstention"]
+
+    def row(name: str, m: dict[str, Any], dev: float | None) -> str:
+        reference = "" if dev is None else f"{dev:.3f}"
+        return f"| {name} | {m['value']:.3f} | {m['ci'][0]:.3f} - {m['ci'][1]:.3f} | {reference} |"
+
+    dev = metrics.get("dev_reference", {})
     lines = [
-        "# Held-out test results",
+        "# Blind test results",
         "",
-        f"Model `{metrics['model']}`, abstention threshold {metrics['threshold']:.3f}. "
-        f"{metrics['n_test']} in-scope test messages ({metrics['n_test_hard']} deliberately "
-        f"mixed-intent) and {metrics['n_out_of_scope_test']} out-of-scope messages. "
-        f"Intervals are 95% percentile bootstrap, {metrics['bootstrap']['n_resamples']} resamples.",
+        f"Model `{metrics['model']}`, threshold {metrics['threshold']:.3f}. "
+        f"{metrics['n_in_scope']} in-scope and {metrics['n_out_of_scope']} out-of-scope messages. "
+        f"95% percentile bootstrap, {metrics['bootstrap']['n_resamples']} resamples. The last "
+        "column is the cross-fitted dev score the threshold was chosen on.",
         "",
-        "## Forced choice (every message gets a label)",
+        "| metric | test | 95% CI | dev |",
+        "|---|---:|---|---:|",
+        row("macro-F1, forced choice", fc["macro_f1"], dev.get("macro_f1")),
+        row("accuracy, forced choice", fc["accuracy"], dev.get("accuracy")),
+        row(
+            "in-scope messages answered automatically",
+            ab["in_scope_coverage"],
+            dev.get("in_scope_coverage"),
+        ),
+        row(
+            "accuracy on those",
+            ab["accuracy_on_answered"],
+            dev.get("in_scope_selective_accuracy"),
+        ),
+        row(
+            "out-of-scope messages sent to a person",
+            ab["out_of_scope_sent_to_human"],
+            dev.get("out_of_scope_rejection_rate"),
+        ),
+        row("wrong among all automatic answers", ab["wrong_among_automatic"], dev.get("risk")),
         "",
-        "| metric | value | 95% CI |",
-        "|---|---|---|",
-        f"| accuracy | {fc['accuracy']:.3f} | {fc['accuracy_ci'][0]:.3f} - "
-        f"{fc['accuracy_ci'][1]:.3f} |",
-        f"| macro-F1 | {fc['macro_f1']:.3f} | {fc['macro_f1_ci'][0]:.3f} - "
-        f"{fc['macro_f1_ci'][1]:.3f} |",
-        f"| accuracy, plain messages | {fc['accuracy_plain']:.3f} | "
-        f"{fc['accuracy_plain_ci'][0]:.3f} - {fc['accuracy_plain_ci'][1]:.3f} |",
-        f"| accuracy, mixed-intent messages | {fc['accuracy_hard']:.3f} | "
-        f"{fc['accuracy_hard_ci'][0]:.3f} - {fc['accuracy_hard_ci'][1]:.3f} |",
-        f"| expected calibration error | {fc['ece']:.3f} | |",
+        f"Abstention caught {ab['errors_caught']} wrong answers and sent "
+        f"{ab['correct_sent_to_human']} right ones to a person; {ab['wrong_and_automatic']} wrong "
+        f"answers and {ab['out_of_scope_and_automatic']} out-of-scope messages still went through.",
         "",
-        "## With abstention",
+        "## By style",
         "",
-        "| metric | value | 95% CI |",
-        "|---|---|---|",
-        f"| in-scope coverage (answered automatically) | {ab['in_scope_coverage']:.3f} | "
-        f"{ab['in_scope_coverage_ci'][0]:.3f} - {ab['in_scope_coverage_ci'][1]:.3f} |",
-        f"| accuracy on answered in-scope messages | {ab['in_scope_selective_accuracy']:.3f} | "
-        f"{ab['in_scope_selective_accuracy_ci'][0]:.3f} - "
-        f"{ab['in_scope_selective_accuracy_ci'][1]:.3f} |",
-        f"| out-of-scope messages sent to a human | {ab['out_of_scope_rejection_rate']:.3f} | "
-        f"{ab['out_of_scope_rejection_rate_ci'][0]:.3f} - "
-        f"{ab['out_of_scope_rejection_rate_ci'][1]:.3f} |",
-        f"| wrong among auto-answered, mixed stream | {ab['mixed_stream_risk']:.3f} | "
-        f"{ab['mixed_stream_risk_ci'][0]:.3f} - {ab['mixed_stream_risk_ci'][1]:.3f} |",
+        "| style | messages | accuracy |",
+        "|---|---:|---:|",
+        *(
+            f"| {style} | {v['n']} | {v['accuracy']:.3f} |"
+            for style, v in fc["accuracy_by_style"].items()
+        ),
         "",
-        f"Of {metrics['n_test']} in-scope messages, {ab['in_scope_sent_to_human']} went to a "
-        f"human: {ab['errors_caught_by_abstention']} would have been wrong and "
-        f"{ab['correct_sent_to_human']} would have been right. "
-        f"{ab['in_scope_wrong_and_auto']} wrong answers were still sent automatically.",
-        "",
-        "## Per class (forced choice)",
+        "## Per class",
         "",
         "| class | precision | recall | F1 | support |",
-        "|---|---|---|---|---|",
+        "|---|---:|---:|---:|---:|",
     ]
     for label in metrics["confusion_matrix"]["labels"]:
-        row = metrics["per_class"][label]
+        c = metrics["per_class"][label]
         lines.append(
-            f"| {label} | {row['precision']:.3f} | {row['recall']:.3f} | "
-            f"{row['f1-score']:.3f} | {int(row['support'])} |"
+            f"| {label} | {c['precision']:.3f} | {c['recall']:.3f} | {c['f1-score']:.3f} "
+            f"| {int(c['support'])} |"
         )
-    lines += [
-        "",
-        "## Out-of-scope rejection by subcategory",
-        "",
-        "| subcategory | sent to human |",
-        "|---|---|",
-    ]
-    for name, row in metrics["out_of_scope_rejection_by_subcategory"].items():
-        lines.append(f"| {name} | {row['rejected']} / {row['n']} |")
-    reference = metrics.get("validation_reference")
-    if reference:
-        n_val_oos = reference["n_out_of_scope_val"]
-        val_oos_share = n_val_oos / (n_val_oos + reference["n_in_scope_out_of_fold"])
-        n_test_oos = metrics["n_out_of_scope_test"]
-        test_oos_share = n_test_oos / (n_test_oos + metrics["n_test"])
-        lines += [
-            "",
-            "## Validation versus test",
-            "",
-            "The threshold was chosen on validation data (out-of-fold predictions for the "
-            "training pool plus the validation half of the out-of-scope set). The training "
-            "pool and the test set were written in different phrasing styles, so this is a "
-            "check of how well the choice transfers. Out-of-scope messages make up "
-            f"{val_oos_share:.0%} of the validation mix and {test_oos_share:.0%} of the test "
-            "mix, which by itself raises the last row.",
-            "",
-            "| | validation | held-out test |",
-            "|---|---|---|",
-            f"| forced-choice accuracy | {reference['out_of_fold_accuracy']:.3f} | "
-            f"{fc['accuracy']:.3f} |",
-            f"| in-scope coverage at the threshold | {reference['in_scope_coverage']:.3f} | "
-            f"{ab['in_scope_coverage']:.3f} |",
-            f"| accuracy on answered in-scope messages | "
-            f"{reference['in_scope_selective_accuracy']:.3f} | "
-            f"{ab['in_scope_selective_accuracy']:.3f} |",
-            f"| out-of-scope messages sent to a human | "
-            f"{reference['out_of_scope_rejection_rate']:.3f} | "
-            f"{ab['out_of_scope_rejection_rate']:.3f} |",
-            f"| wrong among auto-answered, incl. out-of-scope | {reference['risk']:.3f} | "
-            f"{ab['mixed_stream_risk']:.3f} |",
-        ]
-    lines += [
-        "",
-        "## Other thresholds on the test data (analysis only)",
-        "",
-        "The operating threshold was fixed before looking at these rows. They show the "
-        "trade-off a stricter or looser threshold would have given on this test set.",
-        "",
-        "| threshold | in-scope coverage | accuracy on answered | out-of-scope sent to human "
-        "| wrong among auto-answered, mixed stream |",
-        "|---|---|---|---|---|",
-    ]
-    for row in metrics["threshold_sweep_analysis_only"]:
-        lines.append(
-            f"| {row['threshold']:.1f} | {row['in_scope_coverage']:.3f} | "
-            f"{_num(row['in_scope_selective_accuracy'])} | "
-            f"{row['out_of_scope_rejection_rate']:.3f} | {_num(row['mixed_stream_risk'])} |"
-        )
-    lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
-
-
-def _num(value: float | None) -> str:
-    """Three decimals, or n/a when nothing was answered at that threshold."""
-    return "n/a" if value is None else f"{value:.3f}"
-
-
-def _fmt_features(features: list[dict[str, Any]]) -> str:
-    return ", ".join(f"`{f['feature']}` ({f['weight']:+.2f})" for f in features) or "none"
+    path.write_text("\n".join([*lines, ""]), encoding="utf-8")
 
 
 def _write_error_analysis(
-    model: RouterModel,
-    train: pd.DataFrame,
-    test: pd.DataFrame,
-    y_pred: np.ndarray,
-    confidence: np.ndarray,
-    auto: np.ndarray,
-    oos_test: pd.DataFrame,
-    oos_pred: np.ndarray,
-    oos_conf: np.ndarray,
-    reports_dir: Path,
+    model: RouterModel, test: pd.DataFrame, s: dict[str, np.ndarray], auto: np.ndarray, path: Path
 ) -> None:
-    vocabulary = {tok for text in train["text"] for tok in tokenize(normalize(text, fold=True))}
-    y_true = test["label"].to_numpy()
-    wrong = np.where(y_pred != y_true)[0]
-    wrong = wrong[np.argsort(-confidence[wrong])]
+    def features(text: str, label: str) -> str:
+        found = model.explain(text, label, top_k=5)
+        return ", ".join(f"`{f['feature']}` {f['weight']:+.2f}" for f in found) or "none"
 
-    tag_all: dict[str, int] = {}
-    tag_wrong: dict[str, int] = {}
-    rows_tags = [_tags(t, h, vocabulary) for t, h in zip(test["text"], test["hard"], strict=True)]
-    for i, tags in enumerate(rows_tags):
-        for tag in tags:
-            tag_all[tag] = tag_all.get(tag, 0) + 1
-            if y_pred[i] != y_true[i]:
-                tag_wrong[tag] = tag_wrong.get(tag, 0) + 1
-
-    pair_counts = (
-        pd.DataFrame({"gold": y_true[wrong], "predicted": y_pred[wrong]})
-        .value_counts()
-        .reset_index(name="n")
-    )
-
+    wrong = np.where(s["in_scope"] & ~s["correct"])[0]
+    wrong = wrong[np.argsort(-s["confidence"][wrong])]
     lines = [
-        "# Error analysis (held-out test set)",
+        "# Error analysis (blind test split)",
         "",
-        f"Generated by `message-router evaluate`. Model `{model.metadata.get('config_name')}`, "
-        f"threshold {model.threshold:.3f}. {len(wrong)} of {len(test)} in-scope test messages "
-        f"are misclassified in forced-choice mode; {int((auto[wrong]).sum())} of those errors "
-        "were still above the threshold and would have been routed automatically.",
-        "",
-        "Feature weights are `tf-idf value x coefficient` in the linear model for the named "
-        "class (before calibration), for stemmed words and character n-grams alike. "
-        "`␣` marks a space.",
-        "",
-        "## Error rate by message property",
-        "",
-        "Tags are assigned automatically; a message can have several. `mixed-intent` is the "
-        "flag set when the test message was written; `ascii-only` means no Turkish-specific "
-        "letters (typed without diacritics, or the words have none); `short` is five tokens "
-        "or fewer; `mostly-unseen-words` means at least half of the words never occur in "
-        "the training pool.",
-        "",
-        "| tag | messages | misclassified | error rate |",
-        "|---|---|---|---|",
-    ]
-    for tag in sorted(tag_all, key=lambda t: -tag_wrong.get(t, 0) / tag_all[t]):
-        bad = tag_wrong.get(tag, 0)
-        lines.append(f"| {tag} | {tag_all[tag]} | {bad} | {bad / tag_all[tag]:.2f} |")
-    overall = len(wrong) / len(test)
-    lines += [
-        f"| (all test messages) | {len(test)} | {len(wrong)} | {overall:.2f} |",
-        "",
-        "## Most frequent confusions",
-        "",
-        "| gold | predicted | count |",
-        "|---|---|---|",
-    ]
-    for _, row in pair_counts.head(12).iterrows():
-        lines.append(f"| {row['gold']} | {row['predicted']} | {row['n']} |")
-
-    lines += [
-        "",
-        "## Every misclassified message",
-        "",
-        "Sorted by confidence, most confident mistakes first.",
+        f"All {len(wrong)} misrouted in-scope messages, most confident first. Weights are tf-idf "
+        "value x coefficient before calibration; `␣` marks a space.",
         "",
     ]
     for i in wrong:
         text = test["text"].iloc[i]
-        decision = "auto (error reaches the user)" if auto[i] else "human review (error caught)"
         lines += [
-            f"### {test['id'].iloc[i]}",
-            "",
             f"> {text}",
             "",
-            f"- gold: `{y_true[i]}`, predicted: `{y_pred[i]}`, confidence {confidence[i]:.2f}, "
-            f"decision: {decision}",
-            f"- tags: {', '.join(rows_tags[i]) or 'none'}",
-            f"- pushing towards `{y_pred[i]}`: "
-            f"{_fmt_features(model.explain(text, str(y_pred[i]), top_k=5))}",
-            f"- evidence for gold `{y_true[i]}`: "
-            f"{_fmt_features(model.explain(text, str(y_true[i]), top_k=5))}",
+            f"- gold `{s['gold'][i]}`, predicted `{s['predicted'][i]}` "
+            f"({s['raw_confidence'][i]:.2f}), style {test['style'].iloc[i]}: "
+            + ("**sent automatically**" if auto[i] else "caught, went to a person"),
+            f"- towards `{s['predicted'][i]}`: {features(text, s['predicted'][i])}",
+            f"- towards `{s['gold'][i]}`: {features(text, s['gold'][i])}",
             "",
         ]
-
-    leaked = np.where(oos_conf >= model.threshold)[0]
-    leaked = leaked[np.argsort(-oos_conf[leaked])]
+    leaked = np.where(~s["in_scope"] & auto)[0]
     lines += [
-        "## Out-of-scope messages that were answered automatically",
+        "## Out-of-scope messages answered automatically",
         "",
-        f"{len(leaked)} of {len(oos_test)} out-of-scope test messages scored above the threshold.",
-        "",
-        "| subcategory | message | routed to | confidence |",
-        "|---|---|---|---|",
+        "| message | routed to | confidence |",
+        "|---|---|---:|",
     ]
-    for i in leaked:
-        label = oos_pred[i]
-        text = oos_test["text"].iloc[i].replace("|", "\\|")
-        lines.append(
-            f"| {oos_test['subcategory'].iloc[i]} | {text} | {label} | {oos_conf[i]:.2f} |"
-        )
-    lines.append("")
-    (reports_dir / "error_analysis.md").write_text("\n".join(lines), encoding="utf-8")
-
-
-__all__ = [
-    "ABLATION_GRID",
-    "LABELS",
-    "config_from_ablation",
-    "evaluate_router",
-    "out_of_fold_proba",
-    "run_ablation",
-    "train_router",
-]
+    for i in leaked[np.argsort(-s["confidence"][leaked])]:
+        text = test["text"].iloc[i].replace("|", "\\|")
+        lines.append(f"| {text} | {s['predicted'][i]} | {s['confidence'][i]:.2f} |")
+    path.write_text("\n".join([*lines, ""]), encoding="utf-8")

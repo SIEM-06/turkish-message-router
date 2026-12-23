@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -18,7 +19,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
 from message_router import __version__
-from message_router.labels import AUTO, HUMAN_REVIEW, INTENT_BY_NAME
+from message_router.labels import AUTO, HUMAN_REVIEW, INTENT_BY_NAME, OUT_OF_SCOPE
 from message_router.text import Preprocessor, StemTokenizer, normalize, tokenize
 
 FeatureKind = Literal["word", "prefix5", "snowball", "char", "snowball+char"]
@@ -84,7 +85,7 @@ def build_features(kind: FeatureKind, fold: bool) -> BaseEstimator:
     raise ValueError(f"unknown feature kind: {kind!r}")
 
 
-def build_pipeline(config: ModelConfig) -> Pipeline:
+def build_pipeline(config: ModelConfig, calibration_folds: int = 5) -> Pipeline:
     """Create the unfitted scikit-learn pipeline for a configuration."""
     base: BaseEstimator
     if config.classifier == "logreg":
@@ -97,7 +98,7 @@ def build_pipeline(config: ModelConfig) -> Pipeline:
         raise ValueError(f"unknown classifier: {config.classifier!r}")
 
     if config.calibrate:
-        clf: BaseEstimator = CalibratedClassifierCV(base, method="sigmoid", cv=5)
+        clf: BaseEstimator = CalibratedClassifierCV(base, method="sigmoid", cv=calibration_folds)
     elif config.classifier == "svm":
         raise ValueError("LinearSVC has no probabilities; it must be calibrated")
     else:
@@ -118,7 +119,11 @@ def _linear_coefficients(clf: BaseEstimator) -> np.ndarray:
 
 @dataclass
 class RouteResult:
-    """Outcome of routing one message."""
+    """Outcome of routing one message.
+
+    ``label`` is the best *routable* intent. ``reason`` says why a message went to a person:
+    ``out_of_scope``, ``low_confidence`` or ``no_text``; it is ``None`` for automatic routes.
+    """
 
     text: str
     label: str | None
@@ -127,6 +132,7 @@ class RouteResult:
     threshold: float
     probabilities: dict[str, float]
     top_features: list[dict[str, Any]] = field(default_factory=list)
+    reason: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)
@@ -165,7 +171,8 @@ class RouterModel:
     ) -> RouterModel:
         """Fit a pipeline on the given messages."""
         config = config or ModelConfig()
-        pipeline = build_pipeline(config)
+        rarest = min(Counter(labels).values())
+        pipeline = build_pipeline(config, calibration_folds=max(2, min(5, rarest)))
         pipeline.fit(texts, labels)
         metadata = {
             "package_version": __version__,
@@ -186,17 +193,23 @@ class RouterModel:
         """Class probabilities, shape ``(n_texts, n_classes)``."""
         return self.pipeline.predict_proba(texts)
 
-    def predict_with_confidence(self, texts: list[str]) -> tuple[np.ndarray, np.ndarray]:
-        """Top label and its confidence for each text.
+    @property
+    def intents(self) -> list[str]:
+        """Classes a message can actually be routed to."""
+        return [c for c in self.classes if c != OUT_OF_SCOPE]
 
-        A message without a single letter or digit (empty, ``"."``, ``"???"``) carries no
-        evidence, so its confidence is forced to 0 and it always goes to human review.
+    def predict_with_confidence(self, texts: list[str]) -> tuple[np.ndarray, np.ndarray]:
+        """Best routable intent and its confidence for each text.
+
+        The confidence is the probability of that intent among *all* classes, so probability
+        mass on ``out_of_scope`` lowers it. A message without a single letter or digit
+        (empty, ``"."``, ``"???"``) carries no evidence and gets confidence 0.
         """
-        proba = self.predict_proba(texts)
-        labels = np.array(self.classes)[proba.argmax(axis=1)]
-        confidence = proba.max(axis=1)
+        columns = [self.classes.index(c) for c in self.intents]
+        proba = self.predict_proba(texts)[:, columns]
+        labels = np.array(self.intents)[proba.argmax(axis=1)]
         has_content = np.array([bool(tokenize(normalize(t))) for t in texts])
-        return labels, np.where(has_content, confidence, 0.0)
+        return labels, np.where(has_content, proba.max(axis=1), 0.0)
 
     def explain(self, text: str, class_name: str, top_k: int = 8) -> list[dict[str, Any]]:
         """Top features pushing ``text`` towards ``class_name`` in the linear model.
@@ -233,23 +246,44 @@ class RouterModel:
 
     def route(self, text: str, top_k: int = 8) -> RouteResult:
         """Route one message: label, confidence, auto/human decision, explanation."""
-        if not tokenize(normalize(text)):
-            return RouteResult(text, None, 0.0, HUMAN_REVIEW, self.threshold, {}, [])
-        proba = self.predict_proba([text])[0]
-        best = int(np.argmax(proba))
-        label = self.classes[best]
-        confidence = float(proba[best])
-        decision = AUTO if confidence >= self.threshold else HUMAN_REVIEW
-        probabilities = {c: round(float(p), 4) for c, p in zip(self.classes, proba, strict=True)}
-        return RouteResult(
-            text=text,
-            label=label,
-            confidence=round(confidence, 4),
-            decision=decision,
-            threshold=round(self.threshold, 4),
-            probabilities=probabilities,
-            top_features=self.explain(text, label, top_k=top_k),
-        )
+        return self.route_many([text], top_k)[0]
+
+    def route_many(self, texts: list[str], top_k: int = 8) -> list[RouteResult]:
+        """Route a batch; features are extracted once for all messages."""
+        if not texts:
+            return []
+        probabilities = self.predict_proba(texts)
+        labels, confidences = self.predict_with_confidence(texts)
+        results = []
+        for text, row, label, confidence in zip(
+            texts, probabilities, labels, confidences, strict=True
+        ):
+            if not tokenize(normalize(text)):
+                results.append(
+                    RouteResult(text, None, 0.0, HUMAN_REVIEW, self.threshold, {}, [], "no_text")
+                )
+                continue
+            top_class = self.classes[int(np.argmax(row))]
+            reason = None
+            if top_class == OUT_OF_SCOPE:
+                reason = OUT_OF_SCOPE
+            elif confidence < self.threshold:
+                reason = "low_confidence"
+            results.append(
+                RouteResult(
+                    text=text,
+                    label=str(label),
+                    confidence=round(float(confidence), 4),
+                    decision=HUMAN_REVIEW if reason else AUTO,
+                    threshold=round(self.threshold, 4),
+                    probabilities={
+                        c: round(float(p), 4) for c, p in zip(self.classes, row, strict=True)
+                    },
+                    top_features=self.explain(text, str(label), top_k=top_k) if top_k else [],
+                    reason=reason,
+                )
+            )
+        return results
 
     # --------------------------------------------------------------- persistence
     def save(self, path: Path | str) -> Path:

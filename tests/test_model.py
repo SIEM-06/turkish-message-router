@@ -1,19 +1,20 @@
 import numpy as np
 import pytest
 
-from message_router.labels import AUTO, HUMAN_REVIEW, LABELS
+from message_router.labels import ALL_LABELS, AUTO, HUMAN_REVIEW, LABELS
 from message_router.model import ModelConfig, RouterModel, build_pipeline
 
 from .conftest import SEEDS
 
 
 def test_model_knows_all_intents(model: RouterModel):
-    assert sorted(model.classes) == sorted(LABELS)
+    assert sorted(model.classes) == sorted(ALL_LABELS)
+    assert sorted(model.intents) == sorted(LABELS)
 
 
 def test_probabilities_sum_to_one(model: RouterModel):
     proba = model.predict_proba(["transkript lazım", "şifremi unuttum"])
-    assert proba.shape == (2, len(LABELS))
+    assert proba.shape == (2, len(ALL_LABELS))
     assert np.allclose(proba.sum(axis=1), 1.0)
 
 
@@ -95,3 +96,18 @@ def test_every_configuration_trains_and_explains(features: str, classifier: str)
 def test_uncalibrated_svm_is_rejected():
     with pytest.raises(ValueError, match="calibrated"):
         build_pipeline(ModelConfig(classifier="svm", calibrate=False))
+
+
+def test_out_of_scope_message_is_never_routed(model: RouterModel):
+    lenient = RouterModel(model.pipeline, model.config, threshold=0.0)
+    result = lenient.route("yemekhanede bugün ne var")
+    assert result.decision == HUMAN_REVIEW and result.reason == "out_of_scope"
+    assert result.label in LABELS  # the best routable guess is still reported
+
+
+def test_batch_matches_single_routing(model: RouterModel):
+    texts = ["şifremi unuttum", "???", "staj defterimi teslim edeceğim"]
+    batch = model.route_many(texts, top_k=8)
+    assert [r.to_dict() for r in batch] == [model.route(t).to_dict() for t in texts]
+    assert batch[1].reason == "no_text"
+    assert model.route_many([]) == []

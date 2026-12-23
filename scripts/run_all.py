@@ -2,9 +2,9 @@
 
 Stages, all seeded (seed 42):
     1. build the CSVs from data/raw and write the near-duplicate report
-    2. cross-validated ablation of preprocessing / classifier variants
+    2. ablation of training data, preprocessing and classifier on the dev split
     3. train the selected configuration and pick the abstention threshold
-    4. evaluate once on the held-out test data, write reports and figures
+    4. evaluate on the blind test split, write reports and figures
 
 Usage:
     python scripts/run_all.py

@@ -45,8 +45,8 @@ def plot_confusion_matrix(metrics: dict, path: Path) -> None:
     ax.set_xlabel("predicted", color=INK)
     ax.set_ylabel("gold label", color=INK)
     ax.set_title(
-        f"Held-out test set, forced choice (n={metrics['n_test']}, "
-        f"accuracy {metrics['forced_choice']['accuracy']:.2f})",
+        f"Blind test, forced choice (n={metrics['n_in_scope']}, "
+        f"accuracy {metrics['forced_choice']['accuracy']['value']:.2f})",
         color=INK,
         fontsize=12,
         loc="left",
@@ -77,15 +77,15 @@ def plot_risk_coverage(metrics: dict, curves: dict, path: Path) -> None:
                 f"risk {risk[i]:.2f}",
                 (coverage[i], risk[i]),
                 textcoords="offset points",
-                xytext=(10, -30) if key == "in_scope" else (-175, 22),
+                xytext=(-60, -34) if key == "in_scope" else (-175, 22),
                 fontsize=9,
                 color=colour,
             )
     ax.set_xlabel("coverage (share of messages answered automatically)", color=INK)
     ax.set_ylabel("risk (share of automatic answers that are wrong)", color=INK)
     ax.set_xlim(0, 1.01)
-    ax.set_ylim(0, None)
-    ax.set_title("Risk-coverage on held-out data", color=INK, fontsize=12, loc="left")
+    ax.set_ylim(-0.035, None)
+    ax.set_title("Risk-coverage on blind test", color=INK, fontsize=12, loc="left")
     ax.legend(frameon=False, fontsize=9.5, loc="upper left")
     fig.tight_layout()
     fig.savefig(path)
@@ -114,7 +114,7 @@ def plot_confidence_histogram(metrics: dict, curves: dict, path: Path) -> None:
     )
     ax.set_xlabel("confidence of the top class", color=INK)
     ax.set_ylabel("messages", color=INK)
-    ax.set_title("Confidence by outcome (held-out data)", color=INK, fontsize=12, loc="left")
+    ax.set_title("Confidence by outcome (blind test)", color=INK, fontsize=12, loc="left")
     ax.legend(frameon=False, fontsize=9.5)
     fig.tight_layout()
     fig.savefig(path)
@@ -122,27 +122,32 @@ def plot_confidence_histogram(metrics: dict, curves: dict, path: Path) -> None:
 
 
 def plot_ablation(ablation: dict, path: Path) -> None:
-    rows = sorted(ablation["results"], key=lambda r: r["cv_macro_f1_mean"])
-    names = [r["name"] for r in rows]
-    means = [r["cv_macro_f1_mean"] for r in rows]
-    stds = [r["cv_macro_f1_std"] for r in rows]
-    tests = [r["test_macro_f1_not_used_for_selection"] for r in rows]
-    fig, ax = plt.subplots(figsize=(7.6, 6.6), dpi=160)
-    _style(ax)
-    y = np.arange(len(rows))
-    colours = [WARN if n == ablation["selected_name"] else ACCENT for n in names]
-    ax.barh(y, means, xerr=stds, color=colours, height=0.62, ecolor=MUTED, capsize=2)
-    ax.scatter(tests, y, color=INK, marker="D", s=22, zorder=3, label="held-out test macro-F1")
-    ax.set_yticks(y, names)
-    ax.set_xlim(0.5, 1.0)
-    ax.set_xlabel("macro-F1 (bars: 5-fold CV mean ± std on the training pool)", color=INK)
-    ax.set_title(
-        "Preprocessing and classifier ablation (orange = selected by CV)",
-        color=INK,
-        fontsize=12,
-        loc="left",
+    rows = sorted(ablation["results"], key=lambda r: r["selection_f1"])
+    steps = ablation["training_data_steps"]
+    fig, (left, right) = plt.subplots(
+        1, 2, figsize=(11, 5.4), dpi=160, gridspec_kw={"width_ratios": [1, 1.25]}
     )
-    ax.legend(frameon=False, fontsize=9.5, loc="lower right")
+    for ax in (left, right):
+        _style(ax)
+    x = np.arange(len(steps))
+    for offset, key, colour, label in (
+        (-0.19, "macro_f1", ACCENT, "macro-F1, 7 intents"),
+        (0.19, "out_of_scope_auroc", MUTED, "out-of-scope AUROC"),
+    ):
+        bars = left.bar(x + offset, [s[key] for s in steps], 0.36, color=colour, label=label)
+        left.bar_label(bars, fmt="%.2f", fontsize=9, color=INK, padding=2)
+    left.set_xticks(x, ["service\nnames", "+ situations", "+ out-of-scope\nclass"])
+    left.set_ylim(0, 1.3)
+    left.set_yticks(np.arange(0, 1.01, 0.2))
+    left.legend(frameon=False, fontsize=9, loc="upper left")
+    left.set_title("What better training data adds", color=INK, fontsize=12, loc="left")
+    y = np.arange(len(rows))
+    colours = [WARN if r["name"] == ablation["selected_name"] else ACCENT for r in rows]
+    right.scatter([r["selection_f1"] for r in rows], y, color=colours, s=40, zorder=3)
+    right.set_yticks(y, [r["name"] for r in rows])
+    right.tick_params(axis="y", labelsize=8.5)
+    right.set_xlabel("8-class macro-F1 on dev", color=INK)
+    right.set_title("Model variants (orange = selected)", color=INK, fontsize=12, loc="left")
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

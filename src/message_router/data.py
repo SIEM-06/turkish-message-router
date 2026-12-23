@@ -6,49 +6,40 @@ from pathlib import Path
 
 import pandas as pd
 
-from message_router.labels import LABELS
+from message_router.labels import ALL_LABELS
 
 DEFAULT_DATA_DIR = Path("data")
-TRAIN_FILE = "train.csv"
-TEST_FILE = "test.csv"
-OOS_FILE = "out_of_scope.csv"
 
 
-def _read(path: Path, required: set[str]) -> pd.DataFrame:
+def load_split(name: str, data_dir: Path | str = DEFAULT_DATA_DIR) -> pd.DataFrame:
+    """Read ``train``, ``dev`` or ``test``: at least the columns ``id, text, label``.
+
+    ``train`` also has ``source`` (service / situation) and the other two have ``style``.
+    ``out_of_scope`` is an ordinary label value in every split.
+    """
+    path = Path(data_dir) / f"{name}.csv"
     if not path.exists():
         raise FileNotFoundError(
             f"{path} not found. Run `python scripts/build_dataset.py` to create the CSV files."
         )
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    required = {"id", "text", "label", "source" if name == "train" else "style"}
     missing = required - set(frame.columns)
     if missing:
         raise ValueError(f"{path} is missing columns: {sorted(missing)}")
-    return frame
-
-
-def _check_labels(frame: pd.DataFrame, path: Path) -> None:
-    unknown = set(frame["label"]) - set(LABELS)
+    unknown = set(frame["label"]) - set(ALL_LABELS)
     if unknown:
         raise ValueError(f"{path} contains unknown labels: {sorted(unknown)}")
-
-
-def load_train(data_dir: Path = DEFAULT_DATA_DIR) -> pd.DataFrame:
-    """Training pool: columns ``id, text, label``."""
-    path = Path(data_dir) / TRAIN_FILE
-    frame = _read(path, {"id", "text", "label"})
-    _check_labels(frame, path)
     return frame
 
 
-def load_test(data_dir: Path = DEFAULT_DATA_DIR) -> pd.DataFrame:
-    """Held-out test set: columns ``id, text, label, hard`` (``hard`` is a bool)."""
-    path = Path(data_dir) / TEST_FILE
-    frame = _read(path, {"id", "text", "label", "hard"})
-    _check_labels(frame, path)
-    frame["hard"] = frame["hard"] == "1"
-    return frame
-
-
-def load_out_of_scope(data_dir: Path = DEFAULT_DATA_DIR) -> pd.DataFrame:
-    """Out-of-scope messages: columns ``id, text, subcategory, split`` (val or test)."""
-    return _read(Path(data_dir) / OOS_FILE, {"id", "text", "subcategory", "split"})
+def load_feedback(path: Path | str) -> pd.DataFrame:
+    """Read corrections collected by the service (JSON lines with ``text`` and ``label``)."""
+    frame = pd.read_json(path, lines=True, dtype=str)
+    missing = {"text", "label"} - set(frame.columns)
+    if missing:
+        raise ValueError(f"{path} is missing fields: {sorted(missing)}")
+    unknown = set(frame["label"]) - set(ALL_LABELS)
+    if unknown:
+        raise ValueError(f"{path} contains unknown labels: {sorted(unknown)}")
+    return frame[["text", "label"]].drop_duplicates("text", keep="last").reset_index(drop=True)

@@ -87,13 +87,15 @@ SEEDS: dict[str, list[str]] = {
     ],
 }
 
-OUT_OF_SCOPE = [
-    ("campus_life", "yemekhanede bugün ne var", "val"),
-    ("chitchat", "merhaba nasılsınız", "val"),
-    ("noise", "asdfgh", "val"),
-    ("campus_life", "kütüphane kaçta kapanıyor", "test"),
-    ("chitchat", "teşekkürler iyi günler", "test"),
-    ("everyday", "yarın hava nasıl", "test"),
+OUT_OF_SCOPE_TEXTS = [
+    "yemekhanede bugün ne var",
+    "merhaba nasılsınız",
+    "asdfgh",
+    "kütüphane kaçta kapanıyor",
+    "teşekkürler iyi günler",
+    "yarın hava nasıl",
+    "yurt odası çok soğuk",
+    "otobüs kaçta kalkıyor",
 ]
 
 
@@ -107,19 +109,17 @@ def _write_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
 @pytest.fixture(scope="session")
 def data_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
     root = tmp_path_factory.mktemp("data")
-    train, test = [], []
-    for label, texts in SEEDS.items():
+    train, dev, test = [], [], []
+    for label, texts in {**SEEDS, "out_of_scope": OUT_OF_SCOPE_TEXTS}.items():
         for i, text in enumerate(texts):
-            train.append([f"tr-{label}-{i}", text, label])
-        test.append([f"te-{label}-0", texts[0] + " lütfen", label, "0"])
-        test.append([f"te-{label}-1", texts[1] + " acil", label, "1"])
-    _write_csv(root / "train.csv", ["id", "text", "label"], train)
-    _write_csv(root / "test.csv", ["id", "text", "label", "hard"], test)
-    _write_csv(
-        root / "out_of_scope.csv",
-        ["id", "text", "subcategory", "split"],
-        [[f"oos-{i}", text, sub, split] for i, (sub, text, split) in enumerate(OUT_OF_SCOPE)],
-    )
+            train.append([f"tr-{label}-{i}", text, label, "service" if i < 6 else "situation"])
+        for i in range(5):
+            dev.append([f"dev-{label}-{i}", texts[i] + " acaba", label, "plain"])
+        for i in range(2):
+            test.append([f"te-{label}-{i}", texts[i] + " lütfen", label, "plain"])
+    _write_csv(root / "train.csv", ["id", "text", "label", "source"], train)
+    _write_csv(root / "dev.csv", ["id", "text", "label", "style"], dev)
+    _write_csv(root / "test.csv", ["id", "text", "label", "style"], test)
     return root
 
 

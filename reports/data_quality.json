@@ -1,146 +1,178 @@
 {
-  "seed": 42,
   "near_duplicate_detector": {
     "method": "rapidfuzz.fuzz.token_sort_ratio on lowercased, diacritic-folded tokens",
     "threshold": 85.0
   },
   "counts": {
     "train": {
-      "document_request": 112,
-      "course_registration": 111,
-      "exams": 111,
-      "fees_scholarships": 111,
-      "internship": 111,
-      "it_access": 111,
-      "graduation": 111
+      "document_request": 212,
+      "course_registration": 209,
+      "exams": 207,
+      "fees_scholarships": 211,
+      "internship": 207,
+      "it_access": 210,
+      "graduation": 206,
+      "out_of_scope": 190
     },
-    "test": {
+    "dev": {
       "document_request": 42,
       "course_registration": 42,
       "exams": 42,
       "fees_scholarships": 42,
       "internship": 42,
       "it_access": 42,
-      "graduation": 42
+      "graduation": 42,
+      "out_of_scope": 147
     },
-    "test_hard": {
-      "document_request": 14,
-      "course_registration": 14,
-      "exams": 14,
-      "fees_scholarships": 14,
-      "internship": 14,
-      "it_access": 14,
-      "graduation": 14
-    },
-    "out_of_scope": {
-      "test": {
-        "campus_life": 15,
-        "chitchat": 10,
-        "complaint": 8,
-        "everyday": 12,
-        "foreign": 5,
-        "homework": 10,
-        "noise": 8,
-        "prospective": 7
-      },
-      "val": {
-        "campus_life": 15,
-        "chitchat": 10,
-        "complaint": 7,
-        "everyday": 13,
-        "foreign": 5,
-        "homework": 10,
-        "noise": 7,
-        "prospective": 8
-      }
-    },
-    "total_train": 778,
-    "total_test": 294,
-    "total_out_of_scope": 150
+    "test": {
+      "document_request": 40,
+      "course_registration": 40,
+      "exams": 40,
+      "fees_scholarships": 40,
+      "internship": 40,
+      "it_access": 40,
+      "graduation": 40,
+      "out_of_scope": 80
+    }
+  },
+  "totals": {
+    "train": 1652,
+    "dev": 441,
+    "test": 360
   },
   "length_tokens": {
     "train": {
-      "min": 2,
-      "median": 7.0,
-      "mean": 7.31,
-      "max": 15
+      "min": 0,
+      "median": 8.0,
+      "mean": 8.85,
+      "max": 31
+    },
+    "dev": {
+      "min": 0,
+      "median": 8.0,
+      "mean": 8.24,
+      "max": 16
     },
     "test": {
       "min": 3,
-      "median": 10.0,
-      "mean": 9.76,
-      "max": 16
-    },
-    "out_of_scope": {
-      "min": 0,
-      "median": 5.0,
-      "mean": 5.19,
-      "max": 11
+      "median": 8.0,
+      "mean": 10.05,
+      "max": 32
     }
   },
   "ascii_only_share": {
-    "train": 0.116,
-    "test": 0.211
+    "train": 0.136,
+    "dev": 0.222,
+    "test": 0.222
   },
-  "exact_duplicates_after_normalisation": 0,
-  "near_duplicates_within_train": [],
-  "near_duplicates_within_test": [],
+  "training_messages_dropped_as_near_duplicates_of_held_out": [
+    {
+      "id": "tr-service-course_registration-022",
+      "text": "Kayıt dondurmak istiyorum, süreç nasıl işliyor?"
+    },
+    {
+      "id": "tr-service-exams-000",
+      "text": "Vize sınav tarihleri açıklandı mı?"
+    },
+    {
+      "id": "tr-service-exams-013",
+      "text": "Devamsızlıktan kaldım, finale girebilir miyim?"
+    },
+    {
+      "id": "tr-service-internship-001",
+      "text": "Zorunlu staj kaç iş günü?"
+    },
+    {
+      "id": "tr-service-internship-002",
+      "text": "staj defterimi nereye teslim edecegim"
+    },
+    {
+      "id": "tr-service-internship-013",
+      "text": "Gönüllü staj yapmak istiyorum, sigortamı okul karşılıyor mu?"
+    },
+    {
+      "id": "tr-service-internship-104",
+      "text": "staj basvuru formu nerde bulamadım"
+    },
+    {
+      "id": "tr-service-it_access-006",
+      "text": "İki adımlı doğrulama kodu telefonuma gelmiyor."
+    },
+    {
+      "id": "tr-service-graduation-001",
+      "text": "Mezuniyet töreni hangi tarihte yapılacak?"
+    },
+    {
+      "id": "tr-service-graduation-002",
+      "text": "gecici mezuniyet belgesi nasil alinir"
+    },
+    {
+      "id": "tr-service-graduation-004",
+      "text": "Diplomamı kaybettim, ikinci nüsha çıkartabilir miyim?"
+    },
+    {
+      "id": "tr-service-graduation-009",
+      "text": "Cübbe ve kep nereden alınıyor?"
+    },
+    {
+      "id": "tr-service-graduation-018",
+      "text": "İlişik kesme formunu kimlere imzalatmam gerekiyor?"
+    },
+    {
+      "id": "tr-situation-course_registration-024",
+      "text": "Yazın başka bir üniversitede ders alıp buraya saydırmak istiyorum."
+    },
+    {
+      "id": "tr-situation-exams-007",
+      "text": "Gözetmen telefonum çaldı diye kağıdımı aldı, şimdi ne olacak?"
+    },
+    {
+      "id": "tr-situation-exams-013",
+      "text": "Optik formda kitapçık türünü işaretlemeyi unuttum, geçersiz mi sayılır?"
+    },
+    {
+      "id": "tr-situation-out_of_scope-080",
+      "text": "Bugün yemekte ne var?"
+    },
+    {
+      "id": "tr-situation-out_of_scope-087",
+      "text": "Kütüphaneden ödünç aldığım kitabın süresini uzatabilir miyim?"
+    },
+    {
+      "id": "tr-situation-out_of_scope-110",
+      "text": "Merhaba"
+    },
+    {
+      "id": "tr-situation-out_of_scope-114",
+      "text": "Tamam, anladım."
+    },
+    {
+      "id": "tr-situation-out_of_scope-115",
+      "text": "Orada kimse var mı?"
+    },
+    {
+      "id": "tr-situation-out_of_scope-126",
+      "text": "Dolar kaç lira oldu?"
+    },
+    {
+      "id": "tr-situation-out_of_scope-132",
+      "text": "Diş ağrısına ne iyi gelir?"
+    },
+    {
+      "id": "tr-situation-out_of_scope-137",
+      "text": "Kiralık bir artı bir ev arıyorum, kampüse yakın olsun."
+    },
+    {
+      "id": "tr-situation-out_of_scope-158",
+      "text": "asdfghjkl"
+    },
+    {
+      "id": "tr-situation-out_of_scope-163",
+      "text": "aaaaaaaaaa"
+    }
+  ],
+  "dev_messages_dropped_as_near_duplicates_of_test": 3,
+  "near_duplicates_train_vs_dev": [],
   "near_duplicates_train_vs_test": [],
-  "near_duplicates_in_scope_vs_out_of_scope": [],
-  "most_similar_pairs_for_reference": {
-    "within_train": [
-      {
-        "a": "ogrenci belgesi icin sıra almam gerekiyomu",
-        "b": "Öğrenci belgesi almak için randevu gerekiyor mu?",
-        "score": 83.1
-      },
-      {
-        "a": "Öğrenci belgemi Almanca olarak alabilir miyim?",
-        "b": "Öğrenci belgesini mail olarak alabilir miyim?",
-        "score": 83.1
-      },
-      {
-        "a": "Burs sonuçları açıklandı mı?",
-        "b": "staj sonuclari aciklandi mi",
-        "score": 81.5
-      },
-      {
-        "a": "Yeterlilik sınavı için başvuru tarihi ne zaman?",
-        "b": "Yaz stajı için son başvuru tarihi ne zaman?",
-        "score": 79.5
-      },
-      {
-        "a": "Diploma eki veriliyor mu?",
-        "b": "diploma eki ingilizce mi veriliyor",
-        "score": 79.3
-      }
-    ],
-    "train_vs_test": [
-      {
-        "a": "İki adımlı doğrulama kodu telefonuma gelmiyor.",
-        "b": "Telefonuma gelmesi gereken altı haneli kod gelmiyor",
-        "score": 70.8
-      },
-      {
-        "a": "SGK işe giriş bildirgem henüz gelmedi, stajım pazartesi başlıyor.",
-        "b": "İşe giriş bildirgemde başlangıç günü yanlış yazılmış, pazartesi başlıyorum",
-        "score": 70.6
-      },
-      {
-        "a": "mezuniyet icin tek ders sinavina ne zaman girilir",
-        "b": "Diploma için gereken yeterlik sınavına ne zaman girebilirim",
-        "score": 70.4
-      },
-      {
-        "a": "Sistem bakımda yazıyor, ne zaman erişime açılacak?",
-        "b": "Sistem bakımda yazıyor üç gündür, ne zaman düzelir",
-        "score": 70.1
-      },
-      {
-        "a": "Sunucu hatası 500 alıyorum, not görüntüleme sayfası açılmıyor.",
-        "b": "Not görüntüleme sayfası hata veriyor, sınav sonucuma bakamıyorum",
-        "score": 69.9
-      }
-    ]
-  }
+  "near_duplicates_dev_vs_test": []
 }

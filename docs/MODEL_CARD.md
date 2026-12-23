@@ -1,116 +1,82 @@
-# Model card: turkish-message-router v0.1.0
-
-## Overview
+# Model card: turkish-message-router v0.2.0
 
 | | |
 |---|---|
-| Task | Single-label intent classification of short Turkish messages, with abstention |
-| Model | TF-IDF over Snowball-stemmed word 1-2 grams and character 2-5 grams (diacritics folded), linear SVM, sigmoid calibration (5 folds) |
-| Selected by | Highest mean 5-fold cross-validated macro-F1 among 20 variants |
-| Output | Intent label, calibrated confidence, `auto` / `human_review` decision, top contributing features |
-| Abstention threshold | 0.545, chosen on validation data for at most 5% wrong automatic answers |
-| Training data | 778 synthetic Turkish messages, 7 intents (see [DATA.md](DATA.md)) |
-| Artefact | Built locally with `message-router train`; not distributed |
-| Author | Arda Furkan Deveci |
-| Licence | MIT |
+| Task | One intent per short Turkish message, or "none of these", with abstention |
+| Model | TF-IDF of Snowball-stemmed words (1-2 grams) and characters (2-5 grams), diacritics folded; linear SVM with sigmoid calibration |
+| Classes | 7 request types plus `out_of_scope` |
+| Chosen by | Macro-F1 over all 8 classes on the development split, among 20 variants |
+| Threshold | 0.644: the lowest one with at most 5% wrong automatic answers on cross-fitted development predictions |
+| Fitted on | 2,093 synthetic messages (training + development splits) |
+| Artefact | Built locally by `message-router train`; not distributed |
+| Author, licence | Arda Furkan Deveci, MIT |
 
-## Intended use
+## Use it for
 
-- A demonstration of how to build and evaluate a message router for Turkish with an explicit
-  "send to a person" path.
-- A starting point for an organisation that has its own labelled messages: replace the CSV
-  files, rerun `make all`, and read the reports before trusting it.
-- A first-pass triage step where every automatic decision can be reviewed or undone and where
-  a wrong route costs a delay, not harm.
+First-pass sorting of a shared inbox where a wrong route costs a delay and can be undone, after
+retraining on your own labelled messages. It is also a worked example of measuring a text
+classifier that is allowed to say "I don't know".
 
-## Not intended for
+## Do not use it for
 
-- Use on real student or customer messages **as shipped**. The model has only seen synthetic
-  messages and seven intents of an imagined student-affairs desk.
-- Decisions that affect someone's rights, money, grades or access without a person in the loop.
-- Detecting urgent, distressed or abusive messages. It has no such class, and a message of that
-  kind may be routed to an ordinary unit with high confidence.
-- Languages other than Turkish, long documents, or multi-turn conversations.
+- Real messages as shipped. The model has only seen synthetic ones.
+- Decisions about someone's rights, money, grades or access with no person involved.
+- Spotting urgent, distressed or abusive messages. There is no class for them, and such a
+  message can be routed like any other.
+- Other languages, long documents, or conversations.
 
-## Evaluation data
+## Results on the blind test
 
-- 294 held-out in-scope messages written separately from the training pool in a different
-  phrasing style; 98 are deliberately mixed-intent.
-- 75 out-of-scope messages (the test half of the out-of-scope set).
-- Both are synthetic.
+280 in-scope and 80 out-of-scope messages. Source: `reports/metrics.json`; intervals are 95%
+percentile bootstrap with 2,000 resamples.
 
-## Metrics
+| | Value | 95% interval |
+|---|---:|---|
+| Macro-F1, forced choice | 0.964 | 0.939 – 0.984 |
+| Accuracy, forced choice | 0.964 | 0.939 – 0.982 |
+| In-scope messages answered automatically | 0.864 | 0.822 – 0.904 |
+| Accuracy on those | 0.988 | 0.972 – 1.000 |
+| Out-of-scope messages left for a person | 0.900 | 0.829 – 0.960 |
+| Wrong among all automatic answers | 0.044 | 0.020 – 0.070 |
+| Out-of-scope AUROC | 0.970 | |
+| Expected calibration error | 0.137 | |
 
-All from `reports/metrics.json`, produced by `message-router evaluate`. Intervals are 95%
-percentile bootstrap, 2000 resamples, seed 42.
+| Style | Messages | Accuracy |
+|---|---:|---:|
+| Plain request | 84 | 0.976 |
+| Describes a situation, no keyword | 70 | 0.971 |
+| Typos, slang, no diacritics | 56 | 1.000 |
+| Long, several sentences | 35 | 0.971 |
+| Mentions two topics | 35 | 0.857 |
 
-| Forced choice | Value | 95% CI |
-|---|---|---|
-| Accuracy | 0.779 | 0.731 - 0.827 |
-| Macro-F1 | 0.776 | 0.726 - 0.822 |
-| Accuracy, plain messages | 0.821 | 0.765 - 0.872 |
-| Accuracy, mixed-intent messages | 0.694 | 0.602 - 0.776 |
-| Expected calibration error | 0.105 | |
+On the development split, which is written in a harder style, cross-fitted macro-F1 is 0.859 and
+in-scope coverage 0.708. Expect a new inbox to land somewhere between the two or below.
 
-| With abstention (threshold 0.545) | Value | 95% CI |
-|---|---|---|
-| In-scope coverage | 0.755 | 0.708 - 0.803 |
-| Accuracy on answered in-scope messages | 0.842 | 0.794 - 0.887 |
-| Out-of-scope messages sent to a person | 0.707 | 0.600 - 0.800 |
-| Wrong among automatic answers, in-scope + out-of-scope | 0.234 | 0.182 - 0.289 |
+## Results on real text
 
-| Class | Precision | Recall | F1 |
-|---|---|---|---|
-| course_registration | 0.732 | 0.976 | 0.837 |
-| document_request | 0.762 | 0.762 | 0.762 |
-| exams | 0.804 | 0.881 | 0.841 |
-| fees_scholarships | 0.806 | 0.690 | 0.744 |
-| graduation | 0.806 | 0.690 | 0.744 |
-| internship | 0.900 | 0.643 | 0.750 |
-| it_access | 0.708 | 0.810 | 0.756 |
+The same pipeline trained on MASSIVE tr-TR (11,514 training messages, 60 intents) reaches 84.2%
+test accuracy (82.9 – 85.5) and macro-F1 0.823. With a threshold from its dev split it answers
+74.2% of the test messages at 95.2% accuracy. MASSIVE utterances were localised by paid human
+translators. Source: `reports/massive.json`.
 
-For comparison, 5-fold cross-validation on the training pool gives macro-F1 0.956 ± 0.011. The
-difference between that and the test score is the effect of phrasing the model has not seen.
+## Known failure modes
 
-Out-of-scope messages sent to a person, by subcategory (test half): campus_life 11/15,
-chitchat 9/10, complaint 2/8, everyday 9/12, foreign 4/5, homework 6/10, noise 5/8,
-prospective 7/7.
+1. Two topics in one message: the stronger keyword wins, not the actual request.
+2. One word seen mostly in one class can decide alone (*destek* means finance to this model).
+3. Confidence is lower than accuracy on the blind test, so some correct answers go to a person.
+4. 10% of out-of-scope messages still get a unit, mostly requests that sound administrative.
+5. The explanation lists parts of the linear score before calibration, not of the probability.
 
-## Limitations and known failure modes
+## Privacy and safety
 
-1. **Synthetic data only.** No claim is made about accuracy on real messages.
-2. **Mixed-intent messages.** The model follows the most distinctive keyword; when the unit
-   that must act is the other topic, it is wrong, often confidently.
-3. **Paraphrase.** Requests that avoid the usual keyword ("işyeri uygulaması" for "staj",
-   "okulu bitirdim" for "mezuniyet") are frequently missed. Internship recall is 0.64.
-4. **Out-of-scope messages.** 29% of out-of-scope test messages pass the threshold. Complaints
-   are the worst subcategory (2 of 8 rejected); many are routed to IT because they share
-   "not working" vocabulary.
-5. **Threshold transfer.** The threshold met its 5% target on validation data and missed it
-   on the test set (15.8% wrong among answered in-scope messages). It must be re-chosen on data
-   from the real inbox before any use.
-6. **Calibration.** The expected calibration error is about 0.1; treat confidence as a ranking
-   signal.
-7. **Explanations** describe the linear score before calibration and list word pieces, which
-   can be hard to read for character n-grams.
+- The dataset holds no personal data. A real deployment processes personal messages and needs a
+  legal basis, retention rules and access control, none of which is implemented here.
+- Message text is not logged or stored, unless `MESSAGE_ROUTER_FEEDBACK_FILE` is set; then
+  corrected messages are written to that file.
+- Artefacts are joblib pickles. Load only ones you built.
+- There is no authentication on the API. Do not expose it to the internet as it is.
 
-## Ethical and privacy notes
+## Not tested
 
-- The dataset contains no personal data. A real deployment would process personal messages and
-  needs a legal basis, retention rules and access control; none of that is implemented here.
-- The service does not log or store message text.
-- The artefact is a pickle (joblib). Only load artefacts you built yourself.
-- Automatic routing can hide messages in the wrong queue. A deployment should give every unit a
-  one-click "not ours" action that returns the message to human review.
-
-## How to reproduce
-
-```bash
-pip install -e ".[dev]"
-make all          # or: python scripts/run_all.py
-```
-
-## Not yet verified
-
-- A transformer baseline (`notebooks/colab_transformer_baseline.ipynb`) has not been run.
-- No evaluation on real messages, no user study, no load or latency measurement.
+The Turkish BERT notebook has not been run. There has been no evaluation on a real shared inbox,
+no user study and no load test.

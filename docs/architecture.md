@@ -1,109 +1,87 @@
 # Architecture
 
-## Serving path
+## Answering a message
 
 ```mermaid
 flowchart TD
-    client["Client<br/>(web UI, curl, CLI)"] -->|"POST /route {text}"| api["FastAPI app<br/>message_router.api"]
-    api --> guard{"any letter<br/>or digit?"}
-    guard -- no --> human["decision: human_review<br/>label: null"]
-    guard -- yes --> norm["text.normalize<br/>Turkish lowercase, whitespace"]
-    norm --> word["Word branch<br/>tokenise, Snowball stem, fold diacritics<br/>TF-IDF unigrams + bigrams"]
-    norm --> char["Character branch<br/>fold diacritics<br/>TF-IDF char n-grams 2-5 (char_wb)"]
-    word --> union["FeatureUnion (sparse)"]
-    char --> union
-    union --> svm["LinearSVC x5 folds<br/>sigmoid calibration (CalibratedClassifierCV)"]
-    svm --> proba["class probabilities"]
-    proba --> decide{"max probability<br/>>= threshold?"}
-    decide -- yes --> auto["decision: auto<br/>unit of the top intent"]
-    decide -- no --> human2["decision: human_review<br/>best guess attached"]
-    svm --> explain["explain(): tf-idf value x mean coefficient<br/>top features for the top intent"]
-    auto --> resp["JSON response"]
-    human2 --> resp
-    human --> resp
-    explain --> resp
+    client["Web page, curl, CLI"] -->|"POST /route or /route/batch"| api["message_router.api"]
+    api --> guard{"any letter or digit?"}
+    guard -- no --> none["human_review<br/>reason: no_text"]
+    guard -- yes --> word["stem words, fold<br/>TF-IDF 1-2 grams"]
+    guard -- yes --> char["fold<br/>TF-IDF char 2-5 grams"]
+    word --> svm["5 calibrated linear SVMs,<br/>averaged"]
+    char --> svm
+    svm --> top{"most likely class<br/>is out_of_scope?"}
+    top -- yes --> oos["human_review<br/>reason: out_of_scope"]
+    top -- no --> thr{"confidence ≥ threshold?"}
+    thr -- no --> low["human_review + best guess<br/>reason: low_confidence"]
+    thr -- yes --> auto["auto: unit, confidence,<br/>top features"]
 ```
 
-The model artefact (`models/router.joblib`) holds the fitted scikit-learn pipeline, the
-configuration, the threshold and training metadata. It is loaded once when the service starts.
-If the file is missing the service still starts, `/health` reports `model_loaded: false` and
-`/route` answers 503.
+The model file `models/router.joblib` holds the pipeline, its configuration, the threshold and
+training metadata, and is loaded once at start-up. Without it the service still starts, `/health`
+says `model_loaded: false` and `/route` returns 503.
 
-## Training and evaluation path
+## Building the model
 
 ```mermaid
 flowchart LR
-    raw["data/raw/*.txt<br/>hand-written messages"] --> build["scripts/build_dataset.py<br/>CSV + near-duplicate report"]
-    build --> train[("train.csv<br/>778")]
-    build --> test[("test.csv<br/>294, separately written")]
-    build --> oos[("out_of_scope.csv<br/>75 val + 75 test")]
-    train --> abl["message-router ablation<br/>20 variants x 5-fold CV"]
-    abl --> sel["reports/ablation.json<br/>selected config"]
-    sel --> fit["message-router train<br/>fit on all 778"]
-    train --> fit
-    train --> oof["5-fold out-of-fold<br/>probabilities"]
-    oos -- "val half" --> thr["select_threshold<br/>risk <= 5% on validation"]
-    oof --> thr
-    fit --> model[("models/router.joblib")]
-    thr --> model
-    model --> eval["message-router evaluate<br/>run once"]
-    test --> eval
-    oos -- "test half" --> eval
-    eval --> rep["reports/<br/>metrics.json, classification_report.md,<br/>error_analysis.md, figures/"]
+    raw["data/raw/"] --> build["build_dataset.py<br/>drops near-duplicates"]
+    build --> train[(train 1,652)]
+    build --> dev[(dev 441)]
+    build --> test[(blind test 360)]
+    train --> abl["ablation<br/>20 variants"]
+    dev --> abl
+    abl --> cfg["selected config"]
+    train --> cf["cross-fit:<br/>score dev without<br/>training on it"]
+    dev --> cf
+    cfg --> cf
+    cf --> t["threshold with<br/>≤ 5% wrong"]
+    cfg --> fit["fit on train + dev"]
+    t --> model[("router.joblib")]
+    fit --> model
+    model --> ev["evaluate"]
+    test --> ev
+    ev --> rep["reports/"]
 ```
 
-## Modules
-
-| Module | Responsibility |
+| Module | Does |
 |---|---|
-| `text.py` | `tr_lower`, `fold_diacritics`, `normalize`, `tokenize`, `stem` (none / prefix5 / snowball), picklable `Preprocessor` and `StemTokenizer` |
-| `labels.py` | The seven intents and the unit each maps to |
-| `data.py` | CSV loading with column and label validation |
-| `model.py` | `ModelConfig`, `build_pipeline`, `RouterModel` (train, route, explain, save, load) |
-| `abstention.py` | `selective_point`, `risk_coverage_curve`, `select_threshold`, AURC |
-| `metrics.py` | macro-F1, accuracy, expected calibration error, percentile bootstrap |
-| `experiments.py` | `run_ablation`, `train_router`, `evaluate_router` and the report writers |
-| `plots.py` | Figures built from the report JSON files |
-| `api.py` | FastAPI app factory, request/response schemas, UI route |
-| `cli.py` | `message-router` command |
+| `text.py` | Turkish casing, folding, tokenising, stemming |
+| `labels.py` | the intents and their units |
+| `data.py` | loads and validates splits and the corrections file |
+| `model.py` | `RouterModel`: train, route, explain, save, load |
+| `abstention.py`, `metrics.py` | risk and coverage, threshold choice, bootstrap, calibration error |
+| `experiments.py`, `plots.py` | ablation, training, evaluation, figures |
+| `api.py`, `cli.py`, `static/` | service, command line, web page |
 
-## Design decisions
+## Decisions
 
-**Why a linear model.** The dataset has 778 training messages. A sparse linear model trains in
-seconds, can be explained feature by feature, and is the baseline any heavier model has to
-beat. The transformer comparison is prepared (see the notebook) but not yet run.
+**A linear model.** It trains in under a minute without a GPU, explains itself feature by
+feature, and on MASSIVE it is within three points of fine-tuned transformers. On this dataset
+the training data was the limit, not the model.
 
-**Why two feature branches.** Stemming gives readable features ("transkript", "staj") and
-handles regular suffixes; character n-grams survive typos, missing diacritics and stem changes
-such as kayıt / kaydı that defeat both the five-letter prefix and the stemmer. The ablation
-shows the union is marginally the best, though not significantly better than character n-grams
-alone.
+**An out-of-scope class and a threshold.** They catch different things. The class recognises
+messages that look like the off-topic ones it was shown; the threshold catches messages between
+two units.
 
-**Why fold after stemming.** The Snowball stemmer's suffix rules depend on Turkish vowels, so
-the word branch stems first and folds second. The character branch folds first.
+**The threshold comes from cross-fitting.** The final model is fitted on training and
+development data together. To choose the threshold on development messages honestly, each one is
+scored by a model that did not train on it.
 
-**Why calibration.** A linear SVM outputs margins, not probabilities. Sigmoid calibration with
-five internal folds turns them into probabilities that a threshold can be applied to. The
-expected calibration error on the test set is 0.105, so the probabilities are usable for
-ranking but should not be read as exact.
+**Stem first, fold second.** The Snowball rules depend on Turkish vowels, so words are stemmed
+before diacritics are folded.
 
-**Why the threshold comes from out-of-fold predictions.** Using 5-fold out-of-fold predictions
-as validation data means no training message is lost to a validation split. The cost, measured
-on the test set, is that validation data share the training style and the threshold is
-optimistic for new phrasing.
+**Corrections are opt-in.** They contain message text, so nothing is written unless the operator
+sets `MESSAGE_ROUTER_FEEDBACK_FILE`.
 
-**Explanations.** `explain()` multiplies each active TF-IDF feature by the mean coefficient of
-the five calibrated SVMs for the chosen class. That is an exact decomposition of the averaged
-linear score before calibration, not of the final probability.
+## When something is wrong
 
-**What is not logged.** The service does not write message text to logs or disk.
-
-## Failure handling
-
-| Situation | Behaviour |
+| Situation | What happens |
 |---|---|
-| Empty text, over 1000 characters, wrong type | 422 from request validation |
-| Text with no letter or digit (`"."`, `"???"`) | `human_review`, label `null`, confidence 0 |
-| Confidence below the threshold | `human_review` with the best guess and probabilities |
-| Model artefact missing | service starts; `/health` says so; `/route` returns 503 |
-| Out-of-scope message with high confidence | **not caught**; see Limitations in the README |
+| Empty text, more than 1,000 characters, wrong type | 422 |
+| More than 200 messages in a batch | 422 |
+| `"???"` | `human_review`, no label |
+| Model file missing | service runs, `/route` returns 503 |
+| Corrections switched off | `/feedback` returns an error saying how to turn it on |
+| Off-topic message that sounds administrative | may be routed; see the README's failure list |

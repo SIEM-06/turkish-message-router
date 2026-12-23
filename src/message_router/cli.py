@@ -32,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_ablation = sub.add_parser("ablation", help="cross-validate all preprocessing/model variants")
+    p_ablation = sub.add_parser("ablation", help="compare all model and data variants")
     p_ablation.add_argument("--data-dir", type=Path, default=Path("data"))
     p_ablation.add_argument("--reports-dir", type=Path, default=Path("reports"))
     p_ablation.add_argument("--jobs", type=int, default=-1, help="parallel workers")
@@ -56,7 +56,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--target-risk",
         type=float,
         default=0.05,
-        help="largest share of wrong automatic answers tolerated on validation data",
+        help="largest share of wrong automatic answers tolerated on the dev split",
+    )
+    p_train.add_argument(
+        "--feedback", type=Path, default=None, help="JSON lines of corrections from the service"
     )
     p_train.add_argument("--no-report", action="store_true", help="do not write training.json")
 
@@ -65,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_predict.add_argument("text", nargs="+", help="message(s) to route")
     p_predict.add_argument("--json", action="store_true", help="print the full JSON result")
 
-    p_eval = sub.add_parser("evaluate", help="score the saved model on the held-out test data")
+    p_eval = sub.add_parser("evaluate", help="score the saved model on the blind test split")
     _add_common(p_eval, data=True)
     p_eval.add_argument("--no-figures", action="store_true", help="skip matplotlib figures")
 
@@ -82,14 +85,15 @@ def _cmd_ablation(args: argparse.Namespace) -> int:
     result = run_ablation(args.data_dir, args.reports_dir, n_jobs=args.jobs)
     for row in result["results"]:
         print(
-            f"{row['name']:<28} CV macro-F1 {row['cv_macro_f1_mean']:.3f} "
-            f"± {row['cv_macro_f1_std']:.3f}"
+            f"{row['name']:<28} 8-class F1 {row['selection_f1']:.3f}  "
+            f"intents F1 {row['macro_f1']:.3f}  OOS AUROC {row['out_of_scope_auroc']:.3f}"
         )
     print(f"selected: {result['selected_name']}")
     return 0
 
 
 def _cmd_train(args: argparse.Namespace) -> int:
+    from message_router.data import load_feedback
     from message_router.experiments import config_from_ablation, train_router
     from message_router.model import ModelConfig
 
@@ -103,12 +107,14 @@ def _cmd_train(args: argparse.Namespace) -> int:
             classifier=args.classifier or default.classifier,
         )
     reports_dir = None if args.no_report else args.reports_dir
-    model = train_router(args.data_dir, args.model, reports_dir, config, args.target_risk)
-    validation = model.metadata["threshold_selection"]["validation"]
+    feedback = load_feedback(args.feedback) if args.feedback else None
+    model = train_router(args.data_dir, args.model, reports_dir, config, args.target_risk, feedback)
+    dev = model.metadata["threshold_selection"]["dev"]
     print(f"trained {config.name} on {model.metadata['n_train']} messages -> {args.model}")
     print(
         f"threshold {model.threshold:.3f} "
-        f"(validation: coverage {validation['coverage']:.3f}, risk {validation['risk']:.3f})"
+        f"(dev: {dev['in_scope_coverage']:.0%} of in-scope messages automatic, "
+        f"{dev['risk']:.1%} of automatic answers wrong)"
     )
     return 0
 
@@ -123,10 +129,11 @@ def _cmd_predict(args: argparse.Namespace) -> int:
             print(json.dumps(result, ensure_ascii=False, indent=2))
             continue
         target = result["unit"] if result["decision"] == AUTO else "HUMAN REVIEW"
+        why = f", {result['reason']}" if result["reason"] else ""
         print(f"{text!r}")
         print(
             f"  -> {target}  (best guess: {result['label']}, "
-            f"confidence {result['confidence']:.2f}, threshold {result['threshold']:.2f})"
+            f"confidence {result['confidence']:.2f}, threshold {result['threshold']:.2f}{why})"
         )
         features = ", ".join(
             f"{f['feature']} {f['weight']:+.2f}" for f in result["top_features"][:6]
@@ -149,17 +156,16 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
         else:
             make_figures(args.reports_dir)
     fc, ab = metrics["forced_choice"], metrics["with_abstention"]
-    print(f"test messages: {metrics['n_test']} in scope, {metrics['n_out_of_scope_test']} out")
-    print(
-        f"forced choice: accuracy {fc['accuracy']:.3f} "
-        f"[{fc['accuracy_ci'][0]:.3f}, {fc['accuracy_ci'][1]:.3f}], "
-        f"macro-F1 {fc['macro_f1']:.3f} [{fc['macro_f1_ci'][0]:.3f}, {fc['macro_f1_ci'][1]:.3f}]"
-    )
-    print(
-        f"with abstention at {metrics['threshold']:.3f}: coverage {ab['in_scope_coverage']:.3f}, "
-        f"accuracy on answered {ab['in_scope_selective_accuracy']:.3f}, "
-        f"out-of-scope sent to human {ab['out_of_scope_rejection_rate']:.3f}"
-    )
+
+    def show(name: str, m: dict) -> None:
+        print(f"{name:<44} {m['value']:.3f}  [{m['ci'][0]:.3f}, {m['ci'][1]:.3f}]")
+
+    print(f"{metrics['n_in_scope']} in-scope and {metrics['n_out_of_scope']} other messages")
+    show("macro-F1, forced choice", fc["macro_f1"])
+    show("in-scope answered automatically", ab["in_scope_coverage"])
+    show("accuracy on those", ab["accuracy_on_answered"])
+    show("out-of-scope sent to a person", ab["out_of_scope_sent_to_human"])
+    show("wrong among all automatic answers", ab["wrong_among_automatic"])
     print(f"reports written to {args.reports_dir}/")
     return 0
 

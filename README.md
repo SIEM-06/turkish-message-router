@@ -1,229 +1,178 @@
 # turkish-message-router
 
-Routes short Turkish messages to the unit that should handle them, and hands the message to a
-person when the model is not confident enough.
+Reads short Turkish messages, sends each one to the unit that has to act on it, and leaves the
+ones it should not decide for a person.
 
-The running example is a university student-affairs desk with seven kinds of request
-(documents, course registration, exams, fees and scholarships, internships, IT access,
-graduation). The same code works for any organisation that can supply labelled messages.
+[![CI](https://github.com/SIEM-06/turkish-message-router/actions/workflows/ci.yml/badge.svg)](https://github.com/SIEM-06/turkish-message-router/actions/workflows/ci.yml)
 
-![Web UI: a message routed automatically, with confidence and the evidence behind it](docs/img/ui_auto.png)
+![Fourteen messages sorted into seven units, four of them left for a person](docs/img/inbox.png)
 
-## Try it in 30 seconds
+The example is a university student-affairs desk with seven kinds of request: documents, course
+registration, exams, fees and scholarships, internships, IT access, graduation. Nothing in the
+code is specific to universities. Give it labelled messages from another shared inbox and
+retrain.
+
+## How well it works
+
+Measured on a blind test: 360 messages written by a separate agent that never saw the training
+data or the model, and scored after every choice had been made.
+
+| | v0.1 | **v0.2** | 95% interval |
+|---|---:|---:|---|
+| Macro-F1 over the seven intents | 0.857 | **0.964** | 0.939 – 0.984 |
+| Requests answered automatically | 79.6% | **86.4%** | 82.2 – 90.4 |
+| Correct among those | 93.3% | **98.8%** | 97.2 – 100 |
+| Messages for none of the units, left for a person | 53.8% | **90.0%** | 82.9 – 96.0 |
+| Wrong among everything answered automatically | 20.0% | **4.4%** | 2.0 – 7.0 |
+
+The router is allowed to be wrong in 5% of its automatic answers. That limit is set on
+development data, and it held on the blind test.
+
+All of these messages are synthetic. To check the method on text written by people, the same
+pipeline is also trained on the Turkish part of [MASSIVE](https://github.com/alexa/massive), a
+public dataset of assistant commands with 60 intents and official splits:
+
+| MASSIVE tr-TR, 2,974 test messages | Intent accuracy |
+|---|---:|
+| This router (linear model, trains on a CPU in minutes) | **84.2%** (82.9 – 85.5) |
+| Whole-word baseline, same classifier | 79.6% |
+| XLM-R Base, fine-tuned ([paper](https://arxiv.org/abs/2204.08582), Table 8) | 86.3% |
+| mT5 Base encoder, fine-tuned (same table) | 87.1% |
+
+A sparse linear model lands two to three points behind fine-tuned multilingual transformers.
+With abstention it answers 74% of the MASSIVE test messages at 95.2% accuracy.
+
+## Try it
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-message-router train --from-ablation reports/ablation.json   # under a minute on a 4-core CPU
-message-router predict "ogrenci belgesi lazim acil" "Yarın hava nasıl olacak?"
-message-router serve                                          # http://127.0.0.1:8000
+python -m venv .venv && source .venv/bin/activate      # Python 3.12 or newer
+pip install -e .
+message-router train --from-ablation reports/ablation.json
+message-router serve                                   # http://127.0.0.1:8000
 ```
 
-Real output of the `predict` line above:
+or with Docker, which trains the model while building:
+
+```bash
+docker build -t message-router . && docker run --rm -p 8000:8000 message-router
+```
+
+From the command line:
 
 ```text
+$ message-router predict "ogrenci belgesi lazim acil" "Sınıflar çok soğuk, kalorifer yanmıyor."
 'ogrenci belgesi lazim acil'
-  -> Documents desk  (best guess: document_request, confidence 0.97, threshold 0.54)
-  why: ogrenci␣belges +0.28, belges +0.13, ogrenci +0.11, laz +0.07, ␣belg +0.06, belg +0.06
-'Yarın hava nasıl olacak?'
-  -> HUMAN REVIEW  (best guess: exams, confidence 0.37, threshold 0.54)
-  why: av +0.08, na +0.04, nasil -0.03, ava␣ +0.02, va␣ +0.02, ava +0.02
+  -> Documents desk  (best guess: document_request, confidence 0.98, threshold 0.64)
+  why: ogrenci␣belges +0.30, belges +0.13, ogrenci +0.13, elg +0.05, elge +0.05, lge +0.05
+'Sınıflar çok soğuk, kalorifer yanmıyor.'
+  -> HUMAN REVIEW  (best guess: document_request, confidence 0.01, threshold 0.64, out_of_scope)
+  why: sinif +0.03, sini +0.02, ok +0.02, ini +0.02, lar␣ -0.01, miyo -0.01
 ```
 
-And the API (response shortened, `probabilities` and three more features removed):
+Over HTTP (interactive docs at `/docs`):
 
 ```bash
-curl -s -X POST localhost:8000/route -H 'Content-Type: application/json' \
+curl -s localhost:8000/route -H 'Content-Type: application/json' \
      -d '{"text":"transkriptimi ingilizce olarak nereden alabilirim"}'
 ```
 
 ```json
-{"label": "document_request", "label_title": "Document request", "label_title_tr": "Belge talebi",
- "unit": "Documents desk", "confidence": 0.9601, "decision": "auto", "threshold": 0.5449,
- "top_features": [{"feature": "transkript", "kind": "word", "weight": 0.2275},
-                  {"feature": "alabilir", "kind": "word", "weight": 0.0872},
-                  {"feature": "ingiliz", "kind": "word", "weight": 0.0603}]}
+{"label": "document_request", "unit": "Documents desk", "confidence": 0.9744,
+ "decision": "auto", "threshold": 0.6436, "...": "probabilities and top_features omitted"}
 ```
 
-## What problem it solves
+`POST /route/batch` takes up to 200 messages at once and is what the web page uses.
 
-A shared inbox gets free-text messages that belong to different units. Reading and forwarding
-them by hand is slow; forwarding them automatically to the wrong unit is worse. So the router
-has two jobs: pick a unit, and recognise when it should not pick one. Every answer comes with a
-calibrated confidence, an `auto` / `human_review` decision, and the text features that drove it.
-
-Turkish makes the text side harder than it looks:
-
-| Issue | Example | What the code does |
-|---|---|---|
-| Dotted / dotless I | `"ISPARTA".lower()` is `"isparta"` in Python, but Turkish needs `"ısparta"` | `tr_lower` applies Turkish casing |
-| Suffix chains | `sınav`, `sınavım`, `sınavına`, `sınavlardan` | Snowball Turkish stemmer and character n-grams |
-| The stem itself changes | `kayıt` becomes `kaydımı`; "first five letters" gives `kayıt` vs `kaydı` | character n-grams still overlap |
-| Missing diacritics | people type `ogrenci belgesi` for `öğrenci belgesi` | optional diacritic folding maps both to one form |
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-    M[Message] --> N["Normalise<br/>Turkish lowercase,<br/>fold diacritics"]
-    N --> W["Snowball stems<br/>TF-IDF 1-2 grams"]
-    N --> C["Character n-grams<br/>TF-IDF 2-5, word-bounded"]
-    W --> S["Linear SVM<br/>+ sigmoid calibration"]
+    M[Message] --> N["Turkish lowercase<br/>fold ç ğ ı ö ş ü"]
+    N --> W["Snowball stems<br/>1-2 word TF-IDF"]
+    N --> C["2-5 character<br/>TF-IDF"]
+    W --> S["Linear SVM,<br/>calibrated"]
     C --> S
-    S --> P{"confidence >=<br/>threshold?"}
-    P -- yes --> A["auto: route to unit<br/>+ top features"]
-    P -- no --> H["human_review queue<br/>+ best guess"]
+    S --> O{"out of<br/>scope?"}
+    O -- yes --> H["for a person"]
+    O -- no --> P{"confidence ≥<br/>threshold?"}
+    P -- yes --> A["unit + reasons"]
+    P -- no --> H
 ```
 
-More detail, including the training and evaluation flow: [docs/architecture.md](docs/architecture.md).
+Turkish is why there are two feature branches:
 
-## Results
-
-All numbers below are produced by `make all` and stored under [`reports/`](reports/).
-The test set was written separately from the training messages, in a different phrasing style
-(see [docs/DATA.md](docs/DATA.md)); 98 of its 294 messages deliberately mix two topics.
-
-**Headline: cross-validation says 0.96, separately written messages say 0.78.** I report both
-because the gap is the most useful thing this project measured.
-
-| Selected model (`snowball+char`, folded, linear SVM) | Value | Uncertainty |
+| Problem | Example | Answer |
 |---|---|---|
-| 5-fold CV macro-F1, training pool (778 messages) | 0.956 | ± 0.011 over folds |
-| Test accuracy (294 messages) | 0.779 | 95% CI 0.731 - 0.827 |
-| Test macro-F1 | 0.776 | 95% CI 0.726 - 0.822 |
-| Test accuracy, plain messages (196) | 0.821 | 95% CI 0.765 - 0.872 |
-| Test accuracy, mixed-intent messages (98) | 0.694 | 95% CI 0.602 - 0.776 |
-| Turkish BERT (`dbmdz/bert-base-turkish-cased`) on the same split | pending | notebook not run yet, see Status |
+| Dotted and dotless i | `"ISPARTA".lower()` gives `isparta`; Turkish needs `ısparta` | own casing function |
+| Long suffix chains | `sınav`, `sınavım`, `sınavına`, `sınavlardan` | stemmer |
+| The stem changes too | `kayıt` becomes `kaydımı` | character n-grams still overlap |
+| People skip diacritics | `ogrenci belgesi` | fold both spellings to one |
 
-Confidence intervals are percentile bootstrap with 2000 resamples
-([reports/metrics.json](reports/metrics.json), [reports/classification_report.md](reports/classification_report.md)).
+### What made the difference between v0.1 and v0.2
 
-### Preprocessing ablation (5-fold CV macro-F1, best classifier per row)
+The model did not change. The training data did.
 
-| Features | Without folding | With diacritic folding |
-|---|---|---|
-| Whole words | 0.850 | 0.867 |
-| First five letters (the original trick) | 0.926 | 0.937 |
-| Snowball Turkish stemmer | 0.933 | 0.944 |
-| Character n-grams | 0.942 | 0.955 |
-| Stems + character n-grams | 0.947 | **0.956** |
+![Effect of training data and of model variants](reports/figures/ablation.png)
 
-Folding diacritics helped every one of the ten pairs: +0.010 macro-F1 on average in
-cross-validation and +0.032 on the test set. The top five of the twenty variants are within one
-standard deviation of the winner, so the ranking among them is not significant. Full table:
-[reports/ablation.md](reports/ablation.md).
+- v0.1 had only seen messages that name the service ("öğrenci belgesi istiyorum"). It failed on
+  messages that describe a situation ("ev sahibi okuduğumu kanıtlayan bir kağıt istiyor"): 60%
+  correct on the blind test. Adding 700 situation messages brought that to 97%.
+- v0.1 relied on low confidence to spot messages for nobody. Giving the model an explicit
+  "none of these" class raised that AUROC from 0.73 to 0.97.
+- Bigger ensembles and extra features stayed inside the noise on development data, so they were
+  left out. The twenty variants tried are in [reports/ablation.md](reports/ablation.md).
 
-![Ablation](reports/figures/ablation.png)
+### Learning from corrections
 
-### Abstention: knowing when not to answer
+Each message in the web page has a "Wrong unit?" control. Start the server with
+`MESSAGE_ROUTER_FEEDBACK_FILE=data/feedback.csv` and corrections are appended to that file;
+`message-router train --feedback data/feedback.csv` includes them in the next model. It is off
+by default because it stores message text.
 
-The threshold (0.545) was chosen on validation data only: the lowest confidence at which at
-most 5% of automatically answered validation messages were wrong. Validation data are
-out-of-fold predictions for the training pool plus half of the out-of-scope set.
+## Where it still fails
 
-| At the chosen threshold | Validation | Held-out test (95% CI) |
-|---|---|---|
-| In-scope messages answered automatically | 94.0% | 75.5% (70.8 - 80.3) |
-| Accuracy on those answers | 97.8% | 84.2% (79.4 - 88.7) |
-| Out-of-scope messages sent to a person | 72.0% | 70.7% (60.0 - 80.0) |
-| Wrong among automatic answers, in-scope and out-of-scope mixed | 4.9% | 23.4% (18.2 - 28.9) |
+[reports/error_analysis.md](reports/error_analysis.md) lists every error. Ten of 280 requests
+were misrouted, three of them without a person seeing them. Eight of 80 off-topic messages got
+through.
 
-On the test set, abstention caught 30 of the 65 errors and sent 42 correct answers to a person;
-35 wrong answers were still routed automatically. The 5% limit that held on validation did not
-transfer to differently phrased messages (the last row is also inflated because out-of-scope
-messages are 9% of the validation mix and 20% of the test mix). Looking at the test curve after
-the fact, a threshold of 0.8 would have given 94.6% accuracy on 37.4% coverage and rejected
-93.3% of out-of-scope messages. I did not move the threshold, because choosing it on the test
-set would make the reported number meaningless.
+- **Two topics in one message** is the weakest slice (86% correct, 35 messages). "Staj
+  günlerimle büt haftası çakışıyor…" asks about an exam date and goes to internships.
+- **One strong word can win.** "VPN kurulumu için destek alabilir miyim?" goes to finance,
+  because *destek* mostly appeared next to scholarships.
+- **Confidence is too modest** on the blind test (calibration error 0.14). The router sends 31
+  correct answers to a person that it could have kept.
+- **Synthetic messages.** Training and blind test were written by the same family of language
+  models. A real inbox will be messier; retune the threshold on a few hundred of your own
+  messages before relying on the 5% limit.
+- One label per message, Turkish only, no detection of urgent or distressed messages.
 
-![Risk-coverage curve](reports/figures/risk_coverage.png)
+## Reproduce
 
-What a low-confidence message looks like in the UI:
-
-![Web UI: a message sent to human review](docs/img/ui_human.png)
-
-### Error analysis
-
-[reports/error_analysis.md](reports/error_analysis.md) lists all 65 misclassified test messages
-with the features that pushed the model towards the wrong class. Reading them, three patterns
-cover most of the list:
-
-1. **Two topics in one message** (30 of the 65). "dersi biraktim o dersin parasini geri
-   alabilir miyim" is a refund question, so it belongs to finance, but the model follows
-   "dersi bıraktım" to course registration with confidence 0.90.
-2. **Paraphrase without the keyword.** "Okulu bitirdim, asıl belgem çıkana kadar işe
-   sunabileceğim bir kağıt veriyor musunuz" never says "mezuniyet" or "diploma" and is routed to
-   the documents desk. Internship recall is the lowest of all classes (0.64) because the training
-   messages nearly always say "staj" and the test messages often say "işyeri uygulaması".
-3. **A generic "something is broken" vocabulary** ("hata", "sistem", "giremiyorum") pulls
-   messages towards IT. The same effect sends out-of-scope complaints ("Sınıflar çok soğuk,
-   kalorifer yanmıyor.") to IT with confidence 0.86.
-
-![Confusion matrix](reports/figures/confusion_matrix.png)
-
-## What makes it more than a notebook
-
-- An installable package with a CLI (`train`, `predict`, `evaluate`, `ablation`, `serve`), a
-  FastAPI service (`/health`, `/route`, `/intents`) and a one-page web UI served by the API.
-- One command (`make all`, or `python scripts/run_all.py` without make) rebuilds the dataset
-  CSVs, runs the ablation, trains, evaluates and regenerates every file under `reports/`.
-  Run from a fresh clone, it reproduced the committed metrics exactly.
-- The test set is never used for a decision: the model variant is chosen by cross-validation and
-  the threshold on validation data.
-- 63 tests (text handling, abstention maths, model, API, CLI) that run offline on a small
-  fixture dataset, ruff, and a GitHub Actions workflow.
-- A [model card](docs/MODEL_CARD.md), a [data sheet](docs/DATA.md), [slides](docs/slides/slides.pdf)
-  and a Colab notebook for the transformer comparison.
-
-## Limitations
-
-- **Synthetic data.** All 1,222 messages were written for this project; none comes from a real
-  inbox. The numbers describe how the method behaves on this dataset, not how it would behave in
-  production.
-- About one in four differently phrased messages is misrouted in forced-choice mode.
-- Out-of-scope detection is weak: 29% of out-of-scope test messages were answered
-  automatically. The model was never shown out-of-scope examples during training, by design,
-  and maximum probability alone is a poor novelty signal.
-- The threshold was tuned on validation data that resembles the training data and was too
-  optimistic on the test set.
-- A linear model over stems and character pieces cannot tell which of two topics is the request.
-- One label per message; Turkish only; seven intents.
-
-## Status / what is and isn't verified
-
-| Item | Status |
-|---|---|
-| `pip install -e ".[dev]"`, `ruff check .`, `pytest -q` (63 tests) | run, passing (Python 3.13, Linux) |
-| `make all` from a fresh clone | run; metrics identical to the committed reports |
-| API and web UI | started locally, `/health`, `/route` and `/` exercised; screenshots in `docs/img/` are real |
-| Turkish BERT comparison | **not run.** Hugging Face was unreachable from the build environment. [`notebooks/colab_transformer_baseline.ipynb`](notebooks/colab_transformer_baseline.ipynb) was syntax-checked only; no number from it appears anywhere |
-| Docker image | **Dockerfile not built in CI-less environment** (no Docker daemon available); it may need fixes on first build |
-| GitHub Actions workflow | written, never executed (the repository had not been pushed when this was written); the action versions (`checkout@v4`, `setup-python@v5`) could not be checked against the latest releases |
-| Python 3.11 / 3.12, Windows, macOS | not tested |
-| Real messages | never evaluated |
-
-## Repository layout
-
-```text
-src/message_router/   text.py (Turkish normalisation, stemming), model.py, abstention.py,
-                      metrics.py, experiments.py, plots.py, api.py, cli.py, static/index.html
-app/main.py           uvicorn entry point for the demo
-scripts/              build_dataset.py, run_all.py, build_slides.py
-data/                 raw message files and the generated CSVs (synthetic, MIT)
-reports/              metrics, ablation, error analysis, figures (all generated)
-docs/                 architecture, model card, data sheet, slides, Turkish explainer
-notebooks/            Colab notebook for the Turkish BERT baseline
-tests/                pytest suite
+```bash
+pip install -e ".[dev]"
+make all        # dataset, ablation, training, evaluation; or: python scripts/run_all.py
+make massive    # MASSIVE benchmark, downloads 40 MB
+make test lint
 ```
+
+Every number above comes from a file in [`reports/`](reports/). Splits: 1,652 training, 441
+development, 360 blind test messages, no near-duplicates across them
+([docs/DATA.md](docs/DATA.md)).
+
+The Docker image and the web page are built and exercised in CI on every push.
+[`notebooks/colab_transformer_baseline.ipynb`](notebooks/colab_transformer_baseline.ipynb)
+fine-tunes a Turkish BERT on the same splits; it needs a GPU and **has not been run yet**, so no
+result is claimed for it.
+
+More: [model card](docs/MODEL_CARD.md) · [data sheet](docs/DATA.md) ·
+[architecture](docs/architecture.md) · [slides](docs/slides/slides.pdf) ·
+[Türkçe anlatım](docs/tr/ANLATIM.md)
 
 ## How this was built
 
-Started as a university course project; rebuilt from scratch as a standalone tool.
-Designed and directed by me; implemented with AI coding agents (Claude Code) orchestrated
-through my own skill library (https://github.com/SIEM-06/claude-profession-skills).
-The dataset was also written by the AI agent under my direction, which is one reason I treat
-the results as a test of the method rather than of real-world accuracy.
+Started as a university course project and rebuilt from scratch. Designed and directed by me;
+implemented with AI coding agents (Claude Code) working through my own
+[skill library](https://github.com/SIEM-06/claude-profession-skills). The messages were written
+by AI agents under my direction too.
 
-## Licence
-
-Code and data: MIT, Copyright (c) 2026 Arda Furkan Deveci. See [LICENSE](LICENSE).
+MIT licence, © 2026 Arda Furkan Deveci.

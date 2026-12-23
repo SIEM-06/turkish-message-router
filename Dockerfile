@@ -13,7 +13,7 @@ COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 RUN pip install .
 
-COPY data/train.csv data/test.csv data/out_of_scope.csv ./data/
+COPY data/train.csv data/dev.csv ./data/
 COPY reports/ablation.json ./reports/ablation.json
 RUN message-router train --from-ablation reports/ablation.json --no-report
 

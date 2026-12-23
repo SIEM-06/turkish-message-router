@@ -1,0 +1,360 @@
+document_request	plain	Öğrenci belgesi almak istiyorum, ıslak imzalı olması gerekiyor.
+document_request	plain	Transkriptimin İngilizcesini nereden temin edebilirim?
+document_request	plain	Askerlik tecil yazısı için hangi evrakları getirmem lazım?
+document_request	plain	Kimlik kartımı kaybettim, yenisini nasıl çıkartırım?
+document_request	plain	Merhabalar, onaylı ders içeriklerimin hazırlanmasını rica ediyorum.
+document_request	plain	Belgelerimi kargoyla memlekete gönderiyor musunuz, yoksa şahsen mi almam şart?
+document_request	plain	Kapalı zarfta, kaşeli iki nüsha not dökümü lazım.
+document_request	plain	Yatay geçiş yapacağım üniversite benden mühürlü ders içeriği istiyor, bunu sizden mi alacağım?
+document_request	plain	Oğlum adına öğrenci belgesi alabilir miyim, vekâlet gerekir mi?
+document_request	plain	Yeni öğrenci kartım basıldı mı acaba?
+document_request	plain	Aktif öğrenci olduğumu gösteren Almanca bir yazı verebiliyor musunuz?
+document_request	plain	Askerlik şubesine gidecek ertelemeyle ilgili evrakı bugün alma şansım var mı?
+document_request	situation	Vize görüşmem haftaya, konsolosluk burada okuduğumu ispatlamamı istedi.
+document_request	situation	Babamın emekli maaşından dolayı SGK hâlâ okuyor musun diye kâğıt soruyor.
+document_request	situation	E-devlette askerlik kısmında bakaya görünüyorum ama ben hâlâ okuyorum, şubeye bir şey göndermeniz gerekiyormuş.
+document_request	situation	Yüksek lisansa başvuracağım yer aldığım bütün dersleri ve harf notlarını resmi olarak görmek istiyor.
+document_request	situation	Cüzdanım çalındı, içinde okulun verdiği kart da vardı, turnikeden geçemiyorum artık.
+document_request	situation	Belediye indirimli abonman için okulda okuduğuma dair kaşeli bir şey istedi benden.
+document_request	situation	Kartımın üstündeki fotoğraf başkasının, soyadım da yanlış basılmış.
+document_request	situation	Erasmus'a gideceğim okul, burada gördüğüm derslerin konularını hafta hafta, imzalı şekilde istiyor.
+document_request	situation	Çalıştığım market part time göstermek için okuldan yazı getir dedi, ne getireceğim bilmiyorum.
+document_request	situation	Ev sahibi kontratı öğrenciye yapıyormuş, öğrenci olduğumu kanıtlayan resmi bir şey lazım bana.
+document_request	typo	slm ogrenci belgsi nasl alcam
+document_request	typo	hocam transkrip lazm acil, ingilzce olcak
+document_request	typo	askerlk tecil kagidi cikarmam gerekiyo nereye gelyim
+document_request	typo	ogrnci kartm kirldi yenisi icn ne yapcam
+document_request	typo	ders iceriklermi onayli istyorum kac gunde hazr olur
+document_request	typo	mrb e imzali ogrenci belgesi kabul etmdi banka, islak imzalisi olurmu
+document_request	typo	trankript almak icin dilekce lazmmi yoksa direk veriyomusunz
+document_request	typo	kimlik kartm hala gelmdi 1 ay oldu yaa
+document_request	long	Dün Bursa'dan otobüsle geldim, yol altı saat sürdü ve çok yoruldum. Neyse, asıl konu şu: konsolosluğa vermek için öğrenci belgesi ve not dökümüne ihtiyacım var. Yarın öğleden önce hazır olabilir mi?
+document_request	long	Ablam geçen sene aynı işi yaparken bayağı uğraşmıştı, o yüzden baştan sorayım dedim. Askerliğimi erteletmek için sizin şubeye yazı göndermeniz gerekiyormuş. Benim ayrıca bir form doldurmam lazım mı?
+document_request	long	İki işte birden çalışıyorum, gündüzleri kampüse uğramam çok zor oluyor. Öğrenci kimliğimi akşam saatlerinde ya da hafta sonu teslim almam mümkün mü? Olmazsa arkadaşım benim yerime alsın.
+document_request	long	Ben Kazakistan'dan geldim, burada ikinci yılım, havaya hâlâ alışamadım. Ülkemdeki bakanlık benim derslerimin içeriğini mühürlü istiyor. Bunu hangi dilde hazırlarsınız?
+document_request	long	Kızım birinci sınıfta, ilk defa evden ayrıldı, biz de merak içindeyiz tabii. Dedesinin sigortasından faydalanması için okuduğunu gösteren belge lazım oldu. Bunu biz veli olarak talep edebiliyor muyuz?
+document_request	mixed	Burs veren vakıf benden transkript istiyor, bana transkripti bugün hazırlayabilir misiniz?
+document_request	mixed	Staj yapacağım firma öğrenci belgesi istedi, firma işini hallettim, bana sadece belge lazım.
+document_request	mixed	Final haftası bittiği gibi memlekete dönüyorum, gitmeden askerlik tecil belgemi elden almak istiyorum.
+document_request	mixed	Yaz okulunu başka üniversitede okuyacağım; onlar kabul etmiş, benden sadece onaylı ders içeriği kalmış, onu verir misiniz?
+document_request	mixed	Harcımı yatırdım, orada sorun yok; şimdi öğrenci kimlik kartımı nereden teslim alıyorum?
+course_registration	plain	Ders seçimi hangi gün başlıyor?
+course_registration	plain	Kontenjanı dolan seçmeli derse eklenme imkânı var mı?
+course_registration	plain	Danışmanım ders kaydımı hâlâ onaylamadı, ne yapmalıyım?
+course_registration	plain	Bir dönem kayıt dondurmak istiyorum, süreç nasıl işliyor?
+course_registration	plain	Pazartesi şubesinden perşembe şubesine geçmek istiyorum.
+course_registration	plain	Ekle-sil haftasını kaçırdım, dersi bırakmanın başka yolu kaldı mı?
+course_registration	plain	Üstten ders alabilmem için ortalamam kaç olmalı?
+course_registration	plain	Seçtiğim iki dersin saati çakışıyor, hangisini değiştirebilirim?
+course_registration	plain	Bu dönem en fazla kaç AKTS alabiliyorum?
+course_registration	plain	Danışman hocam yurt dışındaymış, onun yerine ders onayını kim verecek?
+course_registration	plain	Sağlık sebebiyle izinli sayılmak için dilekçemi nereye vereceğim?
+course_registration	plain	Alttan kalan dersimi bu dönem almak zorunda mıyım?
+course_registration	situation	Listede istediğim ders kırmızı görünüyor, 40/40 yazıyor, tıklasam da eklemiyor.
+course_registration	situation	Bebeğim olacak, bahar döneminde okula gelemeyeceğim ama hakkım da yanmasın istiyorum.
+course_registration	situation	Hocaya üç mail attım, programımı onaylamıyor, yarın son gün.
+course_registration	situation	İşim vardiyalı, sabah grubuna gidemiyorum, akşam grubunda dersi aynı hoca veriyor.
+course_registration	situation	Yanlışlıkla ikinci sınıfın matematiğini seçmişim, onu çıkarıp doğrusunu koymam lazım.
+course_registration	situation	Dersin ilk haftasına gittim, bana göre değil, yerine başka bir şey almak istiyorum.
+course_registration	situation	Ailevi sebeplerden altı ay memlekette kalmam gerekiyor, okulla ilişiğim kesilmesin.
+course_registration	situation	Derse gidiyorum ama hoca adın listede yok dedi, meğer o dersi hiç eklememişim.
+course_registration	situation	Ön koşullu dersten kaldım, üstündeki dersi bu yüzden seçtirmiyor.
+course_registration	situation	Arkadaşımla aynı gruba düşmemişiz, beni B grubuna alabilir misiniz?
+course_registration	typo	ders secmı ne zmn bitiyo
+course_registration	typo	kontejan acilcakmi secmeli icn
+course_registration	typo	danismn onay vermyo ders kaydim kaldi oyle
+course_registration	typo	slm dersi silmek istyrum ekle sil bittimi
+course_registration	typo	kayt dondurma icn rapor sartmi hocam
+course_registration	typo	sube degistrme nasl oluo bilen varmı
+course_registration	typo	mrb alttan 3 dersm var ustten alabilrmyim
+course_registration	typo	okulu 1 donem dondurcam nereye dilekce vercem
+course_registration	long	Geçen hafta grip oldum, dört gün yataktan kalkamadım, telefonuma bile bakmadım. Bu arada ders ekleme süresi bitmiş. Mazeretle iki dersi sonradan ekletebilir miyim?
+course_registration	long	Merhaba, ben Suriyeliyim, Türkçem çok iyi değil, özür dilerim. Ders seçtim ama danışman öğretmen onay basmadı. Ben ne yapacak şimdi?
+course_registration	long	Kafede çalışıyorum, patron da vardiyayı her hafta değiştiriyor, hayat zor yani. İstatistik dersinin salı grubu bana hiç uymuyor. Cuma grubunda yer varsa beni oraya geçirebilir misiniz?
+course_registration	long	Annem rahatsızlandı, abimle nöbetleşe bakıyoruz, kafam çok dolu. Önümüzdeki dönem okula ara vermeyi düşünüyorum. Bunun için hangi tarihe kadar başvurmam gerekir?
+course_registration	long	Oda arkadaşım bütün derslerini beş dakikada seçti, ben iki saattir ekran başındayım. İstediğim üç seçmelinin de kontenjanı dolmuş. Ek kontenjan açılması için kime yazıyoruz?
+course_registration	mixed	Harcı yatırdım, orası tamam, ama danışman onayı bekliyor kaydım, onu kim çözecek?
+course_registration	mixed	Final programı çıkmadan şu dersi bırakmak istiyorum, çekilme süresi bitti mi?
+course_registration	mixed	Yazın staj yapacağım, o yüzden bu dönem ders yükümü azaltmak istiyorum; iki dersi nasıl silerim?
+course_registration	mixed	Mezuniyetime bir dönem kaldı, eksik seçmelimi bu dönem ekletmem lazım, kontenjan dolu.
+course_registration	mixed	Bursum var, onu biliyorum sormuştum; benim derdim kayıt dondurma dilekçesini kime vereceğim.
+exams	plain	Vize tarihleri açıklandı mı?
+exams	plain	Bütünleme sınavlarına kimler girebiliyor?
+exams	plain	Notuma itiraz etmek istiyorum, süre ne kadar?
+exams	plain	Mazeret sınavı için rapor şart mı?
+exams	plain	Finalde hesap makinesi kullanmak serbest mi?
+exams	plain	Sınava kaç dakika geç kalırsam içeri almazlar?
+exams	plain	Tek ders sınavı ne zaman yapılacak?
+exams	plain	Fizik finali hangi salonda acaba?
+exams	plain	Kâğıdımın yeniden incelenmesini talep ediyorum.
+exams	plain	Devamsızlıktan kalan biri finale girebilir mi?
+exams	plain	Vizenin geçme notuna etkisi yüzde kaç?
+exams	plain	İki finalim aynı saate konmuş, düzeltilecek mi?
+exams	situation	Sabah kaza yaptım, hastanedeydim, ara sınavı kaçırdım, telafisi olur mu?
+exams	situation	Cevap anahtarına göre 70 almam lazım ama sistemde 45 yazıyor.
+exams	situation	Hoca kâğıdın arka sayfasını okumamış bence, orada iki soru çözmüştüm.
+exams	situation	Yarın saat kaçta ve nerede toplanacağız bilmiyorum, vize listesinde ismim yok.
+exams	situation	Dedem vefat etti, cenazeye gittim, o gün Tarih vizesi varmış.
+exams	situation	Gözetmen telefonum çaldı diye kâğıdımı aldı, şimdi ne olacak bana?
+exams	situation	Finalden 48 aldım, geçmek için bir şansım daha var mı bu dönem?
+exams	situation	Milli takım kampındayım, o hafta yapılan yazılıya giremeyeceğim.
+exams	situation	Elim alçıda, yazamıyorum, haftaya finaller başlıyor, birinin yazması veya ek süre mümkün mü?
+exams	situation	Herkesin puanı açıklandı, benimkinde GR yazıyor, oysa sınavda imza da attım.
+exams	typo	vizeler ne zmn baslyo ya
+exams	typo	butunleme tarhleri belli oldumu
+exams	typo	nota itraz nasl yapilyo hocam dusuk geldi cok
+exams	typo	mazaret sinavi icn raporu kime vercez
+exams	typo	finlde kagt kalem disinda bisey gotrebilrmiyz
+exams	typo	bute girmezsm ne olur ff mi
+exams	typo	slm sinv yerlri aciklanmadi hala yarn sinav var
+exams	typo	hoca notmu yanls girms 85 yerne 58 yazms
+exams	long	Dün gece hiç uyumadım, komşunun köpeği sabaha kadar havladı. Sınavda da kafam yerinde değildi ama yine de bu kadar düşük beklemiyordum. Notuma itiraz için nereye başvurayım?
+exams	long	Köyde internet çekmiyor, annemlerin yanındaydım bayramda. Döndüğümde vize haftasının değiştiğini öğrendim ve bir sınavı kaçırdım. Telafi sınavına girebilir miyim?
+exams	long	Ben Özbekistan öğrencisi, bu ilk yılım. Arkadaşlar diyor büt var ama ben anlamadım. Finalden kaldım, ikinci sınav ne zaman, kayıt gerekiyor mu?
+exams	long	Hem çalışıyorum hem okuyorum, müdürden izin almak için en az iki hafta önce söylemem lazım. Bu yüzden final takvimini bir an önce bilmem gerekiyor. Taslak bile olsa paylaşabilir misiniz?
+exams	long	Oğlum geçen hafta apandisit ameliyatı oldu, hâlâ dinleniyor, şükür iyi. Bu sırada iki vizesini kaçırdı. Hastane raporuyla mazeret sınavı hakkı doğuyor mu?
+exams	mixed	Dersi bu dönem seçtim, onaylı; merak ettiğim, finali yazılı mı olacak yoksa ödev mi?
+exams	mixed	Bursum kesilmesin diye ortalamam önemli, o yüzden Kimya vize notuma itiraz etmek istiyorum, nasıl yapılır?
+exams	mixed	Staj günlerimle büt haftası çakışıyor, bütünlemenin kesin tarihlerini öğrenebilir miyim?
+exams	mixed	Mezun olmam için tek dersim kaldı, tek ders sınavına nasıl başvuruyorum?
+exams	mixed	Raporumu belge olarak hazırladım, elimde; mazeret sınavına başvurunun son günü ne zaman?
+fees_scholarships	plain	Harç ücreti bu dönem ne kadar?
+fees_scholarships	plain	İkinci taksidi en geç ne zaman yatırabilirim?
+fees_scholarships	plain	Başarı bursuna nasıl başvuruluyor?
+fees_scholarships	plain	Fazla yatırdığım parayı geri almak istiyorum.
+fees_scholarships	plain	Kardeş indirimi var mı sizde?
+fees_scholarships	plain	Şehit yakınlarına öğrenim ücreti muafiyeti uygulanıyor mu?
+fees_scholarships	plain	Yemek bursu başvuru sonuçları ne zaman belli olur?
+fees_scholarships	plain	Ödemeyi kredi kartına bölebiliyor muyum?
+fees_scholarships	plain	Yabancı uyruklu öğrenciler yıllık ne kadar ödüyor?
+fees_scholarships	plain	Bu ay burslar hesaba geçti mi?
+fees_scholarships	plain	Uzatmalı öğrenciyim, katkı payı ödeyecek miyim?
+fees_scholarships	plain	Harcı hangi bankadan yatırıyoruz?
+fees_scholarships	situation	Kartımdan iki kere çekim yapılmış, aynı tutar, aynı dakika.
+fees_scholarships	situation	Babam işten çıkarıldı, bu dönemki parayı denkleştiremiyoruz, bir kolaylık var mı?
+fees_scholarships	situation	Parayı dün havale ettim, sistemde hâlâ borçlu görünüyorum.
+fees_scholarships	situation	Geçen aya kadar her ay hesabıma yatan destek bu ay gelmedi.
+fees_scholarships	situation	Son günü bir gün geçirdim, gecikme faizi işler mi bana?
+fees_scholarships	situation	Bölüm birincisi oldum, bunun maddi bir karşılığı oluyormuş diye duydum.
+fees_scholarships	situation	Okuldan ayrıldım, peşin ödediğim yılın kalanı bana iade edilir mi?
+fees_scholarships	situation	IBAN'ımı yanlış yazmışım, bana yatacak burs başkasına gitmesin.
+fees_scholarships	situation	Annem tek başına bizi okutuyor, geçim zor, okulun ihtiyaç sahiplerine desteği var mı?
+fees_scholarships	situation	Engelli raporum yüzde altmış, yine de tam tutar istediler benden.
+fees_scholarships	typo	harc ne kdr oldu bu yl
+fees_scholarships	typo	burs basvrusu ne zmn aciliyo acaba
+fees_scholarships	typo	taksitle odeme olurmu hcm param yok su an
+fees_scholarships	typo	harci 2 kere yatirdm iade nasl alcam
+fees_scholarships	typo	bursm yatmadi hala neden acba
+fees_scholarships	typo	ogrenim ucreti sn odme gunu ne zmn
+fees_scholarships	typo	slm ikinci ogretm harc indrimi varmi yuzde 10 a girenlre
+fees_scholarships	typo	odeme yaptm ama borc gozukuyo dekont atayimmi
+fees_scholarships	long	Kızımın ev kirası arttı, bir de yol masrafı eklenince belimiz büküldü. Öğrenim ücretini tek seferde ödememiz mümkün değil. Kaç taksit yapabiliyorsunuz?
+fees_scholarships	long	Dün bankada bir saat sıra bekledim, sonra veznedeki hanım sistemde borcum olmadığını söyledi. Oysa ben harcı daha yatırmadım. Borcum neden görünmüyor, nasıl ödeyeceğim?
+fees_scholarships	long	Ben Nijerya'dan geliyorum, para gönderme bizim ülkede çok uzun sürüyor. Ailem ödeme yaptı ama daha gelmedi okul hesabına. Ödeme için biraz ek süre verir misiniz lütfen?
+fees_scholarships	long	Lisede de hep takdir alırdım, çalışmayı severim. Bu dönem ortalamam 3,80 oldu, arkadaşlar başarı bursu alırsın diyor. Otomatik mi bağlanıyor yoksa başvurmam mı gerekiyor?
+fees_scholarships	long	Yazın garsonluk yapıp biriktirdim, harcı kendim ödedim, gurur da duydum açıkçası. Sonra öğrendim ki ben muafmışım. Yatırdığım tutarı nasıl geri alırım?
+fees_scholarships	mixed	Ders kaydım onaylandı, sıra harçta: şu an ödersem gecikme cezası yazar mı?
+fees_scholarships	mixed	Kayıt dondurdum, işlem bitti; peki bu dönem için ödediğim harç iade ediliyor mu?
+fees_scholarships	mixed	Yaz okulundan iki ders seçtim, kredi başına ne kadar ödeyeceğim?
+fees_scholarships	mixed	Not ortalamam düştü, finaller kötü geçti; bu yüzden bursum kesilir mi?
+fees_scholarships	mixed	Geçen ay mezun oldum, diplomamı da aldım, ama fazla ödediğim taksit hâlâ iade edilmedi.
+internship	plain	Zorunlu staj kaç iş günü?
+internship	plain	Staj başvuru formunu kime imzalatacağım?
+internship	plain	Staj sigortamı okul mu yapıyor?
+internship	plain	Defterimi elle mi yazmam gerekiyor, bilgisayarda olur mu?
+internship	plain	Staj komitesi ne zaman toplanıyor?
+internship	plain	Stajımı yurt dışında yapsam kabul edilir mi?
+internship	plain	Kendi akrabamın şirketinde staj yapmam sorun olur mu?
+internship	plain	Staj değerlendirme formunu firma kapalı zarfla mı yollamalı?
+internship	plain	Yaz stajı için son başvuru günü nedir?
+internship	plain	Uzaktan çalışarak yapılan stajı sayıyor musunuz?
+internship	plain	Gönüllü staj yapmak istiyorum, bunda da okul sigorta karşılıyor mu?
+internship	plain	Staj defterinin teslim tarihi uzatıldı mı?
+internship	situation	Fabrika pazartesi başla diyor ama işe giriş bildirgem hâlâ çıkmamış.
+internship	situation	Yirmi gün çalıştım, komisyon on beşini saymış, beş gün eksik görünüyor.
+internship	situation	Yazın bir yazılım şirketinde deneyim kazanacağım, okuldan onay almam gerekiyormuş, nereden başlıyoruz?
+internship	situation	Çalıştığım yer iflas etti, on günüm yarım kaldı, kalanını başka firmada tamamlayabilir miyim?
+internship	situation	Defteri usta imzalamadan şehir dışına gitmiş, teslim de yarın.
+internship	situation	Üç aydır bekliyorum, yazın yaptığım çalışma kabul mü ret mi belli değil.
+internship	situation	Atölyede elimi kestim, yazın okul adına çalışırken oldu, sigorta tarafını kim takip ediyor?
+internship	situation	Hiçbir firma beni kabul etmiyor, zorunlu yaz çalışmam kaldı, okulun anlaşmalı yeri var mı?
+internship	situation	Zaten iki yıldır mühendislik ofisinde sigortalı çalışıyorum, bunu zorunlu staj yerine saydırabilir miyim?
+internship	situation	Firma değiştirdim ama okula verdiğim formda eski şirket yazıyor.
+internship	typo	staj defterni nereye teslm edcez
+internship	typo	stj sigortasi kac gunde cikiyo
+internship	typo	mrb zorunlu staj 30 gunmu 40 gunmu
+internship	typo	staj yericn onay lazmmi hocam bi firma buldm
+internship	typo	staj komsyonu defterimi rededti neden acba
+internship	typo	staj basvru formu nrde bulamadm sitede
+internship	typo	yaz stajini 2 ye bolsem oluomu
+internship	typo	satj bitti degerlendrme formunu firma maille atsa olurmu
+internship	long	Amcamın arkadaşının bir inşaat firması var, çok da iyi insanlar. Yaz stajımı orada yapmak istiyorum. Firmada mühendis yoksa komisyon kabul eder mi?
+internship	long	Geçen yaz Antalya'da kırk derece sıcakta çalıştım, unutamam. Stajımı bitirdim fakat defteri vaktinde veremedim, araya taşınma girdi. Şimdi versem değerlendirilir mi?
+internship	long	Benim memleket Azerbaycan, yazın eve gitmek istiyorum, annemi bir senedir görmedim. Orada bir şirkette staj yapabilir miyim? Sigortayı siz mi yaparsınız?
+internship	long	Bir kargo firmasında gececiyim, gündüz uyuyup öğleden sonra derse geliyorum. Zorunlu stajımı haftada üç gün yapsam toplam gün tamamlanınca kabul görür mü? Kesintisiz olması şart diyenler var.
+internship	long	Yeğenim sizde okuyor, utangaç çocuk, sormaya çekiniyor. Staj yeri bulmuş ama evrakları hangi sırayla imzalatacağını bilmiyor. Önce firma mı imzalar, okul mu?
+internship	mixed	Bütünlemelere gireceğim için stajıma bir hafta geç başlamam gerek, başlangıç tarihini nasıl değiştiririm?
+internship	mixed	Transkriptimi firmaya verdim, tamam; şimdi staj kabul formunu size mi getireceğim?
+internship	mixed	Bu dönem ders almıyorum, kaydım açık; yine de stajımı yapıp sigortamı okul üzerinden başlatabilir miyim?
+internship	mixed	Mezuniyetime engel tek şey onaylanmayan stajım, komisyon defterimi ne zaman inceler?
+internship	mixed	Firma bana maaş verecek, bursla ilgili sorum yok; staj ücret katkı formunu hangi birime teslim edeyim?
+it_access	plain	Öğrenci e-postamın şifresini nasıl sıfırlarım?
+it_access	plain	Kampüs Wi-Fi ağına telefonumdan bağlanamıyorum.
+it_access	plain	Öğrenci portalı sürekli hata veriyor.
+it_access	plain	Hesabım kilitlendi, açar mısınız?
+it_access	plain	Okul mailim ne zaman aktif olacak?
+it_access	plain	Doğrulama kodu telefonuma gelmiyor.
+it_access	plain	Eduroam ayarları iPhone'da nasıl yapılıyor?
+it_access	plain	Uzaktan eğitim sistemine giriş yapamıyorum, kullanıcı bulunamadı diyor.
+it_access	plain	Sistemde kayıtlı telefon numaramı değiştirmek istiyorum, şifre SMS'i eski hattıma gidiyor.
+it_access	plain	VPN kurulumu için destek alabilir miyim?
+it_access	plain	Okul e-postamın kotası dolmuş, yeni mail almıyor.
+it_access	plain	Okul hesabımla Office programlarını indirebiliyor muyum?
+it_access	situation	Kullanıcı adımı yazıyorum, parolayı yazıyorum, sayfa başa dönüyor.
+it_access	situation	Hocalar bana yazmış ama gelen kutuma hiçbir şey düşmüyor.
+it_access	situation	Birisi benim hesabımdan herkese garip linkler yollamış, ben yapmadım!
+it_access	situation	Laptop kampüste bağlı diyor ama hiçbir site açılmıyor, evde sorunsuz çalışıyor.
+it_access	situation	Telefonumu değiştirdim, giriş onayı uygulaması eskisinde kaldı, içeri giremiyorum.
+it_access	situation	Bembeyaz ekran geliyor, öğrenci sayfamda hiçbir menü yüklenmiyor.
+it_access	situation	Yeni başladım, bana kullanıcı adı falan verilmedi, sisteme neyle gireceğim?
+it_access	situation	Beş kere yanlış yazdım, artık denememe bile izin vermiyor.
+it_access	situation	Yüklediğim dosya yüzde doksan dokuzda kalıyor, sistem sonra beni dışarı atıyor.
+it_access	situation	Adım e-posta adresimde yanlış yazılmış, bir harf eksik.
+it_access	typo	sifremi unutum sisteme gremiyorum
+it_access	typo	wifi baglanmyo kampuste yrdm
+it_access	typo	obs acilmyo sunucu hatsi veriyo
+it_access	typo	ogrnci mailm calsmiyo gris yapamyom
+it_access	typo	sfre sifrlama linki gelmyo mailme
+it_access	typo	eduroma baglanamiyom sfre yanls diyo ama dogru
+it_access	typo	hesbim bloke olms naapcam
+it_access	typo	portala giriyom geri atyo surekli tarayci degistrdm yine ayni
+it_access	long	Kardeşim dün tabletimle oynarken bir şeylere basmış, çocuk işte. O günden beri okul mailime giremiyorum, parola geçersiz diyor. Parolamı sizin sıfırlamanız mümkün mü?
+it_access	long	Kütüphanenin üçüncü katında oturuyorum, manzarası güzel oluyor. Fakat okulun kablosuz ağı orada beş dakikada bir kopuyor. Bu bağlantı sorununa bakabilir misiniz?
+it_access	long	Ben Endonezyalı öğrenci, yeni geldim, Türk telefon hattım daha yok. Sistem giriş için SMS kodu istiyor. Yabancı numara ile giriş nasıl yapabilirim?
+it_access	long	Yeni bir bilgisayar aldım, taksitle tabii, mezun olana kadar öderim artık. Üniversitenin VPN'i bunda açılmıyor, sertifika hatası yazıyor. Eskisinde çalışıyordu.
+it_access	long	Sabahın yedisinde kalkıp kahvemi aldım, bilgisayarın başına oturdum. Öğrenci sistemi bakımda yazıyor, öğlen oldu hâlâ aynı. Ne zaman düzelir?
+it_access	mixed	Ders seçecektim ama şifrem kabul edilmiyor, önce girişimi açmanız lazım.
+it_access	mixed	Online sınavdan önce hesabımın çalışması gerekiyor, şu an kullanıcı adı veya parola hatalı diyor.
+it_access	mixed	Harç ödeme sayfasına gireceğim, portal 500 hatası veriyor, hiçbir bölümü açılmıyor.
+it_access	mixed	Transkriptimi indirecektim fakat sisteme giremiyorum, şifre yenileme maili de düşmüyor.
+it_access	mixed	Staj formu okul e-postamla gönderilecekmiş, benim okul mailim ise hiç açılmamış.
+graduation	plain	Diplomam ne zaman hazır olur?
+graduation	plain	Mezuniyet töreni bu yıl hangi tarihte?
+graduation	plain	Geçici mezuniyet belgesi almak istiyorum.
+graduation	plain	İlişik kesme formunu nerelere imzalatmam gerekiyor?
+graduation	plain	Cübbe ve kep nereden alınıyor?
+graduation	plain	Törene kaç davetli getirebilirim?
+graduation	plain	Diplomamı babam benim yerime alabilir mi?
+graduation	plain	Diplomamı kaybettim, ikinci nüsha çıkarılıyor mu?
+graduation	plain	Mezuniyet başvurusu yapmam gerekiyor mu, kendiliğinden mi oluyor?
+graduation	plain	Onur derecesi diplomanın üstünde yazıyor mu?
+graduation	plain	Törene katılmasam diplomamı yine alabilir miyim?
+graduation	plain	Diploma eki kaç dilde veriliyor?
+graduation	situation	Bütün derslerim bitti, işe gireceğim yer okulu bitirdiğime dair resmi bir şey istiyor.
+graduation	situation	Kütüphaneye borcum yok yazısını aldım, sıradaki imza hangi birimde?
+graduation	situation	Adımda bir harf yanlış basılmış, dört yılın emeği o kâğıt, düzeltilmesi lazım.
+graduation	situation	Her şeyi tamamladım ama sistemde hâlâ aktif öğrenci görünüyorum, çıkışım yapılmamış.
+graduation	situation	Kep atarken ailem de yanımda olsun istiyorum, onlar için bilet lazım mı?
+graduation	situation	Yedi yıl önce bitirdim okulu, o büyük belgeyi gelip hiç almadım, hâlâ duruyor mudur?
+graduation	situation	Yurt dışında yaşıyorum artık, mezun olunca verilen asıl belgeyi konsolosluk üzerinden alabilir miyim?
+graduation	situation	Haftaya atama başvurusu bitiyor, asıl diploma basılmamış, yerine geçecek bir şey verin bari.
+graduation	situation	240 krediyi doldurdum, bitti mi yani, bundan sonra ne yapmam gerekiyor?
+graduation	situation	Taşınırken su bastı, duvardaki diplomam okunmaz hâle geldi.
+graduation	typo	diplomam cikmismi bakabilrmisnz
+graduation	typo	mezunyet torni ne zmn olcak
+graduation	typo	gecici mezuniyt belgsi nasl alinyo
+graduation	typo	ilisik kesmede hangi imzlar lazm hcm
+graduation	typo	kep cubbe ucretlimi bilen varmi mezunyet icn
+graduation	typo	dploma almya baskasi gelse vekalet lazmmi
+graduation	typo	mzun oldm sistemde hala gozukmyo mezn diye
+graduation	typo	slm torene katlmak icn kayt lazimmi mezunyet
+graduation	long	Anneannem seksen iki yaşında, tekerlekli sandalye kullanıyor ama torununun mezuniyetini görmeyi çok istiyor. Tören alanında engelli girişi olacak mı? Ona ayrı yer ayırabilir miyiz?
+graduation	long	Ankara'ya taşındım, burada bir okulda öğretmenliğe başlayacağım inşallah. Diplomamı almak için tekrar oraya gelmem çok masraflı. Kargoyla göndermeniz mümkün mü?
+graduation	long	Dört yıl su gibi geçti, daha dün kayıt olmuştum sanki. Son notum da girildi, artık okuldan çıkış işlemlerini yapmak istiyorum. İlişik kesmeye hangi birimden başlanıyor?
+graduation	long	Ben Afganistan'dan, okulu bitirdim, çok mutluyum. Almanya için iş başvurusu yapıyorum. Diploma gelene kadar geçici mezuniyet kâğıdı verir misiniz?
+graduation	long	Fotoğrafçı kuzenim o gün boş mu diye soruyor, önceden ayarlaması lazımmış. Mezuniyet töreninin saati ve yeri netleşti mi? Yağmur yağarsa salona mı alınacak?
+graduation	mixed	Stajım onaylandı, derslerim bitti, borcum yok; diplomam için şimdi nereye başvuruyorum?
+graduation	mixed	Son finalimi geçtim, notum da girildi, mezuniyet işlemlerim ne zaman başlar?
+graduation	mixed	Yüksek lisans kaydım için geçici mezuniyet belgesi istediler, onu ne zaman alabilirim?
+graduation	mixed	Öğrenci kimliğimi ilişik keserken geri mi veriyorum?
+graduation	mixed	Mezuniyet törenine katılmak için ayrıca ücret ödüyor muyuz?
+out_of_scope	plain	Bugün yemekhanede ne var?
+out_of_scope	plain	Kütüphane hafta sonu kaçta kapanıyor?
+out_of_scope	plain	Yurtta oda değiştirmek istiyorum.
+out_of_scope	plain	Kampüse giden otobüs kaçta kalkıyor?
+out_of_scope	plain	Nasılsın, günün nasıl geçiyor?
+out_of_scope	plain	Bana kısa bir fıkra anlatır mısın?
+out_of_scope	plain	Şu integrali çözer misin: x kare çarpı e üzeri x?
+out_of_scope	plain	Fransız Devrimi'nin nedenlerini bir sayfada özetler misin?
+out_of_scope	plain	Akşama ne pişirsem, evde sadece patates ve yumurta var.
+out_of_scope	plain	Good morning, where can I buy a used bicycle?
+out_of_scope	plain	Bonjour, quel temps fait-il aujourd'hui ?
+out_of_scope	plain	asdkjh qwe zzxx lkjp
+out_of_scope	plain	Tuvaletlerde yine sabun yok, bıktık artık.
+out_of_scope	plain	Güvenlikçi bana çok kaba davrandı, şikâyet edeceğim.
+out_of_scope	plain	Tebrikler, hediye çeki kazandınız, hemen tıklayın!
+out_of_scope	plain	Spor salonunun saatleri değişmiş mi?
+out_of_scope	plain	Otoparkta yer bulamıyoruz, bir çözüm bulun.
+out_of_scope	plain	Kampüste kaybettiğim siyah şemsiyeyi bulan oldu mu?
+out_of_scope	plain	Bu hafta sonu maç kaçta başlıyor?
+out_of_scope	plain	Sevgilimden ayrıldım, içimi dökecek kimse yok.
+out_of_scope	plain	Yakınlarda ucuz bir kuaför önerir misin?
+out_of_scope	plain	Amfinin kliması bozuk, donuyoruz derste.
+out_of_scope	plain	Kedi sahiplenmek isteyen var mı, üç yavru var elimde.
+out_of_scope	plain	Teşekkür ederim, iyi çalışmalar.
+out_of_scope	plain	Sizin üniversiteye kaç puanla giriliyor?
+out_of_scope	plain	Lise son sınıftayım, sizde psikoloji bölümü var mı?
+out_of_scope	plain	Kiralık daire arıyorum, kampüse yakın olsun.
+out_of_scope	plain	Diş ağrısına ne iyi gelir?
+out_of_scope	plain	Tiyatro kulübüne nasıl üye olunur?
+out_of_scope	plain	Yemekhanede öğle yemeği ücreti ne kadar oldu?
+out_of_scope	plain	Kütüphaneden aldığım kitabın gecikme cezasını nereye ödüyorum?
+out_of_scope	plain	Ehliyet sınavına nasıl başvuruluyor?
+out_of_scope	plain	Evdeki modemin şifresini nasıl değiştiririm?
+out_of_scope	plain	Yurt başvurusu ne zaman açılacak?
+out_of_scope	plain	KPSS sınav yerleri açıklandı mı?
+out_of_scope	plain	Instagram hesabım çalındı, şifremi değiştirmişler.
+out_of_scope	plain	Araba kiralamak için hangi belgeler lazım?
+out_of_scope	plain	Kardeşimi ilkokula kaydettireceğim, kayıt ne zaman başlıyor?
+out_of_scope	plain	Pasaport harcı bu yıl kaç lira?
+out_of_scope	plain	Bana sınav stresini azaltacak birkaç nefes egzersizi söyler misin?
+out_of_scope	plain	Yurttaki çamaşırhane ücretli mi?
+out_of_scope	plain	Nüfus cüzdanımı kaybettim, yenisini hangi kurum veriyor?
+out_of_scope	plain	Diploma notu hesaplama formülünü Python koduyla yazar mısın, ödevim bu.
+out_of_scope	plain	Arkadaşımın mezuniyetine ne hediye alsam sizce?
+out_of_scope	plain	Netflix aboneliğimin ödemesini nasıl iptal ederim?
+out_of_scope	typo	yemkhane acikmi bugn
+out_of_scope	typo	slm naber canm sikldi
+out_of_scope	typo	otobs saatlri degistimi kampse
+out_of_scope	typo	yurtta scak su yok 2 gundr yaa
+out_of_scope	typo	bana odevimde yardm etsene ingilzce paragraf yazcaz
+out_of_scope	typo	kutuphanede yer yok hic oturcak yer kalmyo
+out_of_scope	typo	hava nasl olcak yarn
+out_of_scope	typo	bi film onersene korku olsn
+out_of_scope	typo	sizin okula gelmek istiyom puanm yetermi acba
+out_of_scope	typo	tskler kolay glsn
+out_of_scope	typo	kntin cok pahali olmus 1 tost kac para ya
+out_of_scope	typo	kulup tanitm gunu ne zmn varmi bilen
+out_of_scope	typo	ehlyet sinvinda kac yanls hakki var
+out_of_scope	typo	trafik cezsi odeme nerden yapilyo
+out_of_scope	typo	yurt kaydi icn hangi belgler lazm
+out_of_scope	typo	bilgsayrm acilmyo windows sifresni unutum ev bilgsayri
+out_of_scope	typo	universte sinavna nasl calismaliym 12. snftym
+out_of_scope	typo	kutphane karti nerden cikarilyo kitap alcam
+out_of_scope	long	Bugün derse giderken yağmura yakalandım, ayakkabılarım su içinde kaldı. Hâlâ kurumadılar. Ayakkabıyı bozmadan çabuk kurutmanın yolu var mı?
+out_of_scope	long	Oda arkadaşım gece üçe kadar yüksek sesle oyun oynuyor, uyuyamıyorum. Kaç kere söyledim, dinlemiyor. Yurt yönetimi buna bir şey yapmayacak mı?
+out_of_scope	long	Dün yemekhanede çorbadan saç çıktı, iştahım kaçtı. Üstelik sıra da kırk dakika sürdü. Bu işe kim bakıyorsa ilgilensin lütfen.
+out_of_scope	long	Annemin doğum günü yaklaşıyor, bütçem de çok kısıtlı. Çiçek mi alsam, yoksa elle bir şey mi yapsam kararsızım. Sen olsan ne yapardın?
+out_of_scope	long	Kampüsün arka kapısındaki sokak lambaları haftalardır yanmıyor. Akşam oradan yürürken korkuyoruz. Lütfen orayı aydınlatın.
+out_of_scope	long	Son zamanlarda hiçbir şeyden keyif almıyorum, arkadaşlarımla da görüşmek istemiyorum. Konuşabileceğim bir psikolog var mı okulda? Çok yoruldum.
+out_of_scope	long	Kızım bu yıl üniversite sınavına girecek, hayali sizin mimarlık bölümünüz. Geçen yılki taban puanı kaçtı? Bir de kampüsü gezebilir miyiz?
+out_of_scope	long	Ring servisi bu sabah yine gelmedi, on beş kişi durakta bekledik. Şoföre sorduk, araç arızalı dedi. Yedek araç koymak bu kadar zor mu?
+out_of_scope	long	Hello, I am visiting the city next month with my family. We love museums and seafood. Can you recommend a hotel near the coast?
+out_of_scope	long	Tarih ödevim yarına, hiç başlamadım, dün maç vardı. Lale Devri hakkında üç sayfa yazman lazım. Kaynakça da olsun.
+out_of_scope	long	Bankadan aradılar, kartımın şifresini istediler, verdim maalesef. Sonra hesabımdan para çekildiğini gördüm. Şimdi ne yapmalıyım?
+out_of_scope	long	Kuzenimle bir kafe açmayı düşünüyoruz, yer bile baktık. Belediyeden hangi belgeleri almamız gerekiyor? Ruhsat ücreti de çok mu tutar?
+out_of_scope	long	Yurtta kalıyorum, aylık ücreti ay başında yatırmıştım. Yurt müdürlüğü ödenmemiş diyor. Yurt parasıyla ilgili kiminle konuşacağım?
+out_of_scope	long	Dil kursuna yazılmak istiyorum, mahallede özel bir yer var. Kayıt parası istiyorlar ama indirim de yaparız diyorlar. Sence oraya gitmeye değer mi?
+out_of_scope	long	Ablam memurluk için başvuru yapacak, sınav giriş belgesini bulamıyor. ÖSYM sitesinde bir türlü çıkmıyor. Siz yardımcı olur musunuz?
+out_of_scope	long	Kitap iade kutusuna yanlışlıkla kendi defterimi atmışım, içinde bütün sınav notlarım var. Kütüphane görevlisi yarın gel dedi. Bu akşam açtırmanın yolu yok mu?
+out_of_scope	long	Bir arkadaşım hisse senedi alıp iyi kazandı, ben de heveslendim. Elimde burstan artan üç beş kuruş var. Hangi hisseyi alsam kâr ederim?

@@ -38,5 +38,10 @@ INTENTS: tuple[Intent, ...] = (
 LABELS: tuple[str, ...] = tuple(intent.name for intent in INTENTS)
 INTENT_BY_NAME: dict[str, Intent] = {intent.name: intent for intent in INTENTS}
 
+OUT_OF_SCOPE = "out_of_scope"
+"""Background class: the message belongs to none of the units. Never routed automatically."""
+
+ALL_LABELS: tuple[str, ...] = (*LABELS, OUT_OF_SCOPE)
+
 HUMAN_REVIEW = "human_review"
 AUTO = "auto"
